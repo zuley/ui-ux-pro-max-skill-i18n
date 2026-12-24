@@ -29,7 +29,6 @@ export function Gallery({
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [activeMode, setActiveMode] = useState<'All Modes' | 'Light' | 'Dark'>('All Modes');
   const [query, setQuery] = useState('');
-  const [visibleCount, setVisibleCount] = useState(6);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState<{ title: string; content: string } | null>(null);
 
@@ -61,7 +60,7 @@ export function Gallery({
     });
   }, [activeCategory, activeMode, demos, query]);
 
-  const shown = preview ? demos.slice(0, 6) : filtered.slice(0, visibleCount);
+  const shown = preview ? demos.slice(0, 6) : filtered;
 
   const stats = useMemo(() => {
     const total = demos.length;
@@ -96,7 +95,6 @@ export function Gallery({
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
-                setVisibleCount(6);
               }}
               placeholder={t('searchPlaceholder')}
               aria-label={t('searchPlaceholder')}
@@ -140,7 +138,6 @@ export function Gallery({
                 aria-pressed={activeCategory === cat}
                 onClick={() => {
                   setActiveCategory(cat);
-                  setVisibleCount(6);
                 }}
                 className={`min-h-11 sm:min-h-0 px-3 py-2.5 sm:py-1.5 rounded-full text-sm font-medium transition-all cursor-pointer ${
                   activeCategory === cat
@@ -162,7 +159,6 @@ export function Gallery({
                 aria-pressed={activeMode === mode}
                 onClick={() => {
                   setActiveMode(mode);
-                  setVisibleCount(6);
                 }}
                 className={`min-h-11 sm:min-h-0 px-3 py-2.5 sm:py-1.5 rounded-full text-sm font-medium transition-all cursor-pointer ${
                   activeMode === mode
@@ -178,13 +174,19 @@ export function Gallery({
       </div> : null}
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
-        {shown.map((demo) => (
+        {shown.map((demo, index) => {
+          const isLcpCandidate = !preview && index < 2;
+          const isAboveFoldStandard = !preview && index === 2;
+          return (
           <div key={demo.id} className="glass-card overflow-hidden group hover:shadow-2xl transition-all duration-300">
             <div className="relative aspect-video bg-gray-200 dark:bg-gray-800 overflow-hidden">
               <Image
                 src={optimizedThumbnailUrl(demo.imageUrl)}
-                alt={demo.name}
+                alt={`${demo.name} — ${demo.style}`}
                 fill
+                priority={isLcpCandidate}
+                fetchPriority={isLcpCandidate ? 'high' : undefined}
+                loading={isAboveFoldStandard ? 'eager' : undefined}
                 sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 92vw"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
@@ -239,7 +241,8 @@ export function Gallery({
               </div>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       <PromptModal
@@ -256,13 +259,8 @@ export function Gallery({
           </Link>
         </div>
       ) : <div className="flex flex-col items-center gap-3 mb-16">
-        {visibleCount < filtered.length && (
-          <button onClick={() => setVisibleCount((c) => Math.min(c + 6, filtered.length))} className="btn-secondary">
-            {t('loadMore')}
-          </button>
-        )}
         <div className="text-sm text-gray-600 dark:text-gray-400">
-          {t('showing', { shown: Math.min(visibleCount, filtered.length), total: filtered.length })}
+          {t('showing', { shown: shown.length, total: filtered.length })}
         </div>
         <div className="text-sm text-gray-500 dark:text-gray-400">
           {t('stats', { total: stats.total, categories: stats.categoriesCount, light: stats.lightCount, dark: stats.darkCount })}

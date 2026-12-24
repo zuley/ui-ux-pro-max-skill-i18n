@@ -1,15 +1,18 @@
-import { localizedAlternates } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { BreadcrumbJsonLd } from '@/components/content/breadcrumb-jsonld';
 import { listSeries, getSeriesSteps } from '@/lib/content/tutorials';
 import {
   tutorialsIndexPath,
   tutorialStepPath,
 } from '@/lib/locale-path';
 import type { Locale } from '@/lib/content/types';
+import { buildPageMetadata } from '@/lib/metadata';
+import { formatSectionTitle } from '@/lib/seo';
+import { absoluteSiteUrl } from '@/lib/site-config';
 
 type PageParams = { locale: string; series: string };
 
@@ -29,11 +32,12 @@ export async function generateMetadata({
   if (!meta) return {};
   const t = await getTranslations({ locale });
 
-  return {
-    title: `${t(meta.titleKey)} | UI UX Pro Max Skill`,
+  return buildPageMetadata({
+    title: formatSectionTitle(t(meta.titleKey), locale),
     description: t(meta.descriptionKey),
-    alternates: localizedAlternates(`/tutorials/${series}`, locale),
-  };
+    path: `/tutorials/${series}`,
+    locale,
+  });
 }
 
 export default async function TutorialSeriesPage({
@@ -53,6 +57,13 @@ export default async function TutorialSeriesPage({
 
   return (
     <main className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <BreadcrumbJsonLd
+        items={[
+          { name: t('navbar.home'), url: absoluteSiteUrl('/', locale) },
+          { name: t('navbar.tutorials'), url: absoluteSiteUrl('/tutorials', locale) },
+          { name: t(meta.titleKey), url: absoluteSiteUrl(`/tutorials/${series}`, locale) },
+        ]}
+      />
       <Link
         href={tutorialsIndexPath(locale)}
         className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"

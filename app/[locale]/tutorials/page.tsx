@@ -1,15 +1,12 @@
-import { localizedAlternates } from '@/lib/metadata';
-import { SITE_NAME } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { prefixedLocales } from '@/i18n/routing';
 import { listSeries } from '@/lib/content/tutorials';
+import { BreadcrumbJsonLd } from '@/components/content/breadcrumb-jsonld';
 import { SeriesCard } from '@/components/tutorials/series-card';
-import {
-  DEFAULT_OG_IMAGE,
-  DEFAULT_TWITTER_IMAGE_URL,
-  SITE_URL
-} from '@/lib/site-config';
+import { buildPageMetadata } from '@/lib/metadata';
+import { formatSectionTitle } from '@/lib/seo';
+import { absoluteSiteUrl } from '@/lib/site-config';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -26,31 +23,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale });
 
-  const currentUrl =
-    locale === 'en'
-      ? `${SITE_URL}/tutorials`
-      : `${SITE_URL}/${locale}/tutorials`;
-
-  return {
-    title: `${t('tutorials.title')} | UI UX Pro Max Skill`,
+  return buildPageMetadata({
+    title: formatSectionTitle(t('tutorials.title'), locale),
     description: t('tutorials.subtitle'),
-    alternates: localizedAlternates('/tutorials', locale),
-    openGraph: {
-      title: `${t('tutorials.title')} | UI UX Pro Max Skill`,
-      description: t('tutorials.subtitle'),
-      url: currentUrl,
-      siteName: SITE_NAME,
-      locale,
-      type: 'website',
-      images: [{ ...DEFAULT_OG_IMAGE, alt: t('tutorials.subtitle') }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${t('tutorials.title')} | UI UX Pro Max Skill`,
-      description: t('tutorials.subtitle'),
-      images: [DEFAULT_TWITTER_IMAGE_URL],
-    },
-  };
+    path: '/tutorials',
+    locale,
+  });
 }
 
 export default async function TutorialsIndexPage({ params }: Props) {
@@ -62,6 +40,12 @@ export default async function TutorialsIndexPage({ params }: Props) {
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <BreadcrumbJsonLd
+        items={[
+          { name: t('navbar.home'), url: absoluteSiteUrl('/', locale) },
+          { name: t('navbar.tutorials'), url: absoluteSiteUrl('/tutorials', locale) },
+        ]}
+      />
       <header className="mb-10">
         <h1 className="font-heading text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">
           {t('tutorials.title')}

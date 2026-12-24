@@ -3,9 +3,27 @@
 
 /opengraph-image
   Content-Type: image/png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /twitter-image
   Content-Type: image/png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/icon.png
+  Content-Type: image/png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/apple-icon.png
+  Content-Type: image/png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/search-index.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/*/search-index.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 /thumbnails/*
   Content-Type: image/avif

@@ -1,6 +1,3 @@
-import { absoluteSiteUrl } from '@/lib/site-config';
-import { localizedAlternates } from '@/lib/metadata';
-import { SITE_NAME } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Rss } from 'lucide-react';
@@ -9,10 +6,10 @@ import { getAllPosts, getAllTags } from '@/lib/content/blog';
 import { localePath } from '@/lib/locale-path';
 import type { Locale } from '@/lib/content/types';
 import { TagFilter } from '@/components/blog/tag-filter';
-import {
-  DEFAULT_OG_IMAGE,
-  DEFAULT_TWITTER_IMAGE_URL
-} from '@/lib/site-config';
+import { BreadcrumbJsonLd } from '@/components/content/breadcrumb-jsonld';
+import { buildPageMetadata } from '@/lib/metadata';
+import { formatSectionTitle } from '@/lib/seo';
+import { absoluteSiteUrl } from '@/lib/site-config';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -29,28 +26,12 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale });
 
-  const currentUrl = absoluteSiteUrl('/blog', locale);
-
-  return {
-    title: `${t('blog.title')} | UI UX Pro Max Skill`,
+  return buildPageMetadata({
+    title: formatSectionTitle(t('blog.title'), locale),
     description: t('blog.subtitle'),
-    alternates: localizedAlternates('/blog', locale),
-    openGraph: {
-      title: `${t('blog.title')} | UI UX Pro Max Skill`,
-      description: t('blog.subtitle'),
-      url: currentUrl,
-      siteName: SITE_NAME,
-      locale,
-      type: 'website',
-      images: [{ ...DEFAULT_OG_IMAGE, alt: t('blog.subtitle') }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${t('blog.title')} | UI UX Pro Max Skill`,
-      description: t('blog.subtitle'),
-      images: [DEFAULT_TWITTER_IMAGE_URL],
-    },
-  };
+    path: '/blog',
+    locale,
+  });
 }
 
 export default async function BlogIndexPage({ params }: Props) {
@@ -64,7 +45,13 @@ export default async function BlogIndexPage({ params }: Props) {
 
   return (
     <main className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <header className="mb-10 flex items-start justify-between gap-6">
+      <BreadcrumbJsonLd
+        items={[
+          { name: t('navbar.home'), url: absoluteSiteUrl('/', locale) },
+          { name: t('navbar.blog'), url: absoluteSiteUrl('/blog', locale) },
+        ]}
+      />
+      <header className="mb-10 flex items-start justify-between gap-4 sm:gap-6">
         <div>
           <h1 className="font-heading text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">
             {t('blog.title')}
@@ -75,7 +62,7 @@ export default async function BlogIndexPage({ params }: Props) {
         </div>
         <a
           href={localePath(locale, '/blog/rss.xml')}
-          className="hidden sm:inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-orange-500 dark:text-gray-400 transition-colors"
+          className="inline-flex shrink-0 items-center gap-1.5 pt-2 text-sm text-gray-500 hover:text-orange-500 dark:text-gray-400 transition-colors"
           aria-label="RSS feed"
         >
           <Rss className="w-4 h-4" />

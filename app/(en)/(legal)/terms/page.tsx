@@ -1,17 +1,7 @@
 import type { Metadata } from 'next';
-import { LegalContent, getLegalPageCopy } from '@/components/legal/legal-content';
-import { legalCanonicalUrl, legalLanguageAlternates } from '@/lib/legal-path';
+import { buildLegalMetadata, LegalContent } from '@/components/legal/legal-content';
 
-const pageCopy = getLegalPageCopy('terms', 'en');
-
-export const metadata: Metadata = {
-  title: `${pageCopy.title} | UI UX Pro Max Skill`,
-  description: pageCopy.description,
-  alternates: {
-    canonical: legalCanonicalUrl('en', 'terms'),
-    languages: legalLanguageAlternates('terms')
-  }
-};
+export const metadata: Metadata = buildLegalMetadata('terms', 'en');
 
 export default function TermsPage() {
   return <LegalContent page="terms" locale="en" />;

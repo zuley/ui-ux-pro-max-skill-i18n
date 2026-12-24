@@ -1,65 +1,53 @@
-import { absoluteSiteUrl } from '@/lib/site-config';
-import { localizedAlternates } from '@/lib/metadata';
-import { SITE_NAME } from '@/lib/site-config';
-import type { Metadata } from "next";
+import type { Metadata } from 'next';
 import { setRequestLocale, getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing, prefixedLocales } from '@/i18n/routing';
 import { adsenseMetadata } from '@/lib/adsense';
 import { RootShell } from '@/components/root-shell';
 import type { Locale } from '@/lib/content/types';
-import "../globals.css";
+import {
+  alternateOgLocales,
+  DEFAULT_ICONS,
+  DEFAULT_ROBOTS,
+  toOgLocale,
+} from '@/lib/metadata';
 import {
   DEFAULT_OG_IMAGE,
   DEFAULT_TWITTER_IMAGE_URL,
-  SITE_URL
+  SITE_NAME,
+  SITE_URL,
 } from '@/lib/site-config';
+import '../globals.css';
 
 type AppLocale = (typeof routing.locales)[number];
 
 export async function generateMetadata({
-  params
+  params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale });
 
-  const currentUrl = absoluteSiteUrl('/', locale);
-
   return {
     metadataBase: new URL(SITE_URL),
     manifest: '/site.webmanifest',
+    icons: DEFAULT_ICONS,
     title: `${t('common.navTitle')} — ${t('common.description')}`,
     description: t('common.metaDescription'),
     keywords: t('common.keywords'),
-    alternates: localizedAlternates('/', locale),
     openGraph: {
-      title: `${t('common.navTitle')} — ${t('common.description')}`,
-      description: t('common.metaDescription'),
-      url: currentUrl,
       siteName: SITE_NAME,
-      locale: locale,
+      locale: toOgLocale(locale),
+      alternateLocale: alternateOgLocales(locale),
       type: 'website',
       images: [DEFAULT_OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${t('common.navTitle')} — ${t('common.description')}`,
-      description: t('common.metaDescription'),
       images: [DEFAULT_TWITTER_IMAGE_URL],
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
+    robots: DEFAULT_ROBOTS,
     other: adsenseMetadata(),
   };
 }
@@ -71,7 +59,7 @@ export function generateStaticParams() {
 
 export default async function LocaleLayout({
   children,
-  params
+  params,
 }: {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;

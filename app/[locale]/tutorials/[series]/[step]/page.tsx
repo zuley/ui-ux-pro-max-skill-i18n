@@ -1,12 +1,9 @@
-import { localizedAlternates } from '@/lib/metadata';
+import { buildPageMetadata } from '@/lib/metadata';
 import { ContentProvenance } from '@/components/content/content-provenance';
-import { SITE_NAME } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import {
   absoluteSiteUrl,
-  DEFAULT_OG_IMAGE,
   DEFAULT_OG_IMAGE_URL,
-  DEFAULT_TWITTER_IMAGE_URL
 } from '@/lib/site-config';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -28,7 +25,6 @@ import { ReadingProgress } from '@/components/content/reading-progress';
 import { SeriesSidebar } from '@/components/tutorials/series-sidebar';
 import { StepNav } from '@/components/tutorials/step-nav';
 import type { Locale } from '@/lib/content/types';
-import { toMetaDescription } from '@/lib/seo';
 
 type PageParams = { locale: string; series: string; step: string };
 
@@ -49,33 +45,19 @@ export async function generateMetadata({
   const resolved = await getStep(locale as Locale, series, step);
   if (!resolved) return {};
 
-  const currentUrl = absoluteSiteUrl(`/tutorials/${series}/${step}`, locale);
   const { title, summary, cover, date, updated, tags } = resolved.frontmatter;
-  const metaDescription = toMetaDescription(summary);
 
-  return {
+  return buildPageMetadata({
     title,
-    description: metaDescription,
+    description: summary,
     keywords: tags.join(', '),
-    alternates: localizedAlternates(`/tutorials/${series}/${step}`, locale),
-    openGraph: {
-      title,
-      description: metaDescription,
-      url: currentUrl,
-      siteName: SITE_NAME,
-      locale,
-      type: 'article',
-      publishedTime: date,
-      modifiedTime: updated ?? date,
-      images: cover ? [{ url: cover }] : [{ ...DEFAULT_OG_IMAGE, alt: metaDescription }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description: metaDescription,
-      images: cover ? [cover] : [DEFAULT_TWITTER_IMAGE_URL],
-    },
-  };
+    path: `/tutorials/${series}/${step}`,
+    locale,
+    type: 'article',
+    publishedTime: date,
+    modifiedTime: updated ?? date,
+    coverImage: cover,
+  });
 }
 
 export default async function TutorialStepPage({

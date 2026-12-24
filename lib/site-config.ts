@@ -11,9 +11,11 @@ export const SITE_PUBLISHER_NAME = 'Unofficial Translation Maintainers';
 export const OFFICIAL_PROJECT_URL =
   'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill';
 
-/** Stable, generated social-preview assets shared by every route tree. */
+/** Stable, generated social-preview and brand icon assets shared by every route tree. */
 export const DEFAULT_OG_IMAGE_URL = `${SITE_URL}/opengraph-image`;
 export const DEFAULT_TWITTER_IMAGE_URL = `${SITE_URL}/twitter-image`;
+export const SITE_ICON_URL = `${SITE_URL}/icon.png`;
+export const SITE_APPLE_ICON_URL = `${SITE_URL}/apple-icon.png`;
 export const DEFAULT_OG_IMAGE = {
   url: DEFAULT_OG_IMAGE_URL,
   width: 1200,
@@ -24,7 +26,7 @@ export const DEFAULT_OG_IMAGE = {
 
 /**
  * Build a canonical, locale-aware page URL. The production host enforces
- * trailing slashes, so every sitemap/RSS/JSON-LD URL should point directly
+ * trailing slashes, so every sitemap/RSS/JSON-LD page URL should point directly
  * at the final response instead of a redirecting variant.
  */
 export function absoluteSiteUrl(path = '/', locale = 'en'): string {
@@ -35,6 +37,17 @@ export function absoluteSiteUrl(path = '/', locale = 'en'): string {
       : `/${locale}${normalizedPath === '/' ? '' : normalizedPath}`;
   const finalPath = localizedPath.endsWith('/') ? localizedPath : `${localizedPath}/`;
   return `${SITE_URL}${finalPath}`;
+}
+
+/**
+ * Build an absolute URL for a static non-HTML asset (e.g. `/blog/rss.xml`
+ * or `/search-index.json`) where a trailing slash must NOT be appended.
+ */
+export function absoluteAssetUrl(path: string, locale = 'en'): string {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const localizedPath =
+    locale === 'en' ? normalizedPath : `/${locale}${normalizedPath}`;
+  return `${SITE_URL}${localizedPath}`;
 }
 
 /** External host that serves the live gallery demos + thumbnails. */

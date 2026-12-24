@@ -1,6 +1,5 @@
-import { localizedAlternates } from '@/lib/metadata';
+import { buildPageMetadata } from '@/lib/metadata';
 import { ContentProvenance } from '@/components/content/content-provenance';
-import { SITE_NAME } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -17,12 +16,9 @@ import { ReadingProgress } from '@/components/content/reading-progress';
 import { ArticleToc } from '@/components/content/article-toc';
 import { EndOfArticleCta } from '@/components/content/end-of-article-cta';
 import type { Locale } from '@/lib/content/types';
-import { toMetaDescription } from '@/lib/seo';
 import {
   absoluteSiteUrl,
-  DEFAULT_OG_IMAGE,
   DEFAULT_OG_IMAGE_URL,
-  DEFAULT_TWITTER_IMAGE_URL
 } from '@/lib/site-config';
 
 type PageParams = { locale: string; slug: string };
@@ -41,33 +37,19 @@ export async function generateMetadata({
   const post = await getPost(locale as Locale, slug);
   if (!post) return {};
 
-  const currentUrl = absoluteSiteUrl(`/blog/${slug}`, locale);
   const { title, summary, cover, date, updated, tags } = post.frontmatter;
-  const metaDescription = toMetaDescription(summary);
 
-  return {
+  return buildPageMetadata({
     title,
-    description: metaDescription,
+    description: summary,
     keywords: tags.join(', '),
-    alternates: localizedAlternates(`/blog/${slug}`, locale),
-    openGraph: {
-      title,
-      description: metaDescription,
-      url: currentUrl,
-      siteName: SITE_NAME,
-      locale,
-      type: 'article',
-      publishedTime: date,
-      modifiedTime: updated ?? date,
-      images: cover ? [{ url: cover }] : [{ ...DEFAULT_OG_IMAGE, alt: metaDescription }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description: metaDescription,
-      images: cover ? [cover] : [DEFAULT_TWITTER_IMAGE_URL],
-    },
-  };
+    path: `/blog/${slug}`,
+    locale,
+    type: 'article',
+    publishedTime: date,
+    modifiedTime: updated ?? date,
+    coverImage: cover,
+  });
 }
 
 export default async function BlogPostPage({

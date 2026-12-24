@@ -16,7 +16,6 @@ import {
 } from '@/lib/site-config';
 import { ThemeProvider } from '@/lib/theme-context';
 import { SearchIndexProvider } from '@/components/search/search-index-context';
-import { buildSearchIndex } from '@/lib/search-index';
 import { AnnouncementBar } from '@/components/announcement-bar';
 import type { Locale } from '@/lib/content/types';
 import { SkipLink } from '@/components/skip-link';
@@ -41,7 +40,6 @@ export async function RootShell({
   messages: Messages;
   children: React.ReactNode;
 }) {
-  const searchIndex = await buildSearchIndex(locale);
   const clientMessages = pickClientMessages(resolveCatalogMessages(messages));
 
   return (
@@ -66,7 +64,7 @@ export async function RootShell({
         />
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <ThemeProvider>
-            <SearchIndexProvider value={searchIndex}>
+            <SearchIndexProvider>
               <SkipLink />
               <AnnouncementBar />
               {children}

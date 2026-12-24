@@ -1,29 +1,19 @@
 import type { Metadata } from 'next';
-import { LegalContent, getLegalPageCopy } from '@/components/legal/legal-content';
-import { legalCanonicalUrl, legalLanguageAlternates } from '@/lib/legal-path';
+import { buildLegalMetadata, LegalContent } from '@/components/legal/legal-content';
 
 type PageParams = { locale: string };
 
 export async function generateMetadata({
-  params
+  params,
 }: {
   params: Promise<PageParams>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const pageCopy = getLegalPageCopy('contact', locale);
-
-  return {
-    title: `${pageCopy.title} | UI UX Pro Max Skill`,
-    description: pageCopy.description,
-    alternates: {
-      canonical: legalCanonicalUrl(locale, 'contact'),
-      languages: legalLanguageAlternates('contact')
-    }
-  };
+  return buildLegalMetadata('contact', locale);
 }
 
 export default async function ContactPage({
-  params
+  params,
 }: {
   params: Promise<PageParams>;
 }) {

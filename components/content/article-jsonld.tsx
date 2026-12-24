@@ -1,4 +1,8 @@
-import { SITE_PUBLISHER_NAME, SITE_URL } from '@/lib/site-config';
+import {
+  SITE_ICON_URL,
+  SITE_PUBLISHER_NAME,
+  SITE_URL,
+} from '@/lib/site-config';
 
 /**
  * Renders an Article (or TechArticle) JSON-LD blob inside the page body
@@ -38,6 +42,15 @@ export function ArticleJsonLd({
   keywords?: string[];
   image?: string;
 }) {
+  const maintainerEntity = {
+    '@type': authorType,
+    name: authorName,
+    ...(authorUrl ? { url: authorUrl } : {}),
+  };
+
+  const isAttributedTranslation =
+    contentKind === 'translation' && Boolean(sourceAuthor);
+
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': type,
@@ -47,11 +60,13 @@ export function ArticleJsonLd({
     datePublished,
     dateModified,
     inLanguage,
-    [contentKind === 'editorial' ? 'author' : 'editor']: {
-      '@type': authorType,
-      name: authorName,
-      ...(authorUrl ? { url: authorUrl } : {}),
-    },
+    author: isAttributedTranslation
+      ? {
+          '@type': 'Person',
+          name: sourceAuthor,
+          ...(sourceUrl ? { url: sourceUrl } : {}),
+        }
+      : maintainerEntity,
     publisher: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
@@ -59,14 +74,25 @@ export function ArticleJsonLd({
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_URL}/favicon.ico`,
+        url: SITE_ICON_URL,
+        width: 512,
+        height: 512,
       },
     },
   };
-  if (contentKind === 'translation' && sourceUrl && sourceAuthor) {
-    data.translationOfWork = { '@type': 'CreativeWork', url: sourceUrl, author: { '@type': 'Person', name: sourceAuthor } };
-    data.translator = data.editor;
+
+  if (isAttributedTranslation) {
+    data.translator = maintainerEntity;
+    data.editor = maintainerEntity;
+    if (sourceUrl) {
+      data.translationOfWork = {
+        '@type': 'CreativeWork',
+        url: sourceUrl,
+        author: { '@type': 'Person', name: sourceAuthor },
+      };
+    }
   }
+
   if (keywords && keywords.length > 0) data.keywords = keywords.join(', ');
   if (image) data.image = image;
 

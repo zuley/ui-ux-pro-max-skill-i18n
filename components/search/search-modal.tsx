@@ -44,7 +44,7 @@ export function SearchModal({
 
   useModalFocus({ open, onClose, containerRef: dialogRef, initialFocusRef: inputRef });
 
-  const contentItems = useSearchIndex();
+  const contentItems = useSearchIndex(open);
   const items = useMemo(() => {
     const defaults = buildDefaultItems(t, locale);
     const fromContent: SearchItem[] = contentItems.map((c) => ({

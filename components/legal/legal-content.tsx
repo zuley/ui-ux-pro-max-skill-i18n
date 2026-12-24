@@ -1,7 +1,23 @@
+import type { Metadata } from 'next';
 import siteCopy from '@/lib/site-copy.json';
-import { OFFICIAL_PROJECT_URL, SITE_ISSUES_URL } from '@/lib/site-config';
+import { BreadcrumbJsonLd } from '@/components/content/breadcrumb-jsonld';
+import { buildPageMetadata } from '@/lib/metadata';
+import { formatSectionTitle } from '@/lib/seo';
+import {
+  absoluteSiteUrl,
+  OFFICIAL_PROJECT_URL,
+  SITE_ISSUES_URL,
+} from '@/lib/site-config';
 type LegalPage = 'privacy' | 'terms' | 'contact' | 'about';
 type LegalLocale = 'en' | 'zh' | 'vi' | 'ja' | 'hi';
+
+const HOME_LABELS: Record<LegalLocale, string> = {
+  en: 'Home',
+  zh: '首页',
+  vi: 'Trang chủ',
+  ja: 'ホーム',
+  hi: 'होम',
+};
 
 type Section = {
   title: string;
@@ -584,10 +600,21 @@ export function getLegalPageCopy(page: LegalPage, locale: string): PageCopy {
   const pageCopy = copy[legalLocale][page];
   return {
     ...pageCopy,
-    description: page === 'privacy' || page === 'terms'
-      ? `${siteCopy[legalLocale].shortIdentity} — ${pageCopy.title}`
-      : page === 'about' ? siteCopy[legalLocale].shortIdentity : pageCopy.description,
+    description:
+      page === 'privacy' || page === 'terms'
+        ? `${siteCopy[legalLocale].shortIdentity} — ${pageCopy.description}`
+        : pageCopy.description,
   };
+}
+
+export function buildLegalMetadata(page: LegalPage, locale: string): Metadata {
+  const pageCopy = getLegalPageCopy(page, locale);
+  return buildPageMetadata({
+    title: formatSectionTitle(pageCopy.title, locale),
+    description: pageCopy.description,
+    path: `/${page}`,
+    locale,
+  });
 }
 
 function renderParagraph(paragraph: string) {
@@ -609,17 +636,26 @@ function renderParagraph(paragraph: string) {
 }
 
 export function LegalContent({ page, locale }: { page: LegalPage; locale: string }) {
-  const pageCopy = getLegalPageCopy(page, locale);
-  const identity = siteCopy[(locale in siteCopy ? locale : 'en') as keyof typeof siteCopy];
+  const legalLocale: LegalLocale =
+    locale === 'zh' || locale === 'vi' || locale === 'ja' || locale === 'hi' ? locale : 'en';
+  const pageCopy = getLegalPageCopy(page, legalLocale);
+  const identity = siteCopy[legalLocale];
+  const leadText = page === 'about' ? identity.shortIdentity : pageCopy.description;
 
   return (
     <main className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+      <BreadcrumbJsonLd
+        items={[
+          { name: HOME_LABELS[legalLocale], url: absoluteSiteUrl('/', legalLocale) },
+          { name: pageCopy.title, url: absoluteSiteUrl(`/${page}`, legalLocale) },
+        ]}
+      />
       <article className="glass-card p-6 sm:p-10">
         <p className="text-sm font-medium text-blue-600 dark:text-blue-400">{pageCopy.updated}</p>
         <h1 className="mt-3 font-heading text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
           {pageCopy.title}
         </h1>
-        <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">{pageCopy.description}</p>
+        <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">{leadText}</p>
         {page === 'privacy' || page === 'terms' ? <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">{identity.identity}</p> : null}
         <div className="mt-8 space-y-8">
           {pageCopy.sections.map((section) => (
