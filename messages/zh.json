@@ -286,7 +286,29 @@
           }
         ]
       },
-      "next": "下一步：阅读「How It Works」了解 Design System Generator 接到请求时具体在做什么，或者直接跳到「安装指南」。"
+      "next": "下一步：阅读「How It Works」了解 Design System Generator 接到请求时具体在做什么，或者直接跳到「安装指南」。",
+      "quickBox": {
+        "tocTitle": "30 秒快速上手",
+        "eyebrow": "30 秒速览",
+        "title": "三步完成安装并生成第一套设计系统",
+        "steps": [
+          {
+            "label": "1. 安装 CLI 工具",
+            "detail": "运行 [[cliInstall]]"
+          },
+          {
+            "label": "2. 按 AI 助手初始化",
+            "detail": "在项目根目录运行 uipro init --ai claude（或 cursor、windsurf、antigravity、codex）。"
+          },
+          {
+            "label": "3. 说明场景和约束",
+            "detail": "在 Claude Code 中直接提问。Cursor、Windsurf 和 Antigravity 用 /ui-ux-pro-max，Codex 用 $ui-ux-pro-max。"
+          }
+        ],
+        "installCta": "查看安装指南",
+        "promptsCta": "查看用法与提示词",
+        "examplesCta": "浏览 39+ 实时示例"
+      }
     },
     "dsg": {
       "overview": "上游 Python 生成器检索内置的产品、风格、配色、落地页和字体数据，并结合行业规则组织建议。AI 助手再使用输出实现界面。耗时取决于查询和运行环境。",
@@ -435,7 +457,7 @@
       "cliInstall": {
         "step1": {
           "title": "全局安装 CLI 工具",
-          "code": "npm install -g ui-ux-pro-max-cli@2.15.0"
+          "code": "[[cliInstall]]"
         },
         "step2": {
           "title": "进入你的项目目录",
@@ -497,7 +519,7 @@
         "steps": [
           {
             "text": "在准备电脑上新建并进入一个空的临时目录，运行下方固定版本命令，生成项目级 Claude Code 技能。",
-            "code": "npm exec --yes --package=ui-ux-pro-max-cli@2.15.0 -- uipro init --ai claude"
+            "code": "npm exec --yes --package=[[cliPackage]] -- uipro init --ai claude"
           },
           {
             "text": "将生成的整个 .claude/skills/ui-ux-pro-max/ 目录（含 SKILL.md、data/ 和 scripts/）复制到目标项目的同一相对路径。传输时包含隐藏目录；替换已有安装前先备份。",
@@ -981,6 +1003,16 @@
         }
       ],
       "next": "翻译或网页错误请使用下方本站反馈入口；技能或 CLI 缺陷请使用上游项目入口。本站不提供官方产品支持。"
+    },
+    "seo": {
+      "gettingStarted": {
+        "metaTitle": "快速上手与核心特性（[[styles]] 风格 · [[stacks]] 技术栈）",
+        "metaDescription": "快速了解 UI UX Pro Max Skill 架构与核心能力：[[styles]] 种 UI 风格、[[palettes]] 套配色、[[stacks]] 种技术栈与选型对比（非官方中文文档）。"
+      },
+      "examples": {
+        "metaTitle": "使用指南、调用命令与提示词模板",
+        "metaDescription": "按 Claude Code、Cursor、Windsurf、Codex 整理的调用语法（/ui-ux-pro-max、$ui-ux-pro-max）、可复制提示词模板与实战示例。"
+      }
     }
   },
   "stats": {
@@ -1325,7 +1357,12 @@
     "ctaMore": "更多文章",
     "latestTitle": "博客最新",
     "latestSubtitle": "本站整理的学习笔记与提示词示例，不代表官方发布。",
-    "seeAll": "查看全部文章"
+    "seeAll": "查看全部文章",
+    "metaTitle": "AI 界面设计博客：避坑指南、暗黑模式与 Design Tokens",
+    "metaDescription": "涵盖摆脱 AI 模板味（AI Slop）、暗黑模式对比度、字体搭配与 Design Tokens 的实战学习笔记。非官方独立整理，不代表官方发布。",
+    "featuredEyebrow": "高人气实战指南",
+    "featuredTitle": "推荐先读这三篇核心设计指南",
+    "allPostsTitle": "按主题浏览全部文章"
   },
   "tutorials": {
     "title": "教程",
@@ -1348,7 +1385,11 @@
         "title": "从零做一个 SaaS 落地页",
         "description": "把一个模糊的想法拆成 5 步，做出一个能上线的落地页。"
       }
-    }
+    },
+    "metaTitle": "分步实战教程：从零打造真实界面",
+    "metaDescription": "用 UI UX Pro Max Skill 跑通真实项目的分步实战教程：5 步构建 SaaS 落地页、选定配色与风格、增量迭代提示词并完成上线前检查。",
+    "stepsOverviewTitle": "包含的实战步骤",
+    "viewSeries": "查看完整系列"
   },
   "provenance": {
     "identity": "本站是 UI UX Pro Max Skill 的非官方多语言翻译站，负责翻译与整理文档。技能、CLI 和数据集由原作者维护；本站与原项目无隶属关系，也不代表官方。",

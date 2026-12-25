@@ -34,8 +34,11 @@ export async function generateMetadata({
   if (!isDocSlug(slug)) return {};
   const nav = docsNav.find((n) => n.slug === slug)!;
 
-  const pageTitle = formatSectionTitle(t(nav.titleKey), locale);
-  const pageDescription = `${t(nav.descriptionKey)} — ${t('common.description')}.`;
+  const rawTitle = nav.metaTitleKey ? t(nav.metaTitleKey) : t(nav.titleKey);
+  const pageTitle = formatSectionTitle(rawTitle, locale);
+  const pageDescription = nav.metaDescriptionKey
+    ? t(nav.metaDescriptionKey)
+    : `${t(nav.descriptionKey)} — ${t('common.description')}.`;
 
   return buildPageMetadata({
     title: pageTitle,
@@ -66,7 +69,7 @@ export default async function DocPage({
       : undefined;
   const current = docsNav[currentIndex]!;
 
-  const { toc, content } = getDocDefinition(slug, t);
+  const { toc, content } = getDocDefinition(slug, t, locale);
   const breadcrumbItems = [
     { name: t('navbar.home'), url: absoluteSiteUrl('/', locale) },
     ...(slug === 'getting-started'
@@ -97,7 +100,7 @@ export default async function DocPage({
     <DocsShell slug={slug} toc={toc}>
       <BreadcrumbJsonLd items={breadcrumbItems} />
       {faqItems.length > 0 ? <FaqJsonLd items={faqItems} /> : null}
-      <article className="glass-card p-6 sm:p-10">
+      <article className="glass-card p-6 sm:p-10 [&_section[id]]:scroll-mt-[calc(var(--announcement-height)+5rem)]">
         <h1 className="font-heading text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
           {t(current.titleKey)}
         </h1>

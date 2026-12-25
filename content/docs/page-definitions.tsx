@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import type { DocSlug } from '@/content/docs/nav';
 import type { TocItem } from '@/components/docs/docs-toc';
 import { CodeBlock } from '@/components/tutorial/code-block';
 import { Callout } from '@/components/tutorial/callout';
+import { docPath, examplesPath } from '@/lib/locale-path';
 
 export type Translator = ((key: string, values?: Record<string, unknown>) => string) & {
   raw: (key: string) => unknown;
@@ -93,10 +95,15 @@ function WorkflowDiagram({ steps }: { steps: { num: string; title: string }[] })
   );
 }
 
-export function getDocDefinition(slug: DocSlug, t: Translator): { toc: TocItem[]; content: React.ReactNode } {
+export function getDocDefinition(
+  slug: DocSlug,
+  t: Translator,
+  locale = 'en'
+): { toc: TocItem[]; content: React.ReactNode } {
   switch (slug) {
     case 'getting-started': {
       const toc: TocItem[] = [
+        { id: 'quick-start', title: t('docs.gettingStarted.quickBox.tocTitle') },
         { id: 'overview', title: t('docs.sections.overview') },
         { id: 'problem', title: t('docs.gettingStarted.problem.title') },
         { id: 'audience', title: t('docs.gettingStarted.audience.title') },
@@ -107,6 +114,7 @@ export function getDocDefinition(slug: DocSlug, t: Translator): { toc: TocItem[]
         { id: 'next', title: t('docs.sections.next') }
       ];
 
+      const quickSteps = t.raw('docs.gettingStarted.quickBox.steps') as { label: string; detail: string }[];
       const problemPoints = t.raw('docs.gettingStarted.problem.points') as { title: string; body: string }[];
       const audienceItems = t.raw('docs.gettingStarted.audience.items') as { role: string; body: string }[];
       const featureItems = t.raw('docs.gettingStarted.features.items') as { title: string; desc: string }[];
@@ -118,6 +126,53 @@ export function getDocDefinition(slug: DocSlug, t: Translator): { toc: TocItem[]
 
       const content = (
         <>
+          <section
+            id="quick-start"
+            className="@container mt-8 rounded-2xl border border-indigo-200/80 dark:border-indigo-400/20 bg-gradient-to-br from-indigo-50/70 via-white to-blue-50/50 dark:from-indigo-500/10 dark:via-white/[0.02] dark:to-blue-500/10 p-5 sm:p-6"
+          >
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              {t('docs.gettingStarted.quickBox.eyebrow')}
+            </div>
+            <h2 className="mt-1.5 font-heading text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
+              {t('docs.gettingStarted.quickBox.title')}
+            </h2>
+            <ol className="mt-4 grid grid-cols-1 gap-3 wrap-anywhere @lg:grid-cols-3">
+              {quickSteps.map((step) => (
+                <li
+                  key={step.label}
+                  className="rounded-xl border border-gray-200/70 dark:border-white/10 bg-white/80 dark:bg-black/25 p-3.5"
+                >
+                  <div className="font-heading text-sm font-semibold text-gray-900 dark:text-white">
+                    {step.label}
+                  </div>
+                  <p className="mt-1 text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
+                    {step.detail}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+              <Link
+                href={docPath(locale, 'cli-reference')}
+                className="inline-flex items-center rounded-lg bg-indigo-600 px-3.5 py-2 text-xs sm:text-sm font-medium text-white hover:bg-indigo-500 transition-colors"
+              >
+                {t('docs.gettingStarted.quickBox.installCta')}
+              </Link>
+              <Link
+                href={docPath(locale, 'examples')}
+                className="inline-flex items-center rounded-lg border border-gray-300/80 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3.5 py-2 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-white dark:hover:bg-white/10 transition-colors"
+              >
+                {t('docs.gettingStarted.quickBox.promptsCta')}
+              </Link>
+              <Link
+                href={examplesPath(locale)}
+                className="inline-flex items-center rounded-lg border border-gray-300/80 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3.5 py-2 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-white dark:hover:bg-white/10 transition-colors"
+              >
+                {t('docs.gettingStarted.quickBox.examplesCta')}
+              </Link>
+            </div>
+          </section>
+
           <section id="overview" className="mt-10">
             <h2 className="font-heading text-xl font-bold text-gray-900 dark:text-white">
               {t('docs.sections.overview')}

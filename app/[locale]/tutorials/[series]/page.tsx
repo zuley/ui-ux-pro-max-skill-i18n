@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
 import { BreadcrumbJsonLd } from '@/components/content/breadcrumb-jsonld';
+import { CollectionJsonLd } from '@/components/content/collection-jsonld';
 import { listSeries, getSeriesSteps } from '@/lib/content/tutorials';
 import {
   tutorialsIndexPath,
@@ -63,6 +64,17 @@ export default async function TutorialSeriesPage({
           { name: t('navbar.tutorials'), url: absoluteSiteUrl('/tutorials', locale) },
           { name: t(meta.titleKey), url: absoluteSiteUrl(`/tutorials/${series}`, locale) },
         ]}
+      />
+      <CollectionJsonLd
+        url={absoluteSiteUrl(`/tutorials/${series}`, locale)}
+        name={t(meta.titleKey)}
+        description={t(meta.descriptionKey)}
+        inLanguage={locale}
+        items={steps.map((step) => ({
+          name: step.frontmatter.title,
+          url: absoluteSiteUrl(`/tutorials/${series}/${step.stepSlug}`, locale),
+          description: step.frontmatter.summary,
+        }))}
       />
       <Link
         href={tutorialsIndexPath(locale)}

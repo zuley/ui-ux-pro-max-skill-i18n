@@ -286,7 +286,29 @@
           }
         ]
       },
-      "next": "Tiếp theo: đọc How It Works để xem Design System Generator làm gì khi nhận request, hoặc nhảy thẳng tới Hướng dẫn cài đặt."
+      "next": "Tiếp theo: đọc How It Works để xem Design System Generator làm gì khi nhận request, hoặc nhảy thẳng tới Hướng dẫn cài đặt.",
+      "quickBox": {
+        "tocTitle": "Tóm tắt bắt đầu nhanh",
+        "eyebrow": "Bắt đầu nhanh trong 30 giây",
+        "title": "Từ cài đặt đến design system đầu tiên trong 3 bước",
+        "steps": [
+          {
+            "label": "1. Cài đặt CLI",
+            "detail": "Cài phiên bản đã chỉ định bằng lệnh [[cliInstall]]"
+          },
+          {
+            "label": "2. Khởi tạo cho AI assistant",
+            "detail": "Chạy uipro init --ai claude (hoặc cursor, windsurf, antigravity, codex) tại thư mục dự án."
+          },
+          {
+            "label": "3. Gọi skill với ngữ cảnh cụ thể",
+            "detail": "Trò chuyện tự nhiên trong Claude Code. Dùng /ui-ux-pro-max trong Cursor, Windsurf và Antigravity, hoặc $ui-ux-pro-max trong Codex."
+          }
+        ],
+        "installCta": "Mở hướng dẫn cài đặt",
+        "promptsCta": "Cách dùng & Mẫu prompt",
+        "examplesCta": "Xem 39+ demo trực tiếp"
+      }
     },
     "dsg": {
       "overview": "Trình tạo Python của dự án gốc tìm trong dữ liệu sản phẩm, phong cách, màu sắc, landing và phông chữ rồi kết hợp đề xuất theo quy tắc ngành. Trợ lý AI dùng kết quả để triển khai giao diện. Thời gian phụ thuộc truy vấn và môi trường.",
@@ -435,7 +457,7 @@
       "cliInstall": {
         "step1": {
           "title": "Cài công cụ CLI toàn cục",
-          "code": "npm install -g ui-ux-pro-max-cli@2.15.0"
+          "code": "[[cliInstall]]"
         },
         "step2": {
           "title": "Điều hướng đến thư mục dự án",
@@ -497,7 +519,7 @@
         "steps": [
           {
             "text": "Trên máy chuẩn bị, tạo và vào một thư mục tạm trống. Chạy lệnh cố định phiên bản bên dưới để tạo skill Claude Code cho dự án.",
-            "code": "npm exec --yes --package=ui-ux-pro-max-cli@2.15.0 -- uipro init --ai claude"
+            "code": "npm exec --yes --package=[[cliPackage]] -- uipro init --ai claude"
           },
           {
             "text": "Sao chép toàn bộ .claude/skills/ui-ux-pro-max/, gồm SKILL.md, data/ và scripts/, vào cùng đường dẫn tương đối trong dự án đích. Bao gồm thư mục ẩn khi chuyển. Sao lưu bản cài hiện có trước khi thay thế.",
@@ -981,6 +1003,16 @@
         }
       ],
       "next": "Lỗi bản dịch hoặc trang web: dùng liên kết phản hồi của trang bên dưới. Lỗi skill hoặc CLI: dùng liên kết dự án gốc. Trang này không cung cấp hỗ trợ sản phẩm chính thức."
+    },
+    "seo": {
+      "gettingStarted": {
+        "metaTitle": "Bắt đầu nhanh & Tính năng cốt lõi ([[styles]] phong cách)",
+        "metaDescription": "Bắt đầu với UI UX Pro Max Skill: kiến trúc, [[styles]] phong cách UI, [[palettes]] bảng màu, [[stacks]] tech stack & so sánh quy trình — tài liệu dịch không chính thức."
+      },
+      "examples": {
+        "metaTitle": "Cách dùng, Lệnh gọi & Mẫu Prompt thực tế",
+        "metaDescription": "Mẫu prompt sao chép ngay, lệnh gọi (/ui-ux-pro-max, $ui-ux-pro-max) và ví dụ UI hoàn chỉnh cho Claude Code, Cursor, Windsurf và Codex."
+      }
     }
   },
   "stats": {
@@ -1325,7 +1357,12 @@
     "ctaMore": "Bài khác",
     "latestTitle": "Mới nhất từ blog",
     "latestSubtitle": "Ghi chú học tập và prompt được trang tổng hợp độc lập, không phải thông báo chính thức.",
-    "seeAll": "Xem tất cả bài viết"
+    "seeAll": "Xem tất cả bài viết",
+    "metaTitle": "Blog thiết kế UI với AI: Tránh AI Slop & Design Tokens",
+    "metaDescription": "Ghi chú thực hành về tránh giao diện AI rập khuôn, độ tương phản dark mode, phối font và design tokens với UI UX Pro Max Skill. Bản dịch không chính thức.",
+    "featuredEyebrow": "Bài viết thực hành nổi bật",
+    "featuredTitle": "Bắt đầu với 3 bài hướng dẫn thiết kế được đọc nhiều nhất",
+    "allPostsTitle": "Duyệt tất cả bài viết theo chủ đề"
   },
   "tutorials": {
     "title": "Hướng dẫn",
@@ -1348,7 +1385,11 @@
         "title": "Dựng một landing page SaaS",
         "description": "Từ một ý tưởng mơ hồ đến landing page xuất bản được, qua 5 bước."
       }
-    }
+    },
+    "metaTitle": "Hướng dẫn thực hành từng bước dựng UI thực tế",
+    "metaDescription": "Hướng dẫn thực hành với UI UX Pro Max Skill: dựng landing page SaaS trong 5 bước, chọn bảng màu, lặp prompt hiệu quả và kiểm tra trước khi xuất bản.",
+    "stepsOverviewTitle": "Các bước thực hành trong series",
+    "viewSeries": "Mở toàn bộ series"
   },
   "provenance": {
     "identity": "Đây là trang dịch đa ngôn ngữ không chính thức về UI UX Pro Max Skill. Trang dịch và sắp xếp tài liệu; tác giả gốc duy trì skill, CLI và dữ liệu. Trang không trực thuộc hay được dự án gốc bảo trợ.",

@@ -286,7 +286,29 @@
           }
         ]
       },
-      "next": "次へ: How It Works で Design System Generator がリクエスト時に何をしているか確認するか、すぐにインストールガイドへ進んでください。"
+      "next": "次へ: How It Works で Design System Generator がリクエスト時に何をしているか確認するか、すぐにインストールガイドへ進んでください。",
+      "quickBox": {
+        "tocTitle": "30 秒クイックスタート",
+        "eyebrow": "30 秒クイックスタート",
+        "title": "インストールから最初のデザインシステム生成まで 3 ステップ",
+        "steps": [
+          {
+            "label": "1. CLI をインストール",
+            "detail": "[[cliInstall]] を実行します。"
+          },
+          {
+            "label": "2. 利用する AI 向けに初期化",
+            "detail": "プロジェクトルートで uipro init --ai claude（cursor / windsurf / antigravity / codex 等）を実行。"
+          },
+          {
+            "label": "3. 具体的なプロンプトで呼び出す",
+            "detail": "Claude Code は自然な対話で自動起動。Cursor / Windsurf / Antigravity は /ui-ux-pro-max、Codex は $ui-ux-pro-max を使用。"
+          }
+        ],
+        "installCta": "インストールガイドを見る",
+        "promptsCta": "使い方・プロンプト集",
+        "examplesCta": "39+ 件のデモを見る"
+      }
     },
     "dsg": {
       "overview": "上流の Python 生成器は内蔵の製品、スタイル、配色、ランディング、フォントのデータを検索し、業種ルールで提案をまとめます。AI 助手がその出力を使って UI を実装します。処理時間はクエリと環境に依存します。",
@@ -435,7 +457,7 @@
       "cliInstall": {
         "step1": {
           "title": "CLI ツールをグローバルにインストール",
-          "code": "npm install -g ui-ux-pro-max-cli@2.15.0"
+          "code": "[[cliInstall]]"
         },
         "step2": {
           "title": "プロジェクトディレクトリへ移動",
@@ -497,7 +519,7 @@
         "steps": [
           {
             "text": "準備用コンピューターで空の一時フォルダーを作成し、そこへ移動します。下のバージョン固定コマンドでプロジェクト用の Claude Code スキルを生成します。",
-            "code": "npm exec --yes --package=ui-ux-pro-max-cli@2.15.0 -- uipro init --ai claude"
+            "code": "npm exec --yes --package=[[cliPackage]] -- uipro init --ai claude"
           },
           {
             "text": "生成された .claude/skills/ui-ux-pro-max/ 全体を、SKILL.md、data/、scripts/ を含めてコピー先プロジェクトの同じ相対パスへ配置します。隠しフォルダーも転送し、既存のインストールを置き換える前にバックアップしてください。",
@@ -981,6 +1003,16 @@
         }
       ],
       "next": "翻訳・サイトの誤りは下の当サイト窓口へ、スキル・CLI の不具合は上流プロジェクトへご報告ください。当サイトは公式サポートを提供しません。"
+    },
+    "seo": {
+      "gettingStarted": {
+        "metaTitle": "クイックスタート＆主要機能（[[styles]] スタイル）",
+        "metaDescription": "UI UX Pro Max Skill の全体像を把握：アーキテクチャ、[[styles]] 種のスタイル、[[palettes]] 配色、[[stacks]] 技術スタックと代替手法比較（非公式日本語ドキュメント）。"
+      },
+      "examples": {
+        "metaTitle": "使い方・呼び出しコマンド＆プロンプト集",
+        "metaDescription": "Claude Code・Cursor・Windsurf・Codex 向けの呼び出しコマンド（/ui-ux-pro-max、$ui-ux-pro-max）とそのまま使えるプロンプト例・実践サンプル集。"
+      }
     }
   },
   "stats": {
@@ -1325,7 +1357,12 @@
     "ctaMore": "他の記事",
     "latestTitle": "ブログの最新記事",
     "latestSubtitle": "当サイトが整理した学習ノートとプロンプト例です。公式発表ではありません。",
-    "seeAll": "すべての記事を見る"
+    "seeAll": "すべての記事を見る",
+    "metaTitle": "AI UI デザインブログ：AI スロップ回避・配色・トークン",
+    "metaDescription": "AI スロップ回避、ダークモードのコントラスト、フォントペアリング、デザイントークンの実践ノート。UI UX Pro Max Skill 非公式学習メモ。",
+    "featuredEyebrow": "人気の実践ガイド",
+    "featuredTitle": "まず読みたい 3 本のコアデザインガイド",
+    "allPostsTitle": "トピック別にすべての記事を見る"
   },
   "tutorials": {
     "title": "チュートリアル",
@@ -1348,7 +1385,11 @@
         "title": "SaaS のランディングページを作る",
         "description": "ぼんやりとしたアイデアから 5 ステップで公開できる LP まで。"
       }
-    }
+    },
+    "metaTitle": "実践チュートリアル：ステップ形式で UI を構築",
+    "metaDescription": "UI UX Pro Max Skill で実務レベルの UI を作るステップガイド：5 ステップの SaaS LP 構築、配色選定、プロンプト反復改善、公開前チェックリスト。",
+    "stepsOverviewTitle": "含まれる実践ステップ",
+    "viewSeries": "シリーズ全体を見る"
   },
   "provenance": {
     "identity": "当サイトは UI UX Pro Max Skill の非公式多言語翻訳サイトです。文書の翻訳・整理を行い、スキル、CLI、データセットは原作者が管理します。原プロジェクトとは無関係で、公式の承認を受けていません。",

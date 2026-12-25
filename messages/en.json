@@ -286,7 +286,29 @@
           }
         ]
       },
-      "next": "Next: read How It Works to see exactly what the Design System Generator does when you make a request, or jump straight to the Installation Guide."
+      "next": "Next: read How It Works to see exactly what the Design System Generator does when you make a request, or jump straight to the Installation Guide.",
+      "quickBox": {
+        "tocTitle": "Quick Start Summary",
+        "eyebrow": "30-second quick start",
+        "title": "From install to your first design system in 3 steps",
+        "steps": [
+          {
+            "label": "1. Install CLI",
+            "detail": "Install the pinned version with [[cliInstall]]"
+          },
+          {
+            "label": "2. Initialize for your assistant",
+            "detail": "Run uipro init --ai claude (or cursor, windsurf, antigravity, codex) in your project root."
+          },
+          {
+            "label": "3. Invoke with a concrete prompt",
+            "detail": "Chat naturally in Claude Code. Use /ui-ux-pro-max in Cursor, Windsurf and Antigravity, or $ui-ux-pro-max in Codex."
+          }
+        ],
+        "installCta": "Open Installation Guide",
+        "promptsCta": "How to Use & Prompts",
+        "examplesCta": "Browse 39+ Live Demos"
+      }
     },
     "dsg": {
       "overview": "The upstream Python generator searches bundled product, style, palette, landing and typography data, then combines recommendations using industry rules. The AI assistant separately uses that output to implement an interface. Runtime varies with the query and environment.",
@@ -435,7 +457,7 @@
       "cliInstall": {
         "step1": {
           "title": "Install CLI tool globally",
-          "code": "npm install -g ui-ux-pro-max-cli@2.15.0"
+          "code": "[[cliInstall]]"
         },
         "step2": {
           "title": "Navigate to your project directory",
@@ -497,7 +519,7 @@
         "steps": [
           {
             "text": "On the preparation computer, create and enter a new empty temporary folder. Run the pinned command below to generate a project-local Claude Code skill.",
-            "code": "npm exec --yes --package=ui-ux-pro-max-cli@2.15.0 -- uipro init --ai claude"
+            "code": "npm exec --yes --package=[[cliPackage]] -- uipro init --ai claude"
           },
           {
             "text": "Copy the entire generated .claude/skills/ui-ux-pro-max/ directory, including SKILL.md, data/ and scripts/, to the same relative path in the destination project. Include hidden directories when transferring files. Back up an existing installation before replacing it.",
@@ -981,6 +1003,16 @@
         }
       ],
       "next": "For translation or website errors, use the site feedback link below. For skill or CLI defects, use the upstream project link. This site does not provide official product support."
+    },
+    "seo": {
+      "gettingStarted": {
+        "metaTitle": "Quick Start & Core Features ([[styles]] Styles)",
+        "metaDescription": "Get started with UI UX Pro Max Skill: architecture, [[styles]] UI styles, [[palettes]] palettes, [[stacks]] stacks & workflow guide — unofficial docs."
+      },
+      "examples": {
+        "metaTitle": "How to Use, Commands & Prompt Templates",
+        "metaDescription": "Copy-paste prompt templates, slash commands (/ui-ux-pro-max, $ui-ux-pro-max), and worked UI examples for Claude Code, Cursor, Windsurf, and Codex."
+      }
     }
   },
   "stats": {
@@ -1325,7 +1357,12 @@
     "ctaMore": "More posts",
     "latestTitle": "Latest from the blog",
     "latestSubtitle": "Independent learning notes and prompt examples; not official project announcements.",
-    "seeAll": "See all posts"
+    "seeAll": "See all posts",
+    "metaTitle": "AI UI Design Blog: Anti-Slop & Token Guides",
+    "metaDescription": "Practical notes on avoiding AI slop, dark mode contrast, font pairings, and design tokens with UI UX Pro Max Skill. Unofficial independent learning notes.",
+    "featuredEyebrow": "Most-read practical guides",
+    "featuredTitle": "Start with these high-impact design guides",
+    "allPostsTitle": "Browse all articles by topic"
   },
   "tutorials": {
     "title": "Tutorials",
@@ -1348,7 +1385,11 @@
         "title": "Build a SaaS landing page",
         "description": "From a vague idea to a shipped landing page in five focused steps."
       }
-    }
+    },
+    "metaTitle": "Step-by-Step UI Tutorials & Walkthroughs",
+    "metaDescription": "Hands-on tutorials for shipping real UIs with UI UX Pro Max Skill: build a 5-step SaaS landing page, choose palettes, iterate prompts, and verify UX.",
+    "stepsOverviewTitle": "Included walkthrough steps",
+    "viewSeries": "Open full series"
   },
   "provenance": {
     "identity": "An unofficial multilingual translation site for UI UX Pro Max Skill. We translate and organize documentation; the original authors maintain the skill, CLI and datasets. We are not affiliated with or endorsed by the original project.",

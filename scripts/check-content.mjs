@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { catalogTokens } from '../lib/catalog-tokens.mjs';
 
 const root = process.cwd();
 const locales = ['en', 'zh', 'vi', 'ja', 'hi'];
 const snapshot = JSON.parse(await readFile('lib/upstream-content.json', 'utf8'));
+const tokens = catalogTokens(snapshot);
 const siteCopy = JSON.parse(await readFile('lib/site-copy.json', 'utf8'));
 const messages = Object.fromEntries(await Promise.all(locales.map(async locale => [
   locale, JSON.parse(await readFile(`messages/${locale}.json`, 'utf8'))
@@ -25,11 +27,14 @@ for (const locale of locales) {
     check(en.has(key), `${locale}: unexpected ${key}`);
     check(!/\buipro-cli\b|\+palette|\+style|\+font|design-system\/MASTER\.md|design-system\/pages\//.test(value), `${locale}.${key}: stale command/path`);
     for (const [, token] of value.matchAll(/\[\[([a-zA-Z]+)\]\]/g)) {
-      check(token in snapshot.counts, `${locale}.${key}: unknown catalog token ${token}`);
+      check(Object.hasOwn(tokens, token), `${locale}.${key}: unknown catalog token ${token}`);
     }
     const variables = text => [...text.matchAll(/\{(\w+)(?:[,}])/g)].map(match => match[1]).sort().join(',');
     if (en.has(key)) check(variables(value) === variables(en.get(key)), `${locale}.${key}: ICU placeholders differ`);
   }
+  check(entries.get('docs.gettingStarted.quickBox.steps.0.detail')?.includes('[[cliInstall]]'), `${locale}: quick start must use [[cliInstall]]`);
+  check(entries.get('docs.cli.cliInstall.step1.code') === '[[cliInstall]]', `${locale}: install guide must use [[cliInstall]]`);
+  check(entries.get('docs.cli.manualInstall.steps.0.code')?.includes('--package=[[cliPackage]]'), `${locale}: manual install must use [[cliPackage]]`);
   check(Object.keys(messages[locale].techStacks.stacks).length === snapshot.counts.stacks, `${locale}: stack count mismatch`);
   check(messages[locale].provenance.identity === siteCopy[locale].identity, `${locale}: site identity differs between legal and content pages`);
   check(messages[locale].provenance.maintainer === siteCopy[locale].maintainer, `${locale}: maintainer identity differs`);
