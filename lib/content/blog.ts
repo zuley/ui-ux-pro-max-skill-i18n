@@ -107,6 +107,53 @@ export async function getAllTags(
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
 }
 
+/**
+ * Returns up to `limit` related posts for internal topic-cluster linking.
+ * Prioritizes explicit `relatedSlugs` from frontmatter, then fills any
+ * remaining slots by shared tag overlap and recency.
+ */
+export async function getRelatedPosts(
+  locale: Locale,
+  currentSlug: string,
+  tags: string[],
+  relatedSlugs: string[] = [],
+  limit = 3
+): Promise<PostSummary[]> {
+  const all = await getAllPosts(locale);
+  const bySlug = new Map(all.map((p) => [p.slug, p]));
+  const picked: PostSummary[] = [];
+  const seen = new Set<string>([currentSlug]);
+
+  for (const slug of relatedSlugs) {
+    if (seen.has(slug)) continue;
+    const match = bySlug.get(slug);
+    if (match) {
+      picked.push(match);
+      seen.add(slug);
+      if (picked.length >= limit) return picked;
+    }
+  }
+
+  const tagSet = new Set(tags);
+  const remaining = all
+    .filter((p) => !seen.has(p.slug))
+    .map((post) => {
+      const overlap = post.frontmatter.tags.filter((t) => tagSet.has(t)).length;
+      return { post, overlap };
+    })
+    .sort(
+      (a, b) =>
+        b.overlap - a.overlap ||
+        b.post.frontmatter.date.localeCompare(a.post.frontmatter.date)
+    );
+
+  for (const { post } of remaining) {
+    picked.push(post);
+    if (picked.length >= limit) break;
+  }
+  return picked;
+}
+
 // ---------------------------------------------------------------------------
 // internals
 // ---------------------------------------------------------------------------

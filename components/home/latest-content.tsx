@@ -25,7 +25,13 @@ export async function LatestContent({ locale }: { locale: Locale }) {
     getTranslations({ locale }),
   ]);
 
-  const latestPosts = posts.slice(0, 3);
+  const latestPosts = [...posts]
+    .sort((a, b) => {
+      const aTime = a.frontmatter.updated ?? a.frontmatter.date;
+      const bTime = b.frontmatter.updated ?? b.frontmatter.date;
+      return bTime.localeCompare(aTime) || b.frontmatter.date.localeCompare(a.frontmatter.date);
+    })
+    .slice(0, 6);
   const featuredSeries = series.slice(0, 3);
 
   if (latestPosts.length === 0 && featuredSeries.length === 0) return null;

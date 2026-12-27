@@ -1,14 +1,30 @@
 ---
-title: "避免 AI slop：让 Claude 生成的界面不像 AI 做的 7 个 Prompt 技巧"
-summary: "具体参照、明确约束与有意识的设计选择，有助于减少 AI 界面的模板感。本文整理七种可尝试的提示词技巧，实际效果应在自己的项目中验证。"
-date: 2026-05-22
-tags: [prompt, design-system, claude-skills]
+title: 避免 AI slop：让 Claude 生成的界面不像 AI 做的 7 个 Prompt 技巧
+summary: 具体参照、明确约束与有意识的设计选择，有助于减少 AI 界面的模板感。本文整理七种可尝试的提示词技巧，实际效果应在自己的项目中验证。
+date: '2026-05-22'
+tags:
+  - prompt
+  - design-system
+  - claude-skills
 author: team
-updated: 2026-11-03
+updated: '2026-12-25'
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: '2026-12-25'
+seoTitle: 避免 AI Slop 提示词：让 AI 界面去模板化的 7 个技巧
+relatedSlugs:
+  - claude-code-ui-ux-skills-guide
+  - dark-mode-thats-actually-dark
+  - glassmorphism-neumorphism-flat
+faq:
+  - q: 什么是 Anti-AI Slop Prompt（去模板味提示词）？
+    a: 它通过具体的视觉参照、显式禁用清单（禁止默认 Inter、紫蓝渐变与三栏卡片套路）、明确栅格与单一视觉焦点，替代“现代、简洁”等空泛形容词。
+  - q: 为什么 AI 编程助手总是默认生成 Inter 字体和紫色渐变？
+    a: 在缺少约束时，模型会向训练语料中最常见的 SaaS 模板均值收敛，导致界面高度雷同。
+  - q: 如何在多次对话中保持界面风格一致？
+    a: >-
+      可使用上游 UI UX Pro Max Skill CLI 配合 --persist 生成
+      design-system/<project-slug>/MASTER.md，并在后续编辑前要求助手先读取该文件。
 ---
-
 具体参照、明确约束与有意识的设计选择，有助于减少 AI 界面的模板感。本文整理七种可尝试的提示词技巧，实际效果应在自己的项目中验证。
 
 ## 1. 用具体的参照物，而不是「modern」
@@ -102,3 +118,18 @@ AI 生成的文案读起来经常像产品需求文档，然后这种调调又�
 如果你想要看起来像设计师做的东西，那你就得在 Prompt 里**做设计师的工作**：
 挑风格、挑字体、挑配色、挑那个最响的元素。Skill 存在的意义，就是让
 「从一个精选集合里挑」变成阻力最小的路径，让你不用每次都从零写这些决定。
+
+## 可直接复制的 Anti-AI Slop 约束模板
+
+<CodeBlock
+  title="可复制的反模板味约束清单"
+  language="text"
+  code={`Anti-AI Slop 约束：
+- 视觉参照：瑞士平面排版 + Linear 2024 产品页密度（禁止写“现代简洁”）
+- 显式禁用：默认 Inter/Roboto、紫蓝渐变背景、纯白底三栏图标卡片、悬浮大阴影
+- 字体搭配：1 个高辨识度标题字体 + 1 个中性正文字体
+- 色彩系统：1 套中性灰层级 + 仅用于主 CTA 的单一强调色
+- 空间栅格：12 列栅格、8px 基准间距、使用 1px 细线替代重阴影`}
+/>
+
+结合 [39+ 实时设计系统示例](/zh/examples/) 与 [Claude Code UI/UX Skill 完整配置指南](/zh/blog/claude-code-ui-ux-skills-guide/)，你可以更快落地稳定的界面约束。

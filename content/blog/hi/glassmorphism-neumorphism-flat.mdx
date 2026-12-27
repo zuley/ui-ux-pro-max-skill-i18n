@@ -1,14 +1,32 @@
 ---
-title: "Glassmorphism, neumorphism या flat: mood board नहीं, निर्णय लेने की guide"
-summary: "Glassmorphism, neumorphism और flat में contrast, rendering तथा रखरखाव के अलग समझौते हैं। यह अध्ययन के लिए तुलना है, मूल skill के नियम बनाने का दावा नहीं।"
-date: 2026-06-04
-tags: [styles, design-system, accessibility]
+title: 'Glassmorphism, neumorphism या flat: mood board नहीं, निर्णय लेने की guide'
+summary: >-
+  Glassmorphism, neumorphism और flat में contrast, rendering तथा रखरखाव के अलग
+  समझौते हैं। यह अध्ययन के लिए तुलना है, मूल skill के नियम बनाने का दावा नहीं।
+date: '2026-06-04'
+tags:
+  - styles
+  - design-system
+  - accessibility
 author: team
-updated: 2026-11-03
+updated: '2026-12-25'
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: '2026-12-25'
+seoTitle: 'Glassmorphism vs Neumorphism vs Flat UI: प्रैक्टिकल गाइड'
+relatedSlugs:
+  - avoiding-ai-slop
+  - dark-mode-thats-actually-dark
+  - ai-ui-design-system-prompt-checklist
+faq:
+  - q: Flat डिज़ाइन को डिफ़ॉल्ट कब चुनें?
+    a: >-
+      डेटा-प्रधान डैशबोर्ड, सख़्त WCAG कॉन्ट्रास्ट और तेज़ मोबाइल परफ़ॉर्मेंस के
+      लिए Flat सबसे सुरक्षित विकल्प है।
+  - q: Glassmorphism मोबाइल स्क्रॉलिंग को धीमा क्यों कर सकता है?
+    a: >-
+      backdrop-filter: blur() हर फ्रेम पर बैकग्राउंड को दोबारा रेंडर करता है;
+      इसे केवल नेविगेशन बार जैसे 1–2 हिस्सों तक सीमित रखें।
 ---
-
 Glassmorphism, neumorphism और flat में contrast, rendering तथा रखरखाव के अलग समझौते हैं। यह अध्ययन के लिए तुलना है, मूल skill के नियम बनाने का दावा नहीं।
 
 ## Glassmorphism: blur की कीमत पर उधार ली गई depth
@@ -62,3 +80,16 @@ Team without a design reviewer?      no      no         yes`}
 />
 
 यह सीमा मॉडल अपने-आप नहीं देगा, जबकि design reviewer इसी पर ज़ोर देता। Styles वे costumes नहीं जिन्हें page पहनता है; वे budgets हैं जिन्हें page खर्च करता है। वही style चुनें जिसकी लागत आपका product वहन कर सके।
+
+## Tailwind CSS v4 कोड तुलना
+
+<CodeBlock
+  title="Scoped Tailwind patterns"
+  language="html"
+  code={`<!-- Glassmorphism with fallback -->
+<header class="bg-white/95 dark:bg-slate-900/95 supports-[backdrop-filter]:bg-white/75 supports-[backdrop-filter]:backdrop-blur-md border-b border-slate-200/80 dark:border-white/10">
+<!-- Flat 2.0 card -->
+<article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">`}
+/>
+
+[39+ लाइव डेमो गैलरी](/hi/examples/) और [Dark Mode UI डिज़ाइन गाइड](/hi/blog/dark-mode-thats-actually-dark/) देखें।

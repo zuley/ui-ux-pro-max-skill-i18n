@@ -1,14 +1,25 @@
 ---
-title: "सफ़ेद पर धूसर text की महामारी: light mode में AI interfaces contrast क्यों खोते हैं"
-summary: "हर कोई dark mode audit करता है; AI output वास्तव में light mode में fail होता है। Generated UI की उन चार जगहों की field guide जहाँ न पढ़ा जाने वाला gray text ship होता है—और हर समस्या रोकने वाले prompt blocks।"
-date: 2026-06-01
-tags: [accessibility, color, design-system]
+title: >-
+  सफ़ेद पर धूसर text की महामारी: light mode में AI interfaces contrast क्यों
+  खोते हैं
+summary: >-
+  हर कोई dark mode audit करता है; AI output वास्तव में light mode में fail होता
+  है। Generated UI की उन चार जगहों की field guide जहाँ न पढ़ा जाने वाला gray
+  text ship होता है—और हर समस्या रोकने वाले prompt blocks।
+date: '2026-06-01'
+tags:
+  - accessibility
+  - color
+  - design-system
 author: team
-updated: 2026-11-03
+updated: '2026-11-03'
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: '2026-11-03'
+relatedSlugs:
+  - dark-mode-thats-actually-dark
+  - glassmorphism-neumorphism-flat
+  - design-tokens-before-components
 ---
-
 हमने पहले [सचमुच dark दिखने वाले dark mode](/hi/blog/dark-mode-thats-actually-dark) के बारे में लिखा था। यह उसका companion लेख है—और अधिक नुकसान वाले विषय पर: **generated UIs वास्तव में light mode में contrast fail करते हैं**, क्योंकि failure screenshot में अच्छा दिखता है।
 
 Pattern हमेशा वही है। मॉडल visual hierarchy चाहता है और सबसे सस्ती hierarchy opacity है: headline लगभग काली, बाकी हर “secondary” चीज़ सुरुचिपूर्ण gray में। Secondary का एक level ठीक है। लेकिन generated pages इसे बार-बार लागू करते हैं—secondary की भी secondary—और तीसरे level तक pricing caveats सफ़ेद पर `#9CA3AF` हो जाते हैं। Ratio 2.5:1। Body text के लिए WCAG AA की न्यूनतम सीमा **4.5:1** है।

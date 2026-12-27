@@ -1,14 +1,32 @@
 ---
-title: "सचमुच dark दिखने वाला dark mode—और आपका AI बार-बार फीका डिज़ाइन क्यों बनाता है"
-summary: "अधिकतर AI-generated dark mode, saturation घटाए हुए light mode से अधिक कुछ नहीं। जानें कि अपनी अलग सोच वाला dark mode कैसे माँगें—ऐसा नहीं जो dark होने के लिए माफ़ी माँगता लगे।"
-date: 2026-05-27
-tags: [dark-mode, design-system, prompt]
+title: सचमुच dark दिखने वाला dark mode—और आपका AI बार-बार फीका डिज़ाइन क्यों बनाता है
+summary: >-
+  सही सतह स्तर (#0F172A / #182235), स्पष्ट डार्क एक्सेंट, WCAG AA जाँच और
+  Tailwind CSS टोकन टेम्पलेट के साथ धुंधले AI डार्क मोड को सुधारें।
+date: '2026-05-27'
+tags:
+  - dark-mode
+  - design-system
+  - prompt
 author: team
-updated: 2026-11-03
+updated: '2026-12-25'
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: '2026-12-25'
+seoTitle: 'Dark Mode UI डिज़ाइन गाइड: असली Color Tokens और कॉन्ट्रास्ट'
+relatedSlugs:
+  - the-gray-on-white-epidemic
+  - design-tokens-before-components
+  - avoiding-ai-slop
+faq:
+  - q: डार्क मोड में शुद्ध काला (#000000) बैकग्राउंड क्यों टालें?
+    a: >-
+      शुद्ध काला बैकग्राउंड सफेद टेक्स्ट पर तेज़ चमक पैदा करता है और कार्ड्स की
+      गहराई खत्म कर देता है।
+  - q: डार्क मोड में बिना शैडो के एलिवेशन कैसे दिखाएँ?
+    a: >-
+      ऊपर आने वाली सतहों को थोड़ा हल्का रखें (#0F172A -> #182235 -> #22304A) और
+      1px बॉर्डर का उपयोग करें।
 ---
-
 आप Claude से “यही page dark mode में” माँगते हैं और वह तकनीकी रूप से dark चीज़ देता है—`bg-gray-900`, `text-gray-300`, हर icon अपने ही थोड़ा फीके version में—लेकिन page की रीढ़ गायब हो जाती है। Contrast सपाट लगता है, accent color कीचड़ जैसा और पूरा design **भेष बदला light mode** लगता है, dark के लिए बनाया design नहीं।
 
 यह AI slop के सबसे आम रूपों में से एक है और इसका कारण स्पष्ट है: मॉडल dark mode को light theme का transform मान रहा है। वही hierarchy, वही accent, shadow का वही तरीका—बस उलट दिया। अच्छा dark mode ऐसा नहीं होता; इसलिए परिणाम बार-बार गलत आता है।
@@ -89,3 +107,21 @@ of its light counterpart, change it.`}
 ---
 
 रंग सुझाव --domain color से खोजें। परिणाम सत्यापित dark variant नहीं है; हर theme के semantic tokens तय करें और वास्तविक UI में contrast जाँचें।
+
+## Tailwind CSS के लिए डार्क टोकन टेम्पलेट
+
+<CodeBlock
+  title="Dark-mode semantic tokens"
+  language="css"
+  code={`:root.dark {
+  --bg-canvas: #0f172a;
+  --bg-surface: #182235;
+  --bg-elevated: #22304a;
+  --border-subtle: #2b3954;
+  --text-primary: #e5ecf6;
+  --text-muted: #94a3b8;
+  --accent-primary: #818cf8;
+}`}
+/>
+
+लाइट मोड कॉन्ट्रास्ट के लिए [सफेद पर ग्रे टेक्स्ट की समस्या](/hi/blog/the-gray-on-white-epidemic/) और [कंपोनेंट्स से पहले टोकन](/hi/blog/design-tokens-before-components/) पढ़ें।

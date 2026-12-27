@@ -1,0 +1,54 @@
+---
+title: "Claude Code के लिए UI UX Skills: सेटअप, वर्कफ़्लो और प्रॉम्प्ट गाइड"
+seoTitle: "Claude Code UI UX Skill गाइड: सेटअप और प्रैक्टिकल वर्कफ़्लो"
+summary: "Claude Code को संरचित UI/UX डिज़ाइन स्किल्स के साथ कैसे चलाएँ: सामान्य प्रॉम्प्ट, CLAUDE.md और लोकल स्किल की तुलना, CLI 2.15.0 इंस्टॉलेशन और वर्कफ़्लो।"
+date: 2026-12-25
+updated: 2026-12-25
+tags: [claude-skills, design-system, prompt, workflow]
+relatedSlugs: [avoiding-ai-slop, ai-ui-design-system-prompt-checklist, design-tokens-before-components]
+faq:
+  - q: "CLAUDE.md और लोकल .claude/skills/ UI/UX Skill में क्या अंतर है?"
+    a: "CLAUDE.md में छोटे स्थायी प्रोजेक्ट नियम रहते हैं, जबकि .claude/skills/ में डिज़ाइन डेटासेट और Python सर्च स्क्रिप्ट रहती है जिसे Claude Code ज़रूरत पड़ने पर लोड करता है।"
+  - q: "स्किल को प्रोजेक्ट-लेवल पर इंस्टॉल करें या ग्लोबल?"
+    a: "टीम प्रोजेक्ट के लिए uipro init --ai claude चलाएँ और व्यक्तिगत क्रॉस-प्रोजेक्ट उपयोग के लिए --global विकल्प जोड़ें।"
+author: team
+contentKind: editorial
+reviewedAt: 2026-12-25
+---
+
+Claude Code लॉजिक और टाइपसेफ कोड लिखने में मज़बूत है, लेकिन बिना स्पष्ट विज़ुअल सीमाओं के यह सामान्य SaaS टेम्पलेट बना देता है। एक समर्पित **UI UX Skill** जोड़ने से सहायक को संरचित डिज़ाइन मार्गदर्शन मिलता है।
+
+यह स्वतंत्र अध्ययन गाइड मूल `ui-ux-pro-max-cli@2.15.0` रिलीज़ के साथ व्यावहारिक सेटअप प्रक्रिया समझाती है।
+
+## चरण 1: Claude Code के लिए मूल स्किल इंस्टॉल करें (CLI 2.15.0)
+
+<CodeBlock
+  title="प्रोजेक्ट और ग्लोबल इंस्टॉल कमांड"
+  language="bash"
+  code={`python3 --version
+npm install -g ui-ux-pro-max-cli@2.15.0
+cd /path/to/your/project
+uipro init --ai claude
+
+# वैकल्पिक ग्लोबल इंस्टॉल (~/.claude/skills/)
+uipro init --ai claude --global`}
+/>
+
+Cursor, Windsurf, Codex और Antigravity निर्देशों के लिए [इंस्टॉलेशन गाइड](/hi/docs/cli-reference/) देखें।
+
+## चरण 2: कंपोनेंट्स से पहले डिज़ाइन सिस्टम फ़ाइल बनाएँ
+
+<CodeBlock
+  title="डिज़ाइन सिस्टम और अलग स्टैक सर्च (CLI 2.15.0)"
+  language="bash"
+  code={`python3 .claude/skills/ui-ux-pro-max/scripts/search.py \\
+  "b2b fintech analytics dashboard dark mode" \\
+  --design-system -p "acme-analytics" --persist
+
+python3 .claude/skills/ui-ux-pro-max/scripts/search.py \\
+  "forms accessibility tables" --stack shadcn`}
+/>
+
+CLI 2.15.0 में `--design-system` और `--stack` को अलग-अलग चलाकर दोनों आउटपुट तथा `design-system/<project-slug>/MASTER.md` Claude Code को संदर्भ के रूप में दें।
+
+आगे पढ़ने के लिए [Anti-AI Slop Prompts गाइड](/hi/blog/avoiding-ai-slop/), [AI UI डिज़ाइन प्रॉम्प्ट चेकलिस्ट](/hi/blog/ai-ui-design-system-prompt-checklist/) और [39+ लाइव डेमो गैलरी](/hi/examples/) देखें।

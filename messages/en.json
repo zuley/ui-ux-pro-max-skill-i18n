@@ -1362,7 +1362,10 @@
     "metaDescription": "Practical notes on avoiding AI slop, dark mode contrast, font pairings, and design tokens with UI UX Pro Max Skill. Unofficial independent learning notes.",
     "featuredEyebrow": "Most-read practical guides",
     "featuredTitle": "Start with these high-impact design guides",
-    "allPostsTitle": "Browse all articles by topic"
+    "allPostsTitle": "Browse all articles by topic",
+    "relatedTitle": "Related guides",
+    "faqTitle": "Frequently asked questions",
+    "ctaInstall": "Open installation guide"
   },
   "tutorials": {
     "title": "Tutorials",

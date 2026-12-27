@@ -1,0 +1,47 @@
+---
+title: "AI UI डिज़ाइन प्रॉम्प्ट: संपूर्ण चेकलिस्ट और डिज़ाइन टोकन हब"
+seoTitle: "AI UI डिज़ाइन प्रॉम्प्ट: संपूर्ण चेकलिस्ट और टोकन सिस्टम"
+summary: "6-चरणीय AI UI डिज़ाइन प्रॉम्प्ट चेकलिस्ट जो Anti-AI Slop, विज़ुअल स्टाइल, डिज़ाइन टोकन, लाइट/डार्क कॉन्ट्रास्ट, फ़ॉन्ट पेयरिंग और लैंडिंग पेज क्रम को जोड़ती है।"
+date: 2026-12-24
+updated: 2026-12-25
+tags: [prompt, design-system, design-tokens, tailwind]
+relatedSlugs: [avoiding-ai-slop, claude-code-ui-ux-skills-guide, design-tokens-before-components]
+faq:
+  - q: "हर AI UI प्रॉम्प्ट में कौन से चार तत्व होने चाहिए?"
+    a: "प्रोडक्ट डोमेन, लक्षित स्क्रीन (लैंडिंग पेज/डैशबोर्ड), निषेध सूची के साथ स्पष्ट विज़ुअल स्टाइल, और सतह/टेक्स्ट/बॉर्डर के लिए सेमैंटिक टोकन।"
+  - q: "कंपोनेंट्स से पहले डिज़ाइन टोकन क्यों परिभाषित करें?"
+    a: "पहले CSS वेरिएबल तय करने से पूरे प्रोजेक्ट में अलग-अलग हार्डकोडेड रंग फैलने से रुकते हैं।"
+author: team
+contentKind: editorial
+reviewedAt: 2026-12-25
+---
+
+अधिकांश सामान्य दिखने वाले AI इंटरफ़ेस पहले प्रॉम्प्ट में ही दिशा खो देते हैं। यह हब हमारे सभी प्रमुख डिज़ाइन लेखों को एक 6-चरणीय चेकलिस्ट में जोड़ता है।
+
+## 6-चरणीय AI UI प्रॉम्प्ट ब्लूप्रिंट
+
+1. **सामान्य डिफ़ॉल्ट रोकें** — [Anti-AI Slop Prompts के 7 तरीके](/hi/blog/avoiding-ai-slop/)
+2. **सीमित विज़ुअल स्टाइल चुनें** — [Glassmorphism vs Neumorphism vs Flat UI](/hi/blog/glassmorphism-neumorphism-flat/)
+3. **कंपोनेंट्स से पहले टोकन तय करें** — [कंपोनेंट्स से पहले टोकन](/hi/blog/design-tokens-before-components/)
+4. **लाइट और डार्क कॉन्ट्रास्ट अलग-अलग जाँचें** — [सफेद पर ग्रे टेक्स्ट](/hi/blog/the-gray-on-white-epidemic/) और [Dark Mode UI डिज़ाइन गाइड](/hi/blog/dark-mode-thats-actually-dark/)
+5. **स्पष्ट फ़ॉन्ट भूमिकाएँ तय करें** — [Inter से आगे फ़ॉन्ट पेयरिंग](/hi/blog/font-pairing-beyond-inter/)
+6. **लैंडिंग पेज सेक्शन क्रमबद्ध करें** — [सेक्शन क्रम और विश्वास](/hi/blog/landing-page-section-order/)
+
+<CodeBlock
+  title="संपूर्ण AI UI प्रॉम्प्ट टेम्पलेट"
+  language="text"
+  code={`Product & Surface:
+- Product: [B2B developer analytics platform]
+- Surface: [Marketing landing page + interactive metrics preview]
+- Stack: [Next.js + Tailwind CSS v4 + semantic HTML]
+
+Visual Style & Prohibitions:
+- Style: Flat 2.0 with 1px hairline borders; glassmorphism only on sticky header
+- Forbidden: Inter/Roboto defaults, purple gradients, 3-up icon feature cards
+
+Tokens (define CSS custom properties FIRST):
+- Light canvas: #F8FAFC | surface: #FFFFFF | text: #0F172A | muted: #475569
+- Dark canvas: #0F172A | surface: #182235 | elevated: #22304A | text: #E5ECF6`}
+/>
+
+आगे के अभ्यास के लिए [Claude Code UI UX Skill गाइड](/hi/blog/claude-code-ui-ux-skills-guide/), [5-चरणीय SaaS लैंडिंग पेज ट्यूटोरियल](/hi/tutorials/build-a-saas-landing/) और [39+ लाइव डेमो](/hi/examples/) देखें।

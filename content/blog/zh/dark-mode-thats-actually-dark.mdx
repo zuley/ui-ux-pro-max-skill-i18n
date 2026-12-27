@@ -1,14 +1,28 @@
 ---
-title: "真正「黑」的暗色模式——为什么 AI 生成出来的总像糊了一层"
-summary: "AI 生成的暗色模式大部分就是把亮色模式饱和度拉低。这篇讲怎么把它当成「另一套设计」来写 Prompt，而不是让模型对亮色模式做一次机械反色。"
-date: 2026-05-27
-tags: [dark-mode, design-system, prompt]
+title: 真正「黑」的暗色模式——为什么 AI 生成出来的总像糊了一层
+summary: >-
+  用真实暗黑表面色阶（#0F172A / #182235）、提亮后的暗色强调色、WCAG AA 对比度检查与可复制 Tailwind Token
+  提示词，彻底解决 AI 生成暗黑模式发灰发糊的问题。
+date: '2026-05-27'
+tags:
+  - dark-mode
+  - design-system
+  - prompt
 author: team
-updated: 2026-11-03
+updated: '2026-12-25'
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: '2026-12-25'
+seoTitle: 暗黑模式 UI 设计指南：真实表面色阶、Token 与对比度实战
+relatedSlugs:
+  - the-gray-on-white-epidemic
+  - design-tokens-before-components
+  - avoiding-ai-slop
+faq:
+  - q: 为什么暗黑模式不宜直接使用纯黑（#000000）背景？
+    a: '纯黑背景容易导致白字产生强烈光晕并吞噬层级感；带微弱色相倾向的深色画布（如 #0F172A 或 #14161A）更容易构建清晰的表面层次。'
+  - q: 暗黑模式下没有阴影怎么表达卡片层级？
+    a: '遵循“越靠前的表面越亮”原则（如底色 #0F172A → 卡片 #182235 → 浮层 #22304A），并辅以 1px 低饱和有色边框。'
 ---
-
 你让 Claude「把这一页换成暗色模式」，它给你的东西从技术上讲**是**暗
 的——`bg-gray-900`、`text-gray-300`、所有图标都变成了灰扑扑的版本——
 但是页面没了骨头。对比度发飘，主色像泥巴，整个东西看着就像**亮色
@@ -111,3 +125,21 @@ reviewedAt: 2026-11-03
 ---
 
 配色建议可通过上游搜索脚本的 --domain color 获取。配色结果不等于已验证的暗色变体；应为各主题定义语义 Token，并检查真实界面的对比度。
+
+## Tailwind CSS 暗黑语义色阶 Token 起步模板
+
+<CodeBlock
+  title="暗黑模式三层表面与文本 Token"
+  language="css"
+  code={`:root.dark {
+  --bg-canvas: #0f172a;
+  --bg-surface: #182235;
+  --bg-elevated: #22304a;
+  --border-subtle: #2b3954;
+  --text-primary: #e5ecf6;
+  --text-muted: #94a3b8;
+  --accent-primary: #818cf8;
+}`}
+/>
+
+如果浅色模式同样存在灰字对比度不足的问题，可以对照阅读 [白底灰字流行病：浅色模式对比度排查](/zh/blog/the-gray-on-white-epidemic/) 与 [先建 Design Tokens 再写组件](/zh/blog/design-tokens-before-components/)。

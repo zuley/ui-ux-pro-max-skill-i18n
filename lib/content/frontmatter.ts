@@ -17,12 +17,20 @@ const isoDate = z
 const authorIds = Object.keys(AUTHORS) as [string, ...string[]];
 const authorEnum = z.enum(authorIds);
 
+const faqItemSchema = z.object({
+  q: z.string().min(1),
+  a: z.string().min(1),
+});
+
 const baseSchema = z.object({
   title: z.string().min(1),
+  seoTitle: z.string().min(1).max(80).optional(),
   summary: z.string().min(1).max(280),
   date: isoDate,
   updated: isoDate.optional(),
   tags: z.array(z.string().min(1)).default([]),
+  relatedSlugs: z.array(z.string().min(1)).optional(),
+  faq: z.array(faqItemSchema).optional(),
   author: authorEnum.default(DEFAULT_AUTHOR_ID),
   contentKind: z.enum(['unverified', 'translation', 'editorial']),
   reviewedAt: isoDate,

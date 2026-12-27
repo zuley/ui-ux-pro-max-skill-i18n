@@ -1362,7 +1362,10 @@
     "metaDescription": "Ghi chú thực hành về tránh giao diện AI rập khuôn, độ tương phản dark mode, phối font và design tokens với UI UX Pro Max Skill. Bản dịch không chính thức.",
     "featuredEyebrow": "Bài viết thực hành nổi bật",
     "featuredTitle": "Bắt đầu với 3 bài hướng dẫn thiết kế được đọc nhiều nhất",
-    "allPostsTitle": "Duyệt tất cả bài viết theo chủ đề"
+    "allPostsTitle": "Duyệt tất cả bài viết theo chủ đề",
+    "relatedTitle": "Bài viết liên quan",
+    "faqTitle": "Câu hỏi thường gặp",
+    "ctaInstall": "Mở hướng dẫn cài đặt"
   },
   "tutorials": {
     "title": "Hướng dẫn",

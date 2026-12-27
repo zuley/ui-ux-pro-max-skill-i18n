@@ -1,14 +1,32 @@
 ---
-title: "Dark mode thực sự tối — và tại sao AI cứ sinh ra màu bùn"
-summary: "Hầu hết dark mode do AI sinh ra chỉ là light mode với saturation giảm xuống. Đây là cách prompt để có dark mode có quan điểm riêng của nó, không phải cái ngại ngùng vì tối."
-date: 2026-05-27
-tags: [dark-mode, design-system, prompt]
+title: Dark mode thực sự tối — và tại sao AI cứ sinh ra màu bùn
+summary: >-
+  Khắc phục dark mode mờ nhạt do AI sinh ra bằng thang màu bề mặt (#0F172A /
+  #182235), màu nhấn sáng hơn, kiểm tra WCAG AA và mẫu CSS tokens cho Tailwind.
+date: '2026-05-27'
+tags:
+  - dark-mode
+  - design-system
+  - prompt
 author: team
-updated: 2026-11-03
+updated: '2026-12-25'
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: '2026-12-25'
+seoTitle: 'Thiết kế Dark Mode UI: Color Tokens & Độ tương phản thực tế'
+relatedSlugs:
+  - the-gray-on-white-epidemic
+  - design-tokens-before-components
+  - avoiding-ai-slop
+faq:
+  - q: 'Vì sao dark mode nên tránh nền đen tuyệt đối #000000?'
+    a: >-
+      Nền đen tuyệt đối làm chữ trắng bị chói và triệt tiêu cảm giác chiều sâu
+      giữa các lớp thẻ.
+  - q: Làm sao tạo độ nổi trong dark mode khi không dùng đổ bóng?
+    a: >-
+      Tăng dần độ sáng của bề mặt nổi (#0F172A -> #182235 -> #22304a) kết hợp
+      viền 1px có sắc độ.
 ---
-
 Bạn yêu cầu Claude "trang này nhưng dark mode" và nó trả về thứ gì đó
 về mặt kỹ thuật là tối — `bg-gray-900`, `text-gray-300`, mọi icon giờ
 là phiên bản desaturated nhẹ hơn — nhưng trang đó **mất cột sống**.
@@ -125,3 +143,21 @@ có quan điểm riêng của nó.
 ---
 
 Tìm gợi ý màu bằng --domain color. Kết quả không phải biến thể tối đã kiểm chứng: hãy định nghĩa token cho từng theme và kiểm tra tương phản thực tế.
+
+## Bộ CSS Tokens khởi đầu cho Dark Mode
+
+<CodeBlock
+  title="Semantic surface tokens"
+  language="css"
+  code={`:root.dark {
+  --bg-canvas: #0f172a;
+  --bg-surface: #182235;
+  --bg-elevated: #22304a;
+  --border-subtle: #2b3954;
+  --text-primary: #e5ecf6;
+  --text-muted: #94a3b8;
+  --accent-primary: #818cf8;
+}`}
+/>
+
+Đọc thêm [vấn đề chữ xám trên nền trắng ở light mode](/vi/blog/the-gray-on-white-epidemic/) và [Token trước component](/vi/blog/design-tokens-before-components/).

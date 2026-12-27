@@ -1,15 +1,36 @@
 ---
 title: "Avoiding AI slop: 7 prompt techniques to stop your interfaces from looking generic"
-summary: "Specific references, explicit constraints and deliberate choices can make AI-generated interfaces less generic. This article organizes seven prompt techniques to try; their effectiveness should be checked in your own project."
+seoTitle: "Anti-AI Slop Prompts: 7 Techniques for Better AI UI"
+summary: "Specific references, explicit constraints and a copy-paste anti-AI slop prompt checklist to make AI-generated interfaces less generic. Verify every visual choice in your own project."
 date: 2026-05-22
 tags: [prompt, design-system, claude-skills]
+relatedSlugs: [claude-code-ui-ux-skills-guide, dark-mode-thats-actually-dark, glassmorphism-neumorphism-flat]
+faq:
+  - q: "What is an anti-AI slop prompt?"
+    a: "An anti-AI slop prompt replaces vague adjectives like 'modern' or 'clean' with explicit prohibitions (banned fonts, gradients, and card clichés), a named visual reference, a concrete spacing grid, and a single focal hierarchy decision."
+  - q: "Why do AI coding tools default to Inter and purple gradients?"
+    a: "Without explicit constraints, models average across common SaaS templates from training data—producing Inter typography, purple-to-indigo gradients, centered heroes, and three-column icon cards."
+  - q: "How do I keep design rules consistent across sessions?"
+    a: "Use the upstream UI UX Pro Max Skill CLI with --persist to generate design-system/<project-slug>/MASTER.md, then instruct your assistant to read that file before editing UI components."
 author: team
-updated: 2026-11-03
+updated: 2026-12-25
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: 2026-12-25
 ---
 
-Specific references, explicit constraints and deliberate choices can make AI-generated interfaces less generic. This article organizes seven prompt techniques to try; their effectiveness should be checked in your own project.
+Specific references, explicit constraints and deliberate choices can make AI-generated interfaces less generic. This article organizes seven prompt techniques to try—starting with a copy-paste anti-AI slop prompt block you can paste into Claude Code, Cursor, Windsurf, or Codex today.
+
+<CodeBlock
+  title="Copy-paste anti-AI slop prompt starter"
+  language="text"
+  code={`Anti-AI Slop Constraints:
+- Reference: Swiss editorial layout + Linear 2024 product density (not "modern SaaS")
+- Forbidden: Inter/Roboto defaults, purple-to-indigo gradients, 3-up icon feature cards, glow drop shadows
+- Typography: pick one expressive display font + one neutral body font (no generic sans-only pairing)
+- Palette: 1 neutral surface scale + 1 restrained accent used ONLY for primary actions
+- Layout: 12-column grid, 8px spacing unit, 1px hairline borders instead of heavy shadows
+- Hierarchy: one bold visual focal point per viewport; everything else recedes`}
+/>
 
 ## 1. Anchor in a specific reference, not "modern"
 
@@ -44,9 +65,7 @@ the top of the prompt does more than three paragraphs of positive direction.
 
 ## 3. Pick from a curated set instead of asking the AI to choose
 
-Use the upstream search script with --domain style, --domain color or --domain typography. Treat returned names as recommendations and verify their fit; this site does not provide its own design catalog.
-
-Use the upstream search script with --domain style, --domain color or --domain typography. Treat returned names as recommendations and verify their fit; this site does not provide its own design catalog.
+Use the upstream search script with `--domain style`, `--domain color` or `--domain typography` to pick concrete candidates before generating components. Treat returned names as recommendations and verify contrast and fit in your own project. You can also inspect visual references in the [live design system examples](/examples/) or study concrete typeface decisions in [Beyond Inter: font pairing](/blog/font-pairing-beyond-inter/).
 
 ## 4. Demand one strong visual decision per screen
 
@@ -110,6 +129,5 @@ constraint.
 
 If you want output that looks like a designer made it, you have to do the
 designer's job *in the prompt*: pick the style, pick the type, pick the
-palette, pick the one loud thing. The Skill exists to make picking from
-a curated set the path of least resistance, so you do not have to write
-those decisions from scratch every time.
+palette, pick the one loud thing. To see how these constraints come together
+in a real five-step build, walk through the [Build a SaaS landing page tutorial](/tutorials/build-a-saas-landing/) or review the [UI UX Skills for Claude Code guide](/blog/claude-code-ui-ux-skills-guide/).

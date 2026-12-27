@@ -1,14 +1,28 @@
 ---
-title: "本当に暗いダークモード——AI がいつも半端な暗さしか出せない理由"
-summary: "AI 生成のダークモードはほとんど、彩度を落としただけのライトモードだ。言い訳がましくない、ダーク専用の意見を持ったテーマをプロンプトで引き出す方法を書く。"
-date: 2026-05-27
-tags: [dark-mode, design-system, prompt]
+title: 本当に暗いダークモード——AI がいつも半端な暗さしか出せない理由
+summary: >-
+  濁った AI 生成ダークモードを改善：サーフェス階調（#0F172A / #182235）、高輝度アクセント、WCAG AA 検証、Tailwind
+  向けトークン設計を実例付きで解説。
+date: '2026-05-27'
+tags:
+  - dark-mode
+  - design-system
+  - prompt
 author: team
-updated: 2026-11-03
+updated: '2026-12-25'
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: '2026-12-25'
+seoTitle: ダークモード UI 設計ガイド：配色トークンとコントラスト実践
+relatedSlugs:
+  - the-gray-on-white-epidemic
+  - design-tokens-before-components
+  - avoiding-ai-slop
+faq:
+  - q: ダークモードで純黒（#000000）背景を避けるべき理由は？
+    a: 白文字のにじみを招き、カードやパネル間の奥行き表現が潰れるためです。#0F172A などの微色ダークベースが扱いやすくなります。
+  - q: 影の代わりにダークモードで高さを示す方法は？
+    a: '前面の要素ほどサーフェス明度を上げる（#0F172A → #182235 → #22304A）ことで自然な階層を作れます。'
 ---
-
 クロードに「同じページをダークモードにして」と頼むと、技術的には
 暗い何かが返ってくる——`bg-gray-900`、`text-gray-300`、アイコンは
 どれも少し彩度を落としたバージョン——でも、ページは<strong>背骨を失っている</strong>。
@@ -125,3 +139,21 @@ AI ダークモードだ。
 ---
 
 配色の提案は --domain color で検索できます。結果は検証済みダーク版ではありません。テーマ別のトークンを定義し、実際の表示でコントラストを確認してください。
+
+## Tailwind CSS 向けダークセマンティックトークン例
+
+<CodeBlock
+  title="ダークモード用サーフェストークン"
+  language="css"
+  code={`:root.dark {
+  --bg-canvas: #0f172a;
+  --bg-surface: #182235;
+  --bg-elevated: #22304a;
+  --border-subtle: #2b3954;
+  --text-primary: #e5ecf6;
+  --text-muted: #94a3b8;
+  --accent-primary: #818cf8;
+}`}
+/>
+
+ライトモードのコントラスト問題は [白背景にグレー文字の問題](/ja/blog/the-gray-on-white-epidemic/) と [コンポーネントより先にトークン設計](/ja/blog/design-tokens-before-components/) をご覧ください。

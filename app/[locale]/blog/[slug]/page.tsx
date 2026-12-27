@@ -5,16 +5,18 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { Clock, ArrowLeft } from 'lucide-react';
-import { getPost, listAllSlugs } from '@/lib/content/blog';
+import { getPost, getRelatedPosts, listAllSlugs } from '@/lib/content/blog';
 import { isFallback } from '@/lib/content/fallback';
 import { getAuthor } from '@/lib/authors';
 import { blogIndexPath } from '@/lib/locale-path';
 import { LocaleFallbackBanner } from '@/components/content/locale-fallback-banner';
 import { ArticleJsonLd } from '@/components/content/article-jsonld';
 import { BreadcrumbJsonLd } from '@/components/content/breadcrumb-jsonld';
+import { FaqJsonLd } from '@/components/content/faq-jsonld';
 import { ReadingProgress } from '@/components/content/reading-progress';
 import { ArticleToc } from '@/components/content/article-toc';
 import { EndOfArticleCta } from '@/components/content/end-of-article-cta';
+import { RelatedPosts } from '@/components/blog/related-posts';
 import type { Locale } from '@/lib/content/types';
 import {
   absoluteSiteUrl,
@@ -37,10 +39,11 @@ export async function generateMetadata({
   const post = await getPost(locale as Locale, slug);
   if (!post) return {};
 
-  const { title, summary, cover, date, updated, tags } = post.frontmatter;
+  const { title, seoTitle, summary, cover, date, updated, tags } =
+    post.frontmatter;
 
   return buildPageMetadata({
-    title,
+    title: seoTitle ?? title,
     description: summary,
     keywords: tags.join(', '),
     path: `/blog/${slug}`,
@@ -64,10 +67,20 @@ export default async function BlogPostPage({
   const post = await getPost(typedLocale, slug, { includeBody: true });
   if (!post || !post.Body) notFound();
 
-  const t = await getTranslations({ locale });
+  const [t, relatedPosts] = await Promise.all([
+    getTranslations({ locale }),
+    getRelatedPosts(
+      typedLocale,
+      slug,
+      post.frontmatter.tags,
+      post.frontmatter.relatedSlugs,
+      3
+    ),
+  ]);
   const author = getAuthor(post.frontmatter.author, locale);
   const showFallback = isFallback(typedLocale, post.sourceLocale);
   const canonicalUrl = absoluteSiteUrl(`/blog/${slug}`, locale);
+  const faqItems = post.frontmatter.faq ?? [];
 
   // Re-typed alias avoids TS narrowing churn when destructuring the
   // optional Body component below.
@@ -116,6 +129,7 @@ export default async function BlogPostPage({
           { name: post.frontmatter.title, url: canonicalUrl },
         ]}
       />
+      {faqItems.length > 0 ? <FaqJsonLd items={faqItems} /> : null}
 
       <Link
         href={blogIndexPath(locale)}
@@ -189,12 +203,49 @@ export default async function BlogPostPage({
           <Body />
         </div>
 
+        {faqItems.length > 0 ? (
+          <section
+            aria-labelledby="article-faq-heading"
+            className="mt-14 pt-10 border-t border-gray-200/70 dark:border-white/10"
+          >
+            <h2
+              id="article-faq-heading"
+              className="font-heading text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight"
+            >
+              {t('blog.faqTitle')}
+            </h2>
+            <div className="mt-4 space-y-3">
+              {faqItems.map((item) => (
+                <details
+                  key={item.q}
+                  className="rounded-xl border border-gray-200/70 dark:border-white/10 bg-white/70 dark:bg-black/20 p-4"
+                >
+                  <summary className="cursor-pointer font-heading text-sm sm:text-base font-semibold text-gray-900 dark:text-white">
+                    {item.q}
+                  </summary>
+                  <p className="mt-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                    {item.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <RelatedPosts
+          posts={relatedPosts}
+          locale={locale}
+          title={t('blog.relatedTitle')}
+          minReadLabel={(n) => t('blog.minRead', { n })}
+        />
+
         <EndOfArticleCta
           locale={locale}
           eyebrow={t('blog.ctaEyebrow')}
           title={t('blog.ctaTitle')}
           description={t('blog.ctaDescription')}
-          tryLabel={t('blog.ctaTry')}
+          installLabel={t('blog.ctaInstall')}
+          upstreamLabel={t('blog.ctaTry')}
           rssLabel={t('blog.ctaRss')}
           moreLabel={t('blog.ctaMore')}
         />

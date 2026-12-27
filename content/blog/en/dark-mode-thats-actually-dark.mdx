@@ -1,12 +1,21 @@
 ---
 title: "Dark mode that's actually dark — and why your AI keeps generating mush"
-summary: "Most AI-generated dark mode is just light mode with the saturation pulled down. Here is how to prompt for a dark mode that has its own opinions, not one that apologises for being dark."
+seoTitle: "Dark Mode UI Design: Real Color Tokens & Contrast Guide"
+summary: "Fix muddy AI dark mode with real surface elevation tokens (#0F172A, #1E293B), lifted dark accents, WCAG AA contrast checks, and copy-paste Tailwind CSS prompts."
 date: 2026-05-27
 tags: [dark-mode, design-system, prompt]
+relatedSlugs: [the-gray-on-white-epidemic, design-tokens-before-components, avoiding-ai-slop]
+faq:
+  - q: "Why should dark mode UI avoid pure black (#000000) backgrounds?"
+    a: "Pure black creates harsh halation with white text and strips depth from adjacent surfaces. Tinted dark bases like #0F172A or #14161A preserve readable elevation layers."
+  - q: "How do you show elevation in dark mode without heavy shadows?"
+    a: "Instead of dark box-shadows that vanish against a dark canvas, elevate cards and modals by stepping surface lightness upward (for example #0F172A base -> #181D2B card -> #22293B popover) paired with crisp 1px borders."
+  - q: "Why do light-mode brand accents look muddy in dark mode?"
+    a: "Saturated mid-dark accents (like #4F46E5) lose luminance contrast against dark surfaces. Shift the accent upward in lightness (such as #818CF8) while keeping the same hue family and verify >=4.5:1 text contrast."
 author: team
-updated: 2026-11-03
+updated: 2026-12-25
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: 2026-12-25
 ---
 
 You ask Claude for "the same page in dark mode" and it gives you something
@@ -126,6 +135,24 @@ The model will happily do the inversion if you ask for the inversion.
 Ask instead for the **design**, and tell it that the dark theme has
 its own opinions.
 
+## Starter semantic tokens for Tailwind CSS
+
+Pair your prompt with an explicit three-level surface scale so the assistant never falls back to generic inverted grays:
+
+<CodeBlock
+  title="Dark-mode semantic surface & text tokens"
+  language="css"
+  code={`:root.dark {
+  --bg-canvas: #0f172a;     /* base viewport canvas */
+  --bg-surface: #182235;    /* elevated cards and panels */
+  --bg-elevated: #22304a;   /* modals, dropdowns, active controls */
+  --border-subtle: #2b3954; /* tinted 1px structural divider */
+  --text-primary: #e5ecf6;  /* ~14:1 contrast without pure-white glare */
+  --text-muted: #94a3b8;    /* >=4.5:1 on both canvas and surface */
+  --accent-primary: #818cf8;/* lifted luminance vs light-mode #4f46e5 */
+}`}
+/>
+
 ---
 
-For palette suggestions, run the upstream search script with --domain color. A palette result is not a verified dark-theme variant: define semantic tokens for each theme and test contrast on the actual rendered surfaces.
+For palette suggestions, run the upstream search script with `--domain color`. A palette result is not a verified dark-theme variant: define semantic tokens for each theme and test contrast on the actual rendered surfaces. If your light mode also suffers from washed-out body copy, see [The gray-on-white epidemic](/blog/the-gray-on-white-epidemic/) and [Tokens before components](/blog/design-tokens-before-components/).

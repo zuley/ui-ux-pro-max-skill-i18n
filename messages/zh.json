@@ -1362,7 +1362,10 @@
     "metaDescription": "涵盖摆脱 AI 模板味（AI Slop）、暗黑模式对比度、字体搭配与 Design Tokens 的实战学习笔记。非官方独立整理，不代表官方发布。",
     "featuredEyebrow": "高人气实战指南",
     "featuredTitle": "推荐先读这三篇核心设计指南",
-    "allPostsTitle": "按主题浏览全部文章"
+    "allPostsTitle": "按主题浏览全部文章",
+    "relatedTitle": "相关推荐阅读",
+    "faqTitle": "常见问题",
+    "ctaInstall": "查看安装指南"
   },
   "tutorials": {
     "title": "教程",

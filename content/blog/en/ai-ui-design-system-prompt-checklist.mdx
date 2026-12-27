@@ -1,0 +1,84 @@
+---
+title: "AI UI design prompts: the complete checklist and token system hub"
+seoTitle: "AI UI Design Prompts: Complete Checklist & Token System"
+summary: "A six-stage AI UI design prompt checklist connecting anti-AI slop constraints, design tokens, color contrast, font pairings, visual styles, and landing-page structure."
+date: 2026-12-24
+updated: 2026-12-25
+tags: [prompt, design-system, design-tokens, tailwind]
+relatedSlugs: [avoiding-ai-slop, claude-code-ui-ux-skills-guide, design-tokens-before-components]
+faq:
+  - q: "What should every AI UI design prompt include before generating code?"
+    a: "Include four concrete inputs: product domain, target surface (landing page, dashboard, checkout), explicit visual/style constraints with a prohibition list, and a semantic token block for surfaces, text, and borders."
+  - q: "Why should design tokens be written before asking AI for components?"
+    a: "Defining CSS variables and semantic Tailwind tokens first prevents the assistant from hardcoding inconsistent hex codes and gray shades across dozens of generated components."
+  - q: "How do I iterate on an AI-generated UI without breaking layout consistency?"
+    a: "Fix one dimension per follow-up prompt—such as spacing, contrast, or typography scale—instead of asking the model to 'redesign everything from scratch'."
+author: team
+contentKind: editorial
+reviewedAt: 2026-12-25
+---
+
+Most weak AI-generated interfaces fail before a single line of JSX is written: the prompt asks for `"a clean, modern UI"` and leaves layout hierarchy, typography, contrast, and tokens completely unspecified.
+
+This hub organizes the complete six-stage **AI UI design prompt system** across our learning guides so you can move from vague requirements to maintainable, accessible interfaces in Claude Code, Cursor, Windsurf, or Codex.
+
+## The 6-stage AI UI prompt blueprint
+
+Treat UI prompting as a sequence of concrete decisions. Each stage links to the deep-dive guide covering its exact failure modes and prompt templates:
+
+1. **Refuse generic defaults first** — Replace `"modern"` with named references, a spacing grid, and a hard prohibition list. Deep dive: [Anti-AI Slop Prompts: 7 Techniques](/blog/avoiding-ai-slop/).
+2. **Choose one scoped visual style** — Default to flat 2.0 for information-dense apps; fence glassmorphism or neumorphism to explicit non-body surfaces with `@supports` fallbacks. Deep dive: [Glassmorphism vs Neumorphism vs Flat UI](/blog/glassmorphism-neumorphism-flat/).
+3. **Lock down semantic design tokens before components** — Define background canvas, elevated surface, hairline border, primary/muted text, and accent variables before generating any card or button. Deep dive: [Tokens before components](/blog/design-tokens-before-components/).
+4. **Design light and dark contrast independently** — Avoid washed-out gray-on-white body copy in light mode and pure-black/muddy-accent inversions in dark mode. Deep dives: [The gray-on-white epidemic](/blog/the-gray-on-white-epidemic/) and [Dark Mode UI Design](/blog/dark-mode-thats-actually-dark/).
+5. **Pair typography with clear role separation** — Move past default `Inter` by pairing a distinct heading voice with a legible body face and verifying script coverage for multilingual pages. Deep dive: [Beyond Inter: font pairing](/blog/font-pairing-beyond-inter/).
+6. **Sequence landing sections as a trust argument** — Order hero, proof, workflow, examples, and CTA around reader skepticism instead of arbitrary decoration. Deep dive: [Section order is a trust argument](/blog/landing-page-section-order/).
+
+## Master copy-paste AI UI prompt template
+
+Use this compact template as a starting specification, then replace the bracketed slots with choices verified for your own project (or retrieved via the upstream [UI UX Pro Max Skill generator](/docs/design-system-generator/)):
+
+<CodeBlock
+  title="End-to-end AI UI specification prompt"
+  language="text"
+  code={`Product & Surface:
+- Product: [B2B developer analytics platform]
+- Surface: [Marketing landing page + interactive metrics preview]
+- Stack: [Next.js + Tailwind CSS v4 + accessible semantic HTML]
+
+Visual Style & Prohibitions:
+- Style: Flat 2.0 with subtle 1px hairline borders; glassmorphism limited to sticky header only
+- Forbidden: Inter/Roboto defaults, purple-indigo hero gradients, 3-up icon feature rows, heavy drop shadows
+
+Tokens (define in CSS custom properties FIRST):
+- Light canvas: #F8FAFC | surface: #FFFFFF | primary text: #0F172A | muted text: #475569
+- Dark canvas: #0F172A | surface: #182235 | elevated: #22304A | primary text: #E5ECF6
+- Accent: #2563EB (light) / #60A5FA (dark) — primary CTA and active states only
+- Fonts: Space Grotesk (headings) + DM Sans (body) + JetBrains Mono (code/tabular numbers)
+
+Section Sequence & Verification:
+- Order: Specific value hero -> concrete proof -> 3-step workflow -> real data preview -> focused CTA
+- Verify >=4.5:1 contrast for body copy, >=44px mobile tap targets, and prefers-reduced-motion support`}
+/>
+
+## Pre-ship AI UI verification checklist
+
+Before merging AI-generated frontend changes, run through this six-point browser pass:
+
+<Checklist
+  storageKey="blog-ai-ui-master-checklist"
+  title="Six-point pre-ship UI review"
+  items={[
+    { id: 'tokens', label: 'No stray hardcoded hex colors — all surfaces, text, and borders reference semantic tokens' },
+    { id: 'contrast', label: 'Both light and dark themes pass WCAG AA contrast (>=4.5:1 body text, >=3:1 large text/controls)' },
+    { id: 'hierarchy', label: 'Each viewport has one unmistakable primary focal point and zero redundant decorative cards' },
+    { id: 'type', label: 'Heading, body, and numeric/code font roles are distinct and render cleanly in all target languages' },
+    { id: 'mobile', label: 'Tested at 375px width with no horizontal overflow and comfortable 44px+ touch targets' },
+    { id: 'motion', label: 'Hover/focus states are keyboard-accessible and animations respect prefers-reduced-motion' }
+  ]}
+/>
+
+## Put the system into practice
+
+- **New to local design skills?** Read [UI UX Skills for Claude Code: Setup & Workflow](/blog/claude-code-ui-ux-skills-guide/) or follow the [Installation Guide](/docs/cli-reference/).
+- **Want a guided hands-on build?** Complete the [5-step SaaS landing page tutorial](/tutorials/build-a-saas-landing/).
+- **Need visual inspiration across industries?** Explore the [39+ live design system examples](/examples/) and [How to Use prompt templates](/docs/examples/).

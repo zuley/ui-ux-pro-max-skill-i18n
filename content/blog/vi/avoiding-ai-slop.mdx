@@ -1,14 +1,41 @@
 ---
-title: "Tránh AI slop: 7 kỹ thuật prompt để giao diện của bạn không còn giống như do AI làm"
-summary: "Tham chiếu cụ thể, ràng buộc rõ ràng và lựa chọn có chủ đích có thể giúp UI bớt chung chung. Bài viết tổng hợp bảy kỹ thuật prompt để thử và kiểm tra trong dự án của bạn."
-date: 2026-05-22
-tags: [prompt, design-system, claude-skills]
+title: >-
+  Tránh AI slop: 7 kỹ thuật prompt để giao diện của bạn không còn giống như do
+  AI làm
+summary: >-
+  Tham chiếu cụ thể, ràng buộc rõ ràng và lựa chọn có chủ đích có thể giúp UI
+  bớt chung chung. Bài viết tổng hợp bảy kỹ thuật prompt để thử và kiểm tra
+  trong dự án của bạn.
+date: '2026-05-22'
+tags:
+  - prompt
+  - design-system
+  - claude-skills
 author: team
-updated: 2026-11-03
+updated: '2026-12-25'
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: '2026-12-25'
+seoTitle: 'Anti-AI Slop Prompt: 7 kỹ thuật giúp UI bớt rập khuôn'
+relatedSlugs:
+  - claude-code-ui-ux-skills-guide
+  - dark-mode-thats-actually-dark
+  - glassmorphism-neumorphism-flat
+faq:
+  - q: Anti-AI slop prompt là gì?
+    a: >-
+      Đó là cách viết prompt thay các tính từ mơ hồ như "hiện đại, sạch sẽ" bằng
+      danh sách cấm rõ ràng, tham chiếu thiết kế cụ thể, hệ lưới khoảng cách và
+      một điểm nhấn thị giác duy nhất.
+  - q: Vì sao AI hay mặc định dùng font Inter và gradient tím?
+    a: >-
+      Khi thiếu ràng buộc cụ thể, mô hình hội tụ về mẫu SaaS phổ biến nhất trong
+      dữ liệu huấn luyện.
+  - q: Làm sao giữ phong cách UI nhất quán qua nhiều phiên chat?
+    a: >-
+      Dùng CLI gốc với cờ --persist để xuất
+      design-system/<project-slug>/MASTER.md, sau đó nhắc trợ lý AI đọc tệp này
+      trước khi chỉnh sửa giao diện.
 ---
-
 Tham chiếu cụ thể, ràng buộc rõ ràng và lựa chọn có chủ đích có thể giúp UI bớt chung chung. Bài viết tổng hợp bảy kỹ thuật prompt để thử và kiểm tra trong dự án của bạn.
 
 ## 1. Neo vào một tham chiếu cụ thể, không phải "hiện đại"
@@ -113,3 +140,17 @@ việc của designer ngay trong prompt**: chọn style, chọn chữ, chọn
 palette, chọn cái yếu tố to nhất. Skill tồn tại để biến "chọn từ một
 bộ đã tuyển" thành con đường ít kháng cự nhất, để bạn không phải viết
 lại những quyết định này từ đầu mỗi lần.
+
+## Mẫu prompt Anti-AI Slop sao chép nhanh
+
+<CodeBlock
+  title="Khối ràng buộc Anti-AI Slop"
+  language="text"
+  code={`Anti-AI Slop Constraints:
+- Reference: Swiss editorial layout + Linear 2024 product density
+- Forbidden: Inter/Roboto defaults, purple-indigo gradients, 3-up icon cards, soft drop shadows
+- Typography: 1 expressive display font + 1 neutral body font
+- Layout: 12-column grid, 8px spacing unit, 1px hairline borders`}
+/>
+
+Xem thêm [thư viện 39+ ví dụ design system](/vi/examples/) và [hướng dẫn UI UX Skill cho Claude Code](/vi/blog/claude-code-ui-ux-skills-guide/).

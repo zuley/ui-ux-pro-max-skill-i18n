@@ -45,10 +45,11 @@ export async function generateMetadata({
   const resolved = await getStep(locale as Locale, series, step);
   if (!resolved) return {};
 
-  const { title, summary, cover, date, updated, tags } = resolved.frontmatter;
+  const { title, seoTitle, summary, cover, date, updated, tags } =
+    resolved.frontmatter;
 
   return buildPageMetadata({
-    title,
+    title: seoTitle ?? title,
     description: summary,
     keywords: tags.join(', '),
     path: `/tutorials/${series}/${step}`,

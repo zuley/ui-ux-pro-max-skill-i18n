@@ -1,0 +1,63 @@
+---
+title: "AI UI デザインプロンプト完全チェックリスト＆トークン設計ハブ"
+seoTitle: "AI UI デザインプロンプト完全チェックリスト＆トークン設計"
+summary: "アンチ AI スロップ制約、スタイル選定、デザイントークン、明暗コントラスト、フォント選定、LP 構成を 6 段階でつなぐ実践ハブ。"
+date: 2026-12-24
+updated: 2026-12-25
+tags: [prompt, design-system, design-tokens, tailwind]
+relatedSlugs: [avoiding-ai-slop, claude-code-ui-ux-skills-guide, design-tokens-before-components]
+faq:
+  - q: "AI に UI を生成させる前にプロンプトへ必須で入れるべき要素は？"
+    a: "製品ドメイン、対象画面（LP・管理画面・決済等）、禁止リスト付きのスタイル制約、サーフェス・文字・境界線のセマンティックトークンの 4 点です。"
+  - q: "コンポーネントより先にデザイントークンを定義する理由は？"
+    a: "CSS カスタムプロパティを先に固定することで、複数コンポーネント間にバラバラな色コードが混入するのを防げます。"
+author: team
+contentKind: editorial
+reviewedAt: 2026-12-25
+---
+
+AI 生成 UI が凡庸になる最大の原因は、実装前のプロンプトで「モダンできれいに」と曖昧に頼んでしまう点にあります。本ハブでは、当サイトの設計ガイドを **6 段階のチェックリスト体系** として整理しました。
+
+## 6 段階の AI UI プロンプト設計図
+
+1. **まず画一的な既定値を拒否する** — 具体的な参照先と禁止リストを明示。詳細：[AI スロップ回避の 7 技法](/ja/blog/avoiding-ai-slop/)。
+2. **適用範囲を決めてスタイルを選ぶ** — 情報密度が高い画面は Flat 2.0 を標準とし、グラスモーフィズムは最小限に限定。詳細：[グラスモーフィズム vs ニューモーフィズム vs フラット](/ja/blog/glassmorphism-neumorphism-flat/)。
+3. **コンポーネントより先にセマンティックトークンを固定する** — 詳細：[コンポーネントより先にトークン設計](/ja/blog/design-tokens-before-components/)。
+4. **ライトとダークをそれぞれ独立して検証する** — 詳細：[白背景にグレー文字の問題](/ja/blog/the-gray-on-white-epidemic/)・[ダークモード UI 設計ガイド](/ja/blog/dark-mode-thats-actually-dark/)。
+5. **見出し・本文・コードのフォント役割を分離する** — 詳細：[Inter を超えるフォントペアリング](/ja/blog/font-pairing-beyond-inter/)。
+6. **LP セクションを信頼構築の順に並べる** — 詳細：[セクション順序は信頼の議論](/ja/blog/landing-page-section-order/)。
+
+## コピーして使える統合プロンプト骨格
+
+<CodeBlock
+  title="エンドツーエンド AI UI 仕様プロンプト"
+  language="text"
+  code={`Product & Surface:
+- Product: [B2B developer analytics platform]
+- Surface: [Marketing landing page + interactive metrics preview]
+- Stack: [Next.js + Tailwind CSS v4 + semantic HTML]
+
+Visual Style & Prohibitions:
+- Style: Flat 2.0 with 1px borders; glassmorphism limited to sticky header only
+- Forbidden: Inter/Roboto defaults, purple gradients, 3-up icon feature rows
+
+Tokens (define CSS custom properties FIRST):
+- Light canvas: #F8FAFC | surface: #FFFFFF | text: #0F172A | muted: #475569
+- Dark canvas: #0F172A | surface: #182235 | elevated: #22304A | text: #E5ECF6
+- Accent: #2563EB (light) / #60A5FA (dark) — primary CTA only`}
+/>
+
+<Checklist
+  storageKey="blog-ai-ui-master-checklist-ja"
+  title="公開前 6 項目ブラウザ確認"
+  items={[
+    { id: 'tokens', label: 'ハードコードされた色値が残っておらず、すべてトークン参照になっている' },
+    { id: 'contrast', label: 'ライト・ダーク両方で WCAG AA コントラスト（本文 4.5:1 以上）を満たす' },
+    { id: 'hierarchy', label: '各ビューポートで視覚的な主役が 1 つに絞られている' },
+    { id: 'type', label: '日本語を含む対象言語で文字化けや不自然なフォールバックがない' },
+    { id: 'mobile', label: '375px 幅で横スクロールが発生せず、タップ領域 44px 以上を確保' },
+    { id: 'motion', label: 'キーボードフォーカスが視認でき prefers-reduced-motion を尊重している' }
+  ]}
+/>
+
+次のステップとして [Claude Code UI UX Skill ガイド](/ja/blog/claude-code-ui-ux-skills-guide/)、[5 ステップ SaaS LP チュートリアル](/ja/tutorials/build-a-saas-landing/)、[39+ 件のライブデモ](/ja/examples/) をあわせて活用してください。

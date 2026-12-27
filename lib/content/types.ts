@@ -4,13 +4,24 @@ import type { TocHeading } from './toc';
 
 export type Locale = (typeof routing.locales)[number];
 
+export type FaqItem = {
+  q: string;
+  a: string;
+};
+
 /** Frontmatter shared by blog posts and tutorial steps. */
 export type BaseFrontmatter = {
   title: string;
+  /** Optional concise title (<60 chars) dedicated to <title> and OG tags. */
+  seoTitle?: string;
   summary: string;
   date: string; // ISO yyyy-mm-dd
   updated?: string; // ISO yyyy-mm-dd; omitted when never revised
   tags: string[];
+  /** Explicit topic-cluster slugs for related-post cross-linking. */
+  relatedSlugs?: string[];
+  /** Optional visible FAQ pairs also emitted as FAQPage JSON-LD. */
+  faq?: FaqItem[];
   author: string; // author id, defaults to "team"
   contentKind: 'unverified' | 'translation' | 'editorial';
   reviewedAt: string;

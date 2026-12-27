@@ -1,0 +1,82 @@
+---
+title: "AI 界面设计系统提示词总清单：从去模板味到 Token 落地"
+seoTitle: "AI 界面设计提示词总清单：Anti-Slop、Token 与配色实战"
+summary: "一份 6 阶段 AI 界面设计提示词总纲，串联 Anti-AI Slop 禁用清单、样式选型、Design Tokens、亮暗对比度、字体搭配与落地页区块排序。"
+date: 2026-12-24
+updated: 2026-12-25
+tags: [prompt, design-system, design-tokens, tailwind]
+relatedSlugs: [avoiding-ai-slop, claude-code-ui-ux-skills-guide, design-tokens-before-components]
+faq:
+  - q: "在让 AI 写前端代码前，一份合格的 UI 提示词至少要包含哪四项？"
+    a: "至少包含四项具体输入：产品所属行业、目标页面类型（落地页/后台/结账页）、带禁用清单的视觉风格约束，以及表面/文字/边框的语义化 Token 定义。"
+  - q: "为什么一定要先定义 Design Tokens 再生成组件？"
+    a: "先锁定 CSS 自定义属性与 Tailwind 语义 Token，能避免 AI 在几十个组件里硬编码互相打架的十六进制色值和灰色层级。"
+  - q: "对 AI 生成的初版界面不满意时，怎么迭代最不容易崩坏？"
+    a: "每次追问只修正一个维度（例如单独收紧间距、调整主色亮度或修正字号对比），避免要求模型推倒重来。"
+author: team
+contentKind: editorial
+reviewedAt: 2026-12-25
+---
+
+大多数效果平庸的 AI 界面并不是输在代码能力，而是输在提示词第一句只写了“帮我做一个现代、简洁的页面”，把版式层级、字体、对比度和设计变量全部丢给了模型猜。
+
+这篇总纲将本站全部设计方法论串联为一套 **6 阶段 AI UI 提示词体系**，适用于 Claude Code、Cursor、Windsurf 与 Codex。
+
+## 6 阶段 AI 界面设计提示词蓝图
+
+按以下六个环节依次做出明确决策，每个环节都附带对应的深度专题指南：
+
+1. **先明确“不要什么”** —— 用具体视觉参照、栅格间距和显式禁用清单替代空泛形容词。延伸阅读：[避免 AI Slop 的 7 个提示词技巧](/zh/blog/avoiding-ai-slop/)。
+2. **选定有边界的视觉风格** —— 信息密集型界面以 Flat 2.0 为默认基线；玻璃拟态或新拟态必须限定作用范围并准备 `@supports` 回退。延伸阅读：[玻璃拟态、新拟态与扁平化决策指南](/zh/blog/glassmorphism-neumorphism-flat/)。
+3. **先建语义化 Design Tokens 再写组件** —— 在生成任何按钮和卡片之前，先把画布底色、表面层级、细线边框与主强调色写成 CSS 变量。延伸阅读：[先建 Token 再写组件](/zh/blog/design-tokens-before-components/)。
+4. **独立校验亮色与暗黑对比度** —— 浅色模式避开白底浅灰字，暗黑模式避开纯黑背景与糊成一团的强调色。延伸阅读：[白底灰字流行病](/zh/blog/the-gray-on-white-epidemic/) 与 [暗黑模式 UI 设计指南](/zh/blog/dark-mode-thats-actually-dark/)。
+5. **用字体角色拉开层次** —— 跳出千篇一律的 `Inter`，区分标题字体、正文字体与代码/等宽数字字体，并核对多语言字形覆盖。延伸阅读：[超越 Inter 的字体搭配方法](/zh/blog/font-pairing-beyond-inter/)。
+6. **把落地页区块排成信任论证链** —— 围绕读者疑虑安排首屏价值主张、社会证明、工作原理、实景案例与主行动按钮。延伸阅读：[落地页区块顺序是一场信任论证](/zh/blog/landing-page-section-order/)。
+
+## 可直接套用的端到端 AI UI 提示词总模板
+
+复制下方骨架，把方括号中的选项替换为你的真实业务约束（或通过上游 [设计系统生成器](/zh/docs/design-system-generator/) 检索参考）：
+
+<CodeBlock
+  title="端到端 AI UI 规范提示词模板"
+  language="text"
+  code={`产品与页面：
+- 产品类型：[B2B 开发者分析平台]
+- 目标页面：[营销落地页 + 交互指标预览]
+- 技术栈：[Next.js + Tailwind CSS v4 + 语义化 HTML]
+
+视觉风格与禁用项：
+- 风格：Flat 2.0 搭配 1px 细线边框；玻璃拟态仅限顶部吸顶导航栏
+- 禁止：默认 Inter/Roboto、紫蓝渐变首屏背景、三栏纯图标功能卡片、重度阴影
+
+语义化 Token（请先写入 CSS 变量再建组件）：
+- 浅色画布：#F8FAFC | 卡片表面：#FFFFFF | 主文字：#0F172A | 次要文字：#475569
+- 暗色画布：#0F172A | 卡片表面：#182235 | 浮层表面：#22304A | 主文字：#E5ECF6
+- 主强调色：浅色 #2563EB / 暗色 #60A5FA（仅用于主 CTA 与激活态）
+- 字体角色：Space Grotesk（标题）+ DM Sans（正文）+ JetBrains Mono（代码/表格数字）
+
+区块顺序与验收要求：
+- 顺序：清晰价值首屏 -> 真实依据 -> 3 步流程 -> 示例预览 -> 聚焦 CTA
+- 校验：正文对比度 >=4.5:1、移动端可点击区域 >=44px、尊重 prefers-reduced-motion`}
+/>
+
+## 上线前 6 项浏览器自检表
+
+<Checklist
+  storageKey="blog-ai-ui-master-checklist-zh"
+  title="AI 生成前端上线前 6 项核查"
+  items={[
+    { id: 'tokens', label: '无散落硬编码色值——所有背景、文字与边框统一引用语义 Token' },
+    { id: 'contrast', label: '亮/暗两套主题均通过 WCAG AA 对比度检查（正文 >=4.5:1，大字/控件 >=3:1）' },
+    { id: 'hierarchy', label: '每个视口只有一个明确主焦点，删掉多余的装饰性卡片' },
+    { id: 'type', label: '标题、正文与等宽数字层次清晰，目标语种无缺字回退' },
+    { id: 'mobile', label: '在 375px 手机宽度下无横向溢出，触控目标 >=44px' },
+    { id: 'motion', label: '键盘焦点可见，且动画遵循 prefers-reduced-motion' }
+  ]}
+/>
+
+## 下一步实战入口
+
+- **刚准备给 Claude Code 配设计技能？** 阅读 [Claude Code UI/UX Skill 完整指南](/zh/blog/claude-code-ui-ux-skills-guide/) 或直接查看 [安装指南](/zh/docs/cli-reference/)。
+- **想跟着做完一个真实落地页？** 实操 [5 步 SaaS 落地页实战教程](/zh/tutorials/build-a-saas-landing/)。
+- **需要跨行业视觉参考？** 浏览 [39+ 实时设计系统示例](/zh/examples/) 与 [用法与提示词模板](/zh/docs/examples/)。

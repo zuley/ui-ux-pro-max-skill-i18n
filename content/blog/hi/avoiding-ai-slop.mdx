@@ -1,14 +1,37 @@
 ---
-title: "AI slop से बचें: इंटरफ़ेस को सामान्य दिखने से रोकने की 7 prompt techniques"
-summary: "स्पष्ट संदर्भ, बाधाएँ और सोच-समझकर किए चुनाव UI की एकरूपता घटाने में मदद कर सकते हैं। यहाँ सात prompt तकनीकें हैं; परिणाम अपने प्रोजेक्ट में जाँचें।"
-date: 2026-05-22
-tags: [prompt, design-system, claude-skills]
+title: 'AI slop से बचें: इंटरफ़ेस को सामान्य दिखने से रोकने की 7 prompt techniques'
+summary: >-
+  स्पष्ट संदर्भ, बाधाएँ और सोच-समझकर किए चुनाव UI की एकरूपता घटाने में मदद कर
+  सकते हैं। यहाँ सात prompt तकनीकें हैं; परिणाम अपने प्रोजेक्ट में जाँचें।
+date: '2026-05-22'
+tags:
+  - prompt
+  - design-system
+  - claude-skills
 author: team
-updated: 2026-11-03
+updated: '2026-12-25'
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: '2026-12-25'
+seoTitle: 'Anti-AI Slop Prompts: बेहतर AI UI के 7 व्यावहारिक तरीके'
+relatedSlugs:
+  - claude-code-ui-ux-skills-guide
+  - dark-mode-thats-actually-dark
+  - glassmorphism-neumorphism-flat
+faq:
+  - q: Anti-AI slop prompt क्या होता है?
+    a: >-
+      यह अस्पष्ट शब्दों की जगह स्पष्ट निषेध सूची (banned fonts/gradients), ठोस
+      डिज़ाइन संदर्भ, ग्रिड सिस्टम और एक प्रमुख विज़ुअल फोकस तय करने की तकनीक
+      है।
+  - q: AI मॉडल बार-बार Inter और बैंगनी ग्रेडिएंट क्यों चुनते हैं?
+    a: >-
+      स्पष्ट सीमाओं के बिना मॉडल प्रशिक्षण डेटा के सबसे सामान्य SaaS टेम्पलेट की
+      ओर झुक जाते हैं।
+  - q: कई सेशन में डिज़ाइन नियम एक जैसे कैसे रखें?
+    a: >-
+      मूल CLI के --persist विकल्प से design-system/<project-slug>/MASTER.md
+      तैयार करें और हर नए बदलाव से पहले सहायक को वह फ़ाइल पढ़ने को कहें।
 ---
-
 स्पष्ट संदर्भ, बाधाएँ और सोच-समझकर किए चुनाव UI की एकरूपता घटाने में मदद कर सकते हैं। यहाँ सात prompt तकनीकें हैं; परिणाम अपने प्रोजेक्ट में जाँचें।
 
 ## 1. “Modern” नहीं, किसी स्पष्ट संदर्भ से शुरुआत करें
@@ -81,3 +104,16 @@ Slop से भरी screen सुधारने का सबसे तेज
 इन सभी techniques में अलग रूप में वही एक विचार है: **सामान्यता को निर्णय से बदलें**। मॉडल पूरे web का औसत खुशी से बना देगा। Prompt में आपका काम उस औसत को अस्वीकार करना है—नाम लेकर, मना करके, curated reference देकर और स्पष्ट constraint लगाकर।
 
 यदि output ऐसा चाहिए जैसे designer ने बनाया हो, तो prompt में designer वाला काम करना होगा: style चुनें, type चुनें, palette चुनें और वह एक मुखर चीज़ चुनें। Skill का उद्देश्य curated set से चुनाव को सबसे आसान रास्ता बनाना है, ताकि हर बार ये निर्णय शून्य से न लिखने पड़ें।
+
+## कॉपी-पेस्ट Anti-AI Slop टेम्पलेट
+
+<CodeBlock
+  title="Anti-AI Slop Constraints"
+  language="text"
+  code={`Anti-AI Slop Constraints:
+- Reference: Swiss editorial layout + Linear 2024 density
+- Forbidden: Inter/Roboto defaults, purple gradients, 3-up icon cards
+- Layout: 12-column grid, 8px spacing unit, 1px hairline borders`}
+/>
+
+अधिक उदाहरणों के लिए [39+ लाइव डेमो गैलरी](/hi/examples/) और [Claude Code UI UX Skill गाइड](/hi/blog/claude-code-ui-ux-skills-guide/) देखें।

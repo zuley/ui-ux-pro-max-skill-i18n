@@ -1,0 +1,125 @@
+---
+title: "Claude Code UI/UX Skill 完整配置、工作流与提示词指南"
+seoTitle: "Claude Code UI/UX Skill 指南：安装配置、工作流与提示词实战"
+summary: "系统讲解如何为 Claude Code 配置结构化 UI/UX 设计技能：对比纯提示词、CLAUDE.md 与本地 Skill 目录，基于 CLI 2.15.0 跑通可复用的设计系统工作流。"
+date: 2026-12-25
+updated: 2026-12-25
+tags: [claude-skills, design-system, prompt, workflow]
+relatedSlugs: [avoiding-ai-slop, ai-ui-design-system-prompt-checklist, design-tokens-before-components]
+faq:
+  - q: "CLAUDE.md 和本地 .claude/skills/ UI/UX Skill 有什么区别？"
+    a: "CLAUDE.md 适合存放简短且每轮必读的仓库规范；本地 Skill 目录则打包了可搜索的设计数据集与 Python 脚本，让 Claude Code 在需要做界面设计时按需加载，不浪费常规编程回合的上下文窗口。"
+  - q: "UI UX Pro Max Skill 应该按项目安装还是全局安装？"
+    a: "团队协作或需要可复现规范时建议在项目内运行 uipro init --ai claude；个人跨项目实验可加 --global 安装到 ~/.claude/skills/。"
+  - q: "安装后 Claude Code 生成的界面仍然很像默认模板怎么办？"
+    a: "先确认本机 Python 3 可用、.claude/skills/ui-ux-pro-max/ 已生成并重启 Claude Code，同时在提示词中明确指出产品行业、目标页面和 design-system/<project-slug>/MASTER.md 路径。"
+author: team
+contentKind: editorial
+reviewedAt: 2026-12-25
+---
+
+Claude Code 在组件拆分、TypeScript 类型与代码重构方面非常可靠，但如果不给它明确的视觉约束，生成的界面往往会收敛到千篇一律的默认 SaaS 模板。引入专门的 **UI/UX Skill（设计技能）**，可以让助手基于结构化设计知识做决策，而不是靠空泛形容词自由发挥。
+
+本文为本站独立整理的学习指南，梳理 Claude Code 中三种界面约束方式的差异，并基于上游 `ui-ux-pro-max-cli@2.15.0` 整理一套可复用的落地流程。
+
+## 对比 Claude Code 中引导 UI 设计的三种方式
+
+| 方案 | 存放位置 | 最适合的场景 | 主要局限 |
+| :--- | :--- | :--- | :--- |
+| **临时对话提示词** | 单次聊天输入 | 一次性快速验证 | 跨对话风格易漂移，常遗漏对比度与移动端检查 |
+| **`CLAUDE.md` 规则** | 仓库根目录 | 简短、高频生效的仓库约定（规范、品牌色值） | 每轮对话都会占用上下文，无法塞进几十种风格与行业规则 |
+| **本地 UI/UX Agent Skill** | `.claude/skills/ui-ux-pro-max/` | 按需检索风格、配色、字体配对、UX 指南与行业推理规则 | 需要本地 Python 3 环境；生成的建议仍需在真实浏览器中人工复核 |
+
+实战中更稳妥的组合是 **`CLAUDE.md` + 本地 UI/UX Skill**：由 Skill 提供候选设计方案，再把项目最终采纳的规范固化到设计系统文件中。
+
+## 第一步：为 Claude Code 安装上游技能（CLI 2.15.0）
+
+先检查 Node.js（用于 CLI 安装）与 Python 3（用于本地检索脚本），再安装指定版本的上游包并初始化 Claude Code 技能目录：
+
+<CodeBlock
+  title="项目级与全局安装命令（CLI 2.15.0）"
+  language="bash"
+  code={`# 1. 检查 Python 3 环境
+python3 --version
+
+# 2. 全局安装上游 CLI
+npm install -g ui-ux-pro-max-cli@2.15.0
+
+# 3. 在项目根目录初始化（生成 .claude/skills/ui-ux-pro-max/）
+cd /path/to/your/project
+uipro init --ai claude
+
+# 可选：全局安装到 ~/.claude/skills/
+uipro init --ai claude --global`}
+/>
+
+如需离线复制目录、Windows 下的 `py -3` 说明，或安装到 Cursor、Windsurf、Codex、Antigravity，请查看完整的 [安装指南](/zh/docs/cli-reference/)。
+
+## 第二步：先生成设计系统规范，再编写业务组件
+
+装好技能后，尽量避免直接让模型“一次性把整个应用写完”。推荐用三步走保证多页面视觉统一：
+
+1. **生成并持久化项目设计系统**，将布局、色板、字体与避坑项写入文件：
+
+<CodeBlock
+  title="持久化生成项目设计系统"
+  language="bash"
+  code={`python3 .claude/skills/ui-ux-pro-max/scripts/search.py \\
+  "b2b fintech analytics dashboard dark mode" \\
+  --design-system -p "acme-analytics" --persist`}
+/>
+
+该命令会在当前工作目录生成 `design-system/acme-analytics/MASTER.md`（已存在时默认受保护，覆盖需显式加 `--force`）。
+
+2. **针对特定技术栈单独运行检索**：
+
+<CodeBlock
+  title="独立运行技术栈指南检索（CLI 2.15.0）"
+  language="bash"
+  code={`python3 .claude/skills/ui-ux-pro-max/scripts/search.py \\
+  "forms accessibility tables" --stack shadcn`}
+/>
+
+<Callout tone="info" title="CLI 2.15.0 重要行为说明">
+  在 CLI 2.15.0 中，同一条命令里 `--design-system` 优先级高于 `--stack`，合并传参不会把技术栈过滤套用到生成结果上。建议分开执行后，把两份输出与 `design-system/<project-slug>/MASTER.md` 一并交给 Claude Code 参考。
+</Callout>
+
+3. **在提示词中显式要求读取规范文件并限定约束**：
+
+<CodeBlock
+  title="带文件依据的 Claude Code 界面提示词"
+  language="text"
+  code={`请先阅读 design-system/acme-analytics/MASTER.md。
+使用 Next.js + Tailwind CSS 构建分析总览页：
+- 严格遵循 MASTER.md 中的表面色阶、标题/正文字体与间距栅格
+- 禁止使用紫蓝渐变与大范围柔和阴影
+- 核对次要标签与表头的 WCAG AA 对比度
+- 先定义语义化 CSS 变量，再拆建卡片与图表组件`}
+/>
+
+请务必记住：**把规则写进文件** 与 **AI 助手后续读取该文件** 是两个独立步骤。每次新建会话时显式提示读取 `MASTER.md`（及 `design-system/<project-slug>/pages/` 下的页面覆盖文件），才能真正锁住风格。
+
+## 第三步：叠加反模板味与 Token 工程习惯
+
+设计技能负责缩小选型范围，而提示词约束负责守住落地质量。建议配合以下延伸指南一起使用：
+
+- 用具体参照与禁用清单去模板味：[避免 AI Slop 的 7 个提示词技巧](/zh/blog/avoiding-ai-slop/)
+- 先建变量再写组件：[Tokens before components](/zh/blog/design-tokens-before-components/)
+- 做好暗黑表面色阶：[暗黑模式 UI 设计指南](/zh/blog/dark-mode-thats-actually-dark/)
+- 查看 39+ 行业落地参考：[实时设计系统示例库](/zh/examples/) 与 [5 步 SaaS 落地页实战教程](/zh/tutorials/build-a-saas-landing/)
+
+## Claude Code 未触发技能时的排查清单
+
+<Checklist
+  storageKey="blog-claude-ux-skill-debug-zh"
+  title="技能生效快速核查清单"
+  items={[
+    { id: 'folder', label: '确认项目内存在 .claude/skills/ui-ux-pro-max/SKILL.md 与 scripts/search.py' },
+    { id: 'python', label: '在终端手动跑一次 scripts/search.py，验证 Python 3 正常运行' },
+    { id: 'restart', label: '运行 uipro init 后重启 Claude Code，确保重新扫描技能目录' },
+    { id: 'explicit', label: '在提示词中明确提及 UI UX Pro Max 与 design-system/<project-slug>/MASTER.md' },
+    { id: 'browser', label: '在真实浏览器中复核亮/暗双主题对比度与 375px 窄屏表现' }
+  ]}
+/>
+
+如果遇到上游 CLI 安装故障请前往官方 GitHub 仓库反馈；涉及本站中文文档或页面问题，请通过 [联系页面](/zh/contact/) 告知我们。

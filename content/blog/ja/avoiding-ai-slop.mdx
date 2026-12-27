@@ -1,14 +1,32 @@
 ---
-title: "AI スロップを避ける：生成された UI を「いかにも AI」に見せないための 7 つのプロンプト技法"
-summary: "具体的な参照、明確な制約、意図的な選択は UI の画一化を減らす手掛かりになります。試せる七つのプロンプト技法を整理します。効果は各プロジェクトで確認してください。"
-date: 2026-05-22
-tags: [prompt, design-system, claude-skills]
+title: AI スロップを避ける：生成された UI を「いかにも AI」に見せないための 7 つのプロンプト技法
+summary: >-
+  具体的な参照、明確な制約、意図的な選択は UI
+  の画一化を減らす手掛かりになります。試せる七つのプロンプト技法を整理します。効果は各プロジェクトで確認してください。
+date: '2026-05-22'
+tags:
+  - prompt
+  - design-system
+  - claude-skills
 author: team
-updated: 2026-11-03
+updated: '2026-12-25'
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: '2026-12-25'
+seoTitle: AI スロップ回避プロンプト：画一的 UI を脱する 7 技法
+relatedSlugs:
+  - claude-code-ui-ux-skills-guide
+  - dark-mode-thats-actually-dark
+  - glassmorphism-neumorphism-flat
+faq:
+  - q: アンチ AI スロップ・プロンプトとは何ですか？
+    a: 「モダン」「きれい」といった曖昧な形容詞を避け、具体的な参照デザイン、禁止リスト、グリッドと余白、単一の視覚的焦点を明示するプロンプト手法です。
+  - q: なぜ AI は Inter と紫グラデーションを多用するのですか？
+    a: 制約がない状態では、学習データで最頻出の平均的な SaaS テンプレートへ収束しやすいためです。
+  - q: セッションをまたいでデザイン規約を維持するには？
+    a: >-
+      上流 CLI の --persist で design-system/<project-slug>/MASTER.md
+      を書き出し、各セッションでそのファイルを参照するよう指示します。
 ---
-
 具体的な参照、明確な制約、意図的な選択は UI の画一化を減らす手掛かりになります。試せる七つのプロンプト技法を整理します。効果は各プロジェクトで確認してください。
 
 ## 1. 「モダン」ではなく、具体的な参照点を指定する
@@ -113,3 +131,17 @@ AI 生成のコピーは仕様書みたいに読めることが多い。そし�
 パレットを選ぶ、一番大きく主張する要素を選ぶ。Skill が存在する
 意味は、「キュレートされた集合から選ぶ」を最も抵抗の少ない経路に
 することだ。毎回これらの決定をゼロから書かなくて済むように。
+
+## そのまま使えるアンチ AI スロップ制約テンプレート
+
+<CodeBlock
+  title="コピー用アンチ AI スロップ制約"
+  language="text"
+  code={`Anti-AI Slop Constraints:
+- Reference: Swiss editorial layout + Linear 2024 product density
+- Forbidden: Inter/Roboto defaults, purple-indigo gradients, 3-up icon cards, soft drop shadows
+- Typography: 1 expressive display font + 1 neutral body font
+- Layout: 12-column grid, 8px base unit, 1px borders instead of heavy shadows`}
+/>
+
+具体的な参照例は [39+ 件のデザインシステムデモ](/ja/examples/) と [Claude Code 向け UI UX Skill ガイド](/ja/blog/claude-code-ui-ux-skills-guide/) もご覧ください。

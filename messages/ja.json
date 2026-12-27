@@ -1362,7 +1362,10 @@
     "metaDescription": "AI スロップ回避、ダークモードのコントラスト、フォントペアリング、デザイントークンの実践ノート。UI UX Pro Max Skill 非公式学習メモ。",
     "featuredEyebrow": "人気の実践ガイド",
     "featuredTitle": "まず読みたい 3 本のコアデザインガイド",
-    "allPostsTitle": "トピック別にすべての記事を見る"
+    "allPostsTitle": "トピック別にすべての記事を見る",
+    "relatedTitle": "関連ガイド",
+    "faqTitle": "よくある質問",
+    "ctaInstall": "インストールガイドを見る"
   },
   "tutorials": {
     "title": "チュートリアル",

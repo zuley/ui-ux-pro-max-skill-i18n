@@ -1,14 +1,35 @@
 ---
-title: "Glassmorphism, neumorphism, flat: một bản hướng dẫn ra quyết định, không phải mood board"
-summary: "Glassmorphism, neumorphism và flat có đánh đổi khác nhau về tương phản, hiển thị và bảo trì. Bài này so sánh để học, không nhận là nơi xây dựng quy tắc skill gốc."
-date: 2026-06-04
-tags: [styles, design-system, accessibility]
+title: >-
+  Glassmorphism, neumorphism, flat: một bản hướng dẫn ra quyết định, không phải
+  mood board
+summary: >-
+  Glassmorphism, neumorphism và flat có đánh đổi khác nhau về tương phản, hiển
+  thị và bảo trì. Bài này so sánh để học, không nhận là nơi xây dựng quy tắc
+  skill gốc.
+date: '2026-06-04'
+tags:
+  - styles
+  - design-system
+  - accessibility
 author: team
-updated: 2026-11-03
+updated: '2026-12-25'
 contentKind: unverified
-reviewedAt: 2026-11-03
+reviewedAt: '2026-12-25'
+seoTitle: 'Glassmorphism vs Neumorphism vs Flat UI: Hướng dẫn chọn'
+relatedSlugs:
+  - avoiding-ai-slop
+  - dark-mode-thats-actually-dark
+  - ai-ui-design-system-prompt-checklist
+faq:
+  - q: Khi nào nên ưu tiên thiết kế Flat?
+    a: >-
+      Flat là lựa chọn mặc định an toàn cho dashboard dày đặc thông tin, sản
+      phẩm yêu cầu WCAG AA/AAA và lưu lượng di động.
+  - q: Vì sao glassmorphism làm giảm mượt khi cuộn trên mobile?
+    a: >-
+      backdrop-filter: blur() tốn chi phí render lại mỗi khung hình; chỉ nên
+      giới hạn ở thanh điều hướng và luôn có màu nền dự phòng qua @supports.
 ---
-
 Glassmorphism, neumorphism và flat có đánh đổi khác nhau về tương phản, hiển thị và bảo trì. Bài này so sánh để học, không nhận là nơi xây dựng quy tắc skill gốc.
 
 ## Glassmorphism: chiều sâu đi thuê, trả tiền bằng blur
@@ -96,3 +117,17 @@ Hàng rào là phần model không bao giờ tự cấp, và cũng chính là ph
 người review design chắc chắn sẽ đòi. Style không phải trang phục trang
 web mặc; nó là ngân sách trang web tiêu. Hãy chọn cái có chi phí rơi
 đúng chỗ sản phẩm của bạn trả nổi.
+
+## So sánh mẫu code Tailwind CSS v4 thực tế
+
+<CodeBlock
+  title="Mẫu Tailwind cho từng phong cách"
+  language="html"
+  code={`<!-- 1. Glassmorphism giới hạn phạm vi + dự phòng -->
+<header class="bg-white/95 dark:bg-slate-900/95 supports-[backdrop-filter]:bg-white/75 supports-[backdrop-filter]:backdrop-blur-md border-b border-slate-200/80 dark:border-white/10">
+
+<!-- 2. Flat 2.0 (mặc định cho dashboard) -->
+<article class="rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6">`}
+/>
+
+Khám phá thêm tại [thư viện 39+ ví dụ giao diện](/vi/examples/) và [hướng dẫn thiết kế Dark Mode](/vi/blog/dark-mode-thats-actually-dark/).
