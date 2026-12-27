@@ -3,12 +3,10 @@ import type { TocItem } from '@/components/docs/docs-toc';
 import type { FaqQuestionItem } from '@/components/content/faq-jsonld';
 import { CodeBlock } from '@/components/tutorial/code-block';
 import { Callout } from '@/components/tutorial/callout';
-import { docGuides, getDocGuide, type DocGuideSlug } from '@/content/docs/guides';
+import { getDocGuide, type DocGuideSlug } from '@/content/docs/guides';
 import type { Translator } from '@/content/docs/page-definitions';
-import { UPSTREAM } from '@/lib/upstream-content';
 import {
   blogPostPath,
-  docGuidePath,
   docPath,
   examplesPath,
 } from '@/lib/locale-path';
@@ -18,14 +16,12 @@ export interface GuideMessageData {
   lead: string;
   metaTitle: string;
   metaDescription: string;
+  quickTitle: string;
   triggerLabel: string;
   directoryLabel: string;
   quickSummary: string;
-  prereqBody: string;
-  installNotes: string;
-  manualTitle: string;
-  manualBody: string;
-  manualCopyStep: string;
+  layoutTitle: string;
+  layoutBody: string;
   verifyCode: string;
   verifyNote: string;
   invocationTitle: string;
@@ -44,6 +40,8 @@ export interface GuideMessageData {
     title: string;
     body: string;
   }[];
+  persistTitle: string;
+  faqTitle: string;
   faq: FaqQuestionItem[];
 }
 
@@ -60,34 +58,22 @@ export function getDocGuideDefinition(
   const config = getDocGuide(slug);
   const data = t.raw(`docs.guides.items.${slug}`) as GuideMessageData;
   const ui = t.raw('docs.guides.ui') as {
-    quickBoxEyebrow: string;
-    quickBoxTitle: string;
     cliTargetLabel: string;
     triggerFieldLabel: string;
     directoryFieldLabel: string;
+    globalPathLabel: string;
     tocQuickInstall: string;
-    tocPrereq: string;
-    tocCliSetup: string;
-    tocManualVerify: string;
+    tocLayoutVerify: string;
     tocInvocation: string;
     tocWorkflow: string;
     tocFaq: string;
-    tocOtherAssistants: string;
-    prereqTitle: string;
-    prereqCodeTitle: string;
-    cliSetupTitle: string;
     cliProjectCodeTitle: string;
-    cliLifecycleCodeTitle: string;
-    manualPrepCodeTitle: string;
-    manualVerifyCodeTitle: string;
+    verifyCodeTitle: string;
     promptBlockLabel: string;
-    persistWorkflowTitle: string;
-    persistCodeTitle: string;
-    faqTitle: string;
-    otherAssistantsTitle: string;
-    otherAssistantsLead: string;
+    cliReferenceNotePrefix: string;
+    cliReferenceLinkLabel: string;
+    cliReferenceNoteSuffix: string;
     relatedLinksTitle: string;
-    allAssistantsCta: string;
     dsgCta: string;
     examplesCta: string;
     antiSlopCta: string;
@@ -96,50 +82,19 @@ export function getDocGuideDefinition(
 
   const toc: TocItem[] = [
     { id: 'quick-install', title: ui.tocQuickInstall },
-    { id: 'prerequisites', title: ui.tocPrereq },
-    { id: 'cli-setup', title: ui.tocCliSetup },
-    { id: 'manual-verify', title: ui.tocManualVerify },
+    { id: 'layout-verify', title: ui.tocLayoutVerify },
     { id: 'invocation', title: ui.tocInvocation },
     { id: 'workflow', title: ui.tocWorkflow },
     { id: 'faq', title: ui.tocFaq },
-    { id: 'other-assistants', title: ui.tocOtherAssistants },
   ];
 
   const cliInstallCode = t('docs.cli.cliInstall.step1.code');
-  const cliPackage = `${UPSTREAM.package}@${UPSTREAM.packageVersion}`;
 
   const quickInstallSnippet = [
     cliInstallCode,
-    `cd /path/to/your/project`,
     `uipro init --ai ${config.aiFlag}`,
+    `# --global -> ${config.globalPath}`,
   ].join('\n');
-
-  const lifecycleSnippet = [
-    `# Global install across repositories`,
-    `uipro init --ai ${config.aiFlag} --global`,
-    ``,
-    `# Check for updates or force refresh local skill files`,
-    `uipro update --ai ${config.aiFlag}`,
-    `uipro init --ai ${config.aiFlag} --force`,
-    ``,
-    `# Remove project or global skill files (keeps design-system/)`,
-    `uipro uninstall --ai ${config.aiFlag}`,
-    `uipro uninstall --ai ${config.aiFlag} --global`,
-  ].join('\n');
-
-  const manualPrepSnippet = `npm exec --yes --package=${cliPackage} -- uipro init --ai ${config.aiFlag}`;
-
-  const searchScriptPath = config.skillDir
-    ? `${config.skillDir}scripts/search.py`
-    : '<generated-skill-dir>/scripts/search.py';
-
-  const persistSnippet = [
-    `python3 ${searchScriptPath} "B2B fintech analytics dashboard" --design-system --persist -p "Acme" --output-dir .`,
-    `python3 ${searchScriptPath} "pricing page" --design-system --persist -p "Acme" --page pricing --output-dir .`,
-    `python3 ${searchScriptPath} "forms accessibility" --stack shadcn`,
-  ].join('\n');
-
-  const otherGuides = docGuides.filter((item) => item.slug !== slug);
 
   const content = (
     <>
@@ -147,11 +102,8 @@ export function getDocGuideDefinition(
         id="quick-install"
         className="@container mt-8 rounded-2xl border border-indigo-200/80 dark:border-indigo-400/20 bg-gradient-to-br from-indigo-50/75 via-white to-blue-50/50 dark:from-indigo-500/10 dark:via-white/[0.02] dark:to-blue-500/10 p-5 sm:p-6"
       >
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
-          {ui.quickBoxEyebrow}
-        </div>
-        <h2 className="mt-1.5 font-heading text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
-          {ui.quickBoxTitle}
+        <h2 className="font-heading text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
+          {data.quickTitle}
         </h2>
         <p className="mt-2 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
           {data.quickSummary}
@@ -191,62 +143,47 @@ export function getDocGuideDefinition(
             code={quickInstallSnippet}
           />
         </div>
+
+        <p className="mt-3 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+          {ui.cliReferenceNotePrefix}{' '}
+          <Link
+            href={docPath(locale, 'cli-reference')}
+            className="font-medium text-indigo-600 dark:text-indigo-300 hover:underline"
+          >
+            {ui.cliReferenceLinkLabel}
+          </Link>
+          {ui.cliReferenceNoteSuffix}
+        </p>
       </section>
 
-      <section id="prerequisites" className="mt-12">
+      <section id="layout-verify" className="mt-12">
         <h2 className="font-heading text-xl font-bold text-gray-900 dark:text-white">
-          {ui.prereqTitle}
+          {data.layoutTitle}
         </h2>
         <p className="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">
-          {data.prereqBody}
+          {data.layoutBody}
         </p>
-        <div className="mt-4">
-          <CodeBlock
-            title={ui.prereqCodeTitle}
-            language="bash"
-            code={`node -v\npython3 --version`}
-          />
+        <div className="mt-4 rounded-xl border border-gray-200/70 dark:border-white/10 bg-white/70 dark:bg-black/20 p-4 font-mono text-xs text-gray-800 dark:text-gray-200 space-y-1.5 overflow-x-auto">
+          <div>
+            <span className="text-gray-500 dark:text-gray-400">{config.templateKind}: </span>
+            <span>{config.entryFile}</span>
+          </div>
+          <div>
+            <span className="text-gray-500 dark:text-gray-400">search.py: </span>
+            <span>{config.scriptPath}</span>
+          </div>
+          <div>
+            <span className="text-gray-500 dark:text-gray-400">{ui.globalPathLabel}: </span>
+            <span>{config.globalPath}</span>
+          </div>
         </div>
-      </section>
-
-      <section id="cli-setup" className="mt-12">
-        <h2 className="font-heading text-xl font-bold text-gray-900 dark:text-white">
-          {ui.cliSetupTitle}
-        </h2>
-        <p className="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">
-          {data.installNotes}
-        </p>
-        <div className="mt-4">
-          <CodeBlock
-            title={ui.cliLifecycleCodeTitle}
-            language="bash"
-            code={lifecycleSnippet}
-          />
-        </div>
-      </section>
-
-      <section id="manual-verify" className="mt-12">
-        <h2 className="font-heading text-xl font-bold text-gray-900 dark:text-white">
-          {data.manualTitle}
-        </h2>
-        <p className="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">
-          {data.manualBody}
-        </p>
         <div className="mt-4 space-y-4">
           <CodeBlock
-            title={ui.manualPrepCodeTitle}
-            language="bash"
-            code={manualPrepSnippet}
-          />
-          <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-            {data.manualCopyStep}
-          </p>
-          <CodeBlock
-            title={ui.manualVerifyCodeTitle}
+            title={ui.verifyCodeTitle}
             language="bash"
             code={data.verifyCode}
           />
-          <Callout tone="info" title={ui.manualVerifyCodeTitle}>
+          <Callout tone="info" title={ui.verifyCodeTitle}>
             {data.verifyNote}
           </Callout>
         </div>
@@ -301,7 +238,7 @@ export function getDocGuideDefinition(
           {data.workflowLead}
         </p>
 
-        <div className="mt-5 grid md:grid-cols-2 gap-4">
+        <div className="mt-5 grid md:grid-cols-3 gap-4">
           {data.workflowTips.map((tip) => (
             <div
               key={tip.title}
@@ -318,20 +255,17 @@ export function getDocGuideDefinition(
         </div>
 
         <div className="mt-6">
-          <h3 className="font-heading text-base font-semibold text-gray-900 dark:text-white mb-3">
-            {ui.persistWorkflowTitle}
-          </h3>
           <CodeBlock
-            title={ui.persistCodeTitle}
+            title={data.persistTitle}
             language="bash"
-            code={persistSnippet}
+            code={config.persistSnippet}
           />
         </div>
       </section>
 
       <section id="faq" className="mt-12">
         <h2 className="font-heading text-xl font-bold text-gray-900 dark:text-white">
-          {ui.faqTitle}
+          {data.faqTitle}
         </h2>
         <div className="mt-4 space-y-3">
           {data.faq.map((qa) => (
@@ -350,72 +284,35 @@ export function getDocGuideDefinition(
         </div>
       </section>
 
-      <section id="other-assistants" className="mt-12">
-        <h2 className="font-heading text-xl font-bold text-gray-900 dark:text-white">
-          {ui.otherAssistantsTitle}
-        </h2>
-        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-          {ui.otherAssistantsLead}
-        </p>
-
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {otherGuides.map((guide) => (
-            <Link
-              key={guide.slug}
-              href={docGuidePath(locale, guide.slug)}
-              className="group rounded-xl border border-gray-200/70 dark:border-white/10 bg-white/70 dark:bg-black/20 p-4 hover:border-blue-400/70 dark:hover:border-blue-400/50 hover:bg-white dark:hover:bg-white/[0.04] transition-colors"
-            >
-              <div className="font-heading text-sm font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-300">
-                {t(`docs.guidesNav.items.${guide.slug}.label`)}
-              </div>
-              <div className="mt-1 font-mono text-xs text-indigo-700 dark:text-indigo-300">
-                uipro init --ai {guide.aiFlag}
-              </div>
-              <div className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                {t(`docs.guidesNav.items.${guide.slug}.hint`)}
-              </div>
-            </Link>
-          ))}
+      <div className="mt-10 rounded-xl border border-gray-200/70 dark:border-white/10 bg-white/60 dark:bg-black/20 p-4">
+        <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+          {ui.relatedLinksTitle}
         </div>
-
-        <div className="mt-6 rounded-xl border border-gray-200/70 dark:border-white/10 bg-white/60 dark:bg-black/20 p-4">
-          <div className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-            {ui.relatedLinksTitle}
-          </div>
-          <div className="mt-3 flex flex-wrap gap-2.5">
-            <Link
-              href={docPath(locale, 'cli-reference')}
-              className="inline-flex items-center rounded-lg border border-gray-300/80 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-white dark:hover:bg-white/10 transition-colors"
-            >
-              {ui.allAssistantsCta}
-            </Link>
-            <Link
-              href={docPath(locale, 'design-system-generator')}
-              className="inline-flex items-center rounded-lg border border-gray-300/80 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-white dark:hover:bg-white/10 transition-colors"
-            >
-              {ui.dsgCta}
-            </Link>
-            <Link
-              href={examplesPath(locale)}
-              className="inline-flex items-center rounded-lg border border-gray-300/80 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-white dark:hover:bg-white/10 transition-colors"
-            >
-              {ui.examplesCta}
-            </Link>
-            <Link
-              href={blogPostPath(locale, 'avoiding-ai-slop')}
-              className="inline-flex items-center rounded-lg border border-gray-300/80 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-white dark:hover:bg-white/10 transition-colors"
-            >
-              {ui.antiSlopCta}
-            </Link>
-            <Link
-              href={blogPostPath(locale, 'claude-code-ui-ux-skills-guide')}
-              className="inline-flex items-center rounded-lg border border-gray-300/80 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-white dark:hover:bg-white/10 transition-colors"
-            >
-              {ui.claudeBlogCta}
-            </Link>
-          </div>
+        <div className="mt-3 flex flex-wrap gap-2.5">
+          <Link
+            href={docPath(locale, 'design-system-generator')}
+            className="inline-flex items-center rounded-lg border border-gray-300/80 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-white dark:hover:bg-white/10 transition-colors"
+          >
+            {ui.dsgCta}
+          </Link>
+          <Link
+            href={examplesPath(locale)}
+            className="inline-flex items-center rounded-lg border border-gray-300/80 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-white dark:hover:bg-white/10 transition-colors"
+          >
+            {ui.examplesCta}
+          </Link>
+          <Link
+            href={
+              slug === 'claude-code'
+                ? blogPostPath(locale, 'claude-code-ui-ux-skills-guide')
+                : blogPostPath(locale, 'avoiding-ai-slop')
+            }
+            className="inline-flex items-center rounded-lg border border-gray-300/80 dark:border-white/15 bg-white/80 dark:bg-white/5 px-3 py-1.5 text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-100 hover:bg-white dark:hover:bg-white/10 transition-colors"
+          >
+            {slug === 'claude-code' ? ui.claudeBlogCta : ui.antiSlopCta}
+          </Link>
         </div>
-      </section>
+      </div>
     </>
   );
 

@@ -14,7 +14,7 @@ export const dynamic = 'force-static';
 
 const BASELINE_DATE = new Date(UPSTREAM.checkedAt);
 const DOCS_REFRESHED_DATE = new Date('2026-12-27');
-const LEGAL_IDENTITY_UPDATED = new Date('2026-11-03');
+const LEGAL_IDENTITY_UPDATED = new Date('2026-12-27');
 const LEGAL_POLICY_UPDATED = new Date('2026-05-04');
 
 function alternatesFor(path: string): {

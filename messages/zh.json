@@ -1064,97 +1064,76 @@
     },
     "guides": {
       "ui": {
-        "quickBoxEyebrow": "10 秒快速上手",
-        "quickBoxTitle": "安装命令、调用前缀与生成目录一览",
         "cliTargetLabel": "CLI 目标参数",
         "triggerFieldLabel": "触发方式",
-        "directoryFieldLabel": "技能目录",
-        "tocQuickInstall": "快速安装",
-        "tocPrereq": "前置环境检查",
-        "tocCliSetup": "全局安装、更新与卸载",
-        "tocManualVerify": "离线复制与本地自检",
-        "tocInvocation": "调用方式与实战提示词",
-        "tocWorkflow": "工作流与规则协同",
-        "tocFaq": "高频排错 FAQ",
-        "tocOtherAssistants": "其他 AI 助手指南",
-        "prereqTitle": "前置依赖与运行环境检查",
-        "prereqCodeTitle": "检查 Node.js（CLI 安装用）与 Python 3（技能运行用）",
-        "cliSetupTitle": "全局安装、版本更新与卸载清理",
-        "cliProjectCodeTitle": "项目级 CLI 一键安装",
-        "cliLifecycleCodeTitle": "全局作用域、更新与卸载命令",
-        "manualPrepCodeTitle": "在准备机上使用锁定版本生成文件",
-        "manualVerifyCodeTitle": "验证本地 Python 检索引擎",
-        "promptBlockLabel": "可复制提示词",
-        "persistWorkflowTitle": "持久化项目 MASTER.md 并单独执行技术栈检索",
-        "persistCodeTitle": "设计系统持久化与技术栈查询命令",
-        "faqTitle": "高频排错与常见问题",
-        "otherAssistantsTitle": "其他 AI 编程助手安装指南",
-        "otherAssistantsLead": "切换开发工具或在多 IDE 协作仓库中配置时，可直接使用对应助手的专属 CLI 目标。",
-        "relatedLinksTitle": "相关文档与延伸阅读",
-        "allAssistantsCta": "全部 20 个 CLI 目标",
-        "dsgCta": "设计系统生成器原理",
-        "examplesCta": "浏览 39+ 在线示例",
-        "antiSlopCta": "反 AI 廉价感提示词",
-        "claudeBlogCta": "Claude Code 技能深度实战"
+        "directoryFieldLabel": "生成入口",
+        "globalPathLabel": "全局目录（--global）",
+        "tocQuickInstall": "安装命令",
+        "tocLayoutVerify": "文件与自检",
+        "tocInvocation": "提示词示例",
+        "tocWorkflow": "使用建议",
+        "tocFaq": "常见问题",
+        "cliProjectCodeTitle": "CLI 2.15.0 安装命令",
+        "verifyCodeTitle": "本地 Python 3 自检",
+        "promptBlockLabel": "提示词",
+        "cliReferenceNotePrefix": "要看离线复制、Windows Python 设置、升级/卸载或全部 20 个助手命令，去",
+        "cliReferenceLinkLabel": "完整 CLI 安装指南",
+        "cliReferenceNoteSuffix": "。",
+        "relatedLinksTitle": "延伸阅读",
+        "dsgCta": "设计系统生成器文档",
+        "examplesCta": "浏览 39+ 实时演示",
+        "antiSlopCta": "Anti-AI Slop 提示词技巧",
+        "claudeBlogCta": "Claude Code 工作流对比"
       },
       "items": {
         "cursor": {
           "h1": "在 Cursor 中安装与使用 UI UX Pro Max Skill",
-          "lead": "面向 Cursor 的 CLI 2.15.0 专项指南：使用 uipro init --ai cursor 生成 .cursor/skills/ui-ux-pro-max/，配合 /ui-ux-pro-max 斜杠命令及 .cursor/rules/ 高效协作。",
+          "lead": "用 uipro init --ai cursor 把技能装进 .cursor/skills/ui-ux-pro-max/，配好 /ui-ux-pro-max 命令，同时避免和 .cursor/rules/ 打架。",
           "metaTitle": "Cursor 安装 UI UX Pro Max Skill 指南：路径配置与斜杠命令",
           "metaDescription": "用 uipro init --ai cursor 在 Cursor 配置 .cursor/skills/ui-ux-pro-max/，掌握 /ui-ux-pro-max 用法与未识别排查。",
           "triggerLabel": "/ui-ux-pro-max <提示词>",
           "directoryLabel": ".cursor/skills/ui-ux-pro-max/",
-          "quickSummary": "在项目根目录运行锁定版 CLI 生成 .cursor/skills/ui-ux-pro-max/；若 Cursor 已打开请重载窗口，随后在 Chat 或 Agent 模式输入 /ui-ux-pro-max 即可调用。",
-          "prereqBody": "Cursor 在生成设计系统时会通过 Python 3 执行内置检索脚本。Node.js 仅在执行 ui-ux-pro-max-cli 初始化或更新时需要；一旦文件落盘到 .cursor/skills/ui-ux-pro-max/，日常对话只需要 Python 3。",
-          "installNotes": "团队共享仓库建议采用项目级安装，保证所有成员复用同一套 [[styles]] 种 UI 风格与 [[palettes]] 套配色；个人跨项目复用可加 --global。CLI 2.15.0 中 uipro update 会检查 GitHub 发布版本，升级时需按提示运行 uipro init --ai cursor --force；卸载仅删除技能目录，不会删除你的 design-system/<project-slug>/ 设计文档。",
-          "manualTitle": "Cursor 离线复制安装与本地 Python 自检",
-          "manualBody": "若目标开发环境受限于企业防火墙或不允许全局安装 npm 包，可在能联网的准备机上新建空目录，用锁定版本号生成 Cursor 技能目录后再完整拷贝过去。",
-          "manualCopyStep": "将生成的整个 .cursor/skills/ui-ux-pro-max/ 目录（含 SKILL.md、data/、scripts/）按相同相对路径复制到目标仓库根目录，复制时务必包含隐藏文件夹；覆盖旧版前请先备份本地改动。",
+          "quickSummary": "在项目根目录跑完命令会生成 .cursor/skills/ui-ux-pro-max/。如果 Cursor 正开着，重载一下窗口，之后在 Chat 或 Agent 里用 /ui-ux-pro-max 开头就行。",
           "verifyCode": "python3 .cursor/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "命令正常输出检索结果仅说明 Python 3 与复制过来的 data/、scripts/ 文件完好，并不自动证明 Cursor 已加载该技能；请在 Cursor 中打开同一根目录并测试 /ui-ux-pro-max。",
+          "verifyNote": "看到返回的规则列表，就说明 Python 3 能正常读 .cursor/skills/ui-ux-pro-max/data/。接着在 Cursor 里打开同一个仓库根目录，输入 /ui-ux-pro-max 测一下命令索引。",
           "invocationTitle": "在 Cursor Chat 与 Agent 模式中调用 /ui-ux-pro-max",
-          "invocationLead": "Cursor 通过显式斜杠命令 /ui-ux-pro-max 触发技能。首轮提问尽量包含产品领域、目标页面、风格线索和技术栈约束，让推理引擎一次命中对应行业规则。",
+          "invocationLead": "Cursor 不会自动触发这个技能，发 UI 需求时要自己打 /ui-ux-pro-max。第一句把行业、页面、风格和技术栈说清楚，少来回返工。",
           "invocationCalloutTitle": "Cursor 需要显式输入斜杠前缀",
-          "invocationCalloutBody": "与 Claude Code 的自动激活不同，在 Cursor 中发起 UI 任务时请以 /ui-ux-pro-max 开头，确保编辑器先读取 SKILL.md 并执行本地设计系统检索再动手改代码。",
+          "invocationCalloutBody": "不像 Claude Code 会自动加载，在 Cursor 里请用 /ui-ux-pro-max 开头，让它先读 SKILL.md 跑检索，再动手改代码。",
           "prompts": [
             {
               "title": "1. 从零搭建 Next.js + Tailwind SaaS 落地页",
-              "scenario": "适合在 Cursor Agent 模式下启动营销页，在生成组件前先定好页面区块顺序、字体层级与对比度约束。",
+              "scenario": "在 Cursor Agent 里起新营销页时用，先定区块顺序、字体和对比度，再生成组件。",
               "prompt": "/ui-ux-pro-max 使用 Next.js + Tailwind CSS 构建一个 B2B 开发者数据分析 SaaS 落地页。采用克制的深色编辑风、首屏直观展示核心价值与定价入口、满足 WCAG AA 对比度，禁止廉价霓虹渐变与装饰性 Emoji。",
-              "tip": "让 Cursor 先输出选定的配色、字体搭配和反模式清单，确认后再批量写入 app/page.tsx，返工率最低。"
+              "tip": "先让 Cursor 打印选好的配色、字体和禁止项，你看一眼没问题再让它改 app/page.tsx。"
             },
             {
               "title": "2. 高密度金融/后台仪表盘（配合 shadcn/ui）",
-              "scenario": "适合构建信息密度高的数据表格与筛选面板，避免 AI 生成过大的留白卡片和隐藏式操作按钮。",
+              "scenario": "做数据表格和后台筛选页时用，省得 AI 生成一堆大空白卡片、把操作按钮藏起来。",
               "prompt": "/ui-ux-pro-max 使用 Next.js + shadcn/ui 设计一个 B2B 金融对账仪表盘。要求高信息密度、吸顶筛选栏、等宽数字对齐（tabular-nums）、色盲友好图表配色以及骨架屏加载状态。",
               "tip": "CLI 2.15.0 中 --design-system 与 --stack 不会同时生效，建议单独运行一次 search.py --stack shadcn 并将两份输出一起提供给 Cursor。"
             },
             {
               "title": "3. 存量项目局部改版（结合持久化 MASTER.md）",
-              "scenario": "适合已有项目多轮迭代，避免每次新开 Cursor 会话都冒出一套新颜色或圆角规范。",
+              "scenario": "老项目分批改版时用，免得每次新开聊天又冒出一套新颜色和圆角。",
               "prompt": "/ui-ux-pro-max 先检查当前项目的 tailwind.config 与 globals.css，再读取 design-system/acme/MASTER.md 和 design-system/acme/pages/pricing.md。仅重构定价卡片与年付/月付切换器，确保亮暗主题兼容。",
-              "tip": "通过 --persist 固化 design-system/<project-slug>/MASTER.md，并在对话中显式引用它，可显著提升跨会话视觉一致性。"
+              "tip": "先用 --persist 存好 design-system/<project-slug>/MASTER.md，后面开新会话直接 @ 它就行。"
             }
           ],
-          "workflowTitle": "Cursor 工作流与 .cursor/rules/ 协同实践",
-          "workflowLead": "很多 Cursor 仓库已有 .cursor/rules/ 或旧版 .cursorrules。把工程规范与视觉设计令牌分层管理，才能避免规则互相打架。",
+          "workflowTitle": "和 .cursor/rules/ 一起用怎么不打架",
+          "workflowLead": "很多 Cursor 仓库已经有 .cursor/rules/ 或老的 .cursorrules。代码规范和视觉配色分开放，才不会互相覆盖。",
           "workflowTips": [
             {
-              "title": ".cursor/rules/ 只管工程规范，不写死冲突配色",
-              "body": "在 .cursor/rules/ 中保留 TypeScript 规范、目录约束与测试要求；把配色、字体、动效与 UX 核查交给 .cursor/skills/ui-ux-pro-max/ 和持久化后的 design-system/<project-slug>/MASTER.md。"
+              "title": ".cursor/rules/ 里别写死颜色",
+              "body": ".cursor/rules/ 留给 TypeScript 规范、目录结构和测试命令；配色、字体和 UX 检查交给 .cursor/skills/ui-ux-pro-max/ 和 design-system/<project-slug>/MASTER.md。"
             },
             {
-              "title": "在 Composer / Agent 会话中主动 @ 引用 MASTER.md",
-              "body": "把设计系统写入磁盘并不保证每个新会话都会自动读取它。发起 UI 任务时主动附带 @design-system/<project-slug>/MASTER.md 及对应 pages/ 覆写文件，执行更稳定。"
+              "title": "新开 Composer 会话时主动 @MASTER.md",
+              "body": "文件存到磁盘上，Cursor 不会每次自动去读。改 UI 时主动带一句 @design-system/<project-slug>/MASTER.md 和对应页面覆写文件。"
             },
             {
-              "title": "分两步执行 --design-system 与 --stack",
-              "body": "CLI 2.15.0 中 --design-system 分支优先于 --stack。先运行 --design-system 确定整体视觉方案，再单独执行 python3 .cursor/skills/ui-ux-pro-max/scripts/search.py --stack nextjs 或 --stack shadcn 获取框架规范。"
-            },
-            {
-              "title": "首次安装或升级后执行重载窗口",
-              "body": "如果是在 Cursor 已经打开的状态下运行了 uipro init --ai cursor，请执行 Developer: Reload Window，让编辑器重新扫描 .cursor/skills/ 并注册 /ui-ux-pro-max 命令。"
+              "title": "装完或升级后重载窗口",
+              "body": "Cursor 开着的时候跑完 uipro init --ai cursor，执行一次 Developer: Reload Window，命令列表才会刷出来。"
             }
           ],
           "faq": [
@@ -1169,70 +1148,62 @@
             {
               "q": "应该把 .cursor/skills/ui-ux-pro-max/ 提交到 Git 吗？",
               "a": "若团队希望所有成员开箱即用同一版本技能、无需每人单独装 CLI，可以直接提交；若团队偏好各自用 --global 管理，可将其加入 .gitignore，同时把 design-system/<project-slug>/MASTER.md 提交进仓库。"
-            },
-            {
-              "q": "执行 uipro update --ai cursor 会覆盖我改好的 MASTER.md 吗？",
-              "a": "不会。uipro update 与 uipro uninstall 只作用于 .cursor/skills/ui-ux-pro-max/ 技能目录，项目里的 design-system/<project-slug>/MASTER.md 与页面覆写文件会完整保留。"
             }
-          ]
+          ],
+          "quickTitle": "Cursor CLI 2.15.0 快速安装",
+          "layoutTitle": "Cursor .cursor/skills/ 目录结构与本地自检",
+          "layoutBody": "uipro init --ai cursor 会在 .cursor/skills/ui-ux-pro-max/ 写入 SKILL.md（带 name: ui-ux-pro-max）、CSV 数据和 scripts/search.py，并把 6 个配套子技能（banner-design、brand、design、design-system、slides、ui-styling）放到 .cursor/skills/ 同级目录。",
+          "persistTitle": "Cursor Next.js 与定价页覆写命令示例",
+          "faqTitle": "Cursor 配置与 .cursor/rules/ 常见问题"
         },
         "codex": {
           "h1": "在 Codex CLI 中安装与使用 UI UX Pro Max Skill",
-          "lead": "OpenAI Codex CLI 专项安装指南（CLI 2.15.0）：使用 uipro init --ai codex 生成 .agents/skills/ui-ux-pro-max/，掌握独有的 $ui-ux-pro-max 调用语法与 AGENTS.md 协作。",
+          "lead": "用 uipro init --ai codex 装进 .agents/skills/ui-ux-pro-max/，记住 Codex 要用 $ui-ux-pro-max（不是 /），再把入口写进 AGENTS.md。",
           "metaTitle": "Codex CLI 安装 UI UX Pro Max Skill：$ui-ux-pro-max 指南",
           "metaDescription": "在 Codex CLI 中使用 uipro init --ai codex 配置 .agents/skills/ui-ux-pro-max/，用 $ui-ux-pro-max 触发设计系统并解决终端环境排查。",
           "triggerLabel": "$ui-ux-pro-max <提示词>",
           "directoryLabel": ".agents/skills/ui-ux-pro-max/",
-          "quickSummary": "在仓库根目录运行 uipro init --ai codex 生成 .agents/skills/ui-ux-pro-max/，确认当前 Shell 中 python3 可用，然后在 Codex 中使用 $ui-ux-pro-max 前缀调用。",
-          "prereqBody": "Codex CLI 运行在终端环境中，因此启动 codex 的同一个 Shell 必须能找到 python3。Node.js 仅用于通过 ui-ux-pro-max-cli 安装或刷新技能模板。",
-          "installNotes": "默认项目级安装会写入当前仓库的 .agents/skills/ui-ux-pro-max/；若希望跨仓库共享可加 --global。由于 Codex 与 Antigravity 共用 .agents/skills/ 目录约定，覆盖安装或执行 --force 前请先确认本地是否做过定制改动。",
-          "manualTitle": "Codex CLI 离线传输与终端环境自检",
-          "manualBody": "在只有 Python 3、无法访问公网 npm 的构建机或远程 SSH 开发机上，可先在本地用锁定版本生成目录，再通过 Git 或 rsync 同步过去。",
-          "manualCopyStep": "将完整的 .agents/skills/ui-ux-pro-max/ 目录（含 SKILL.md、data/、scripts/）按原相对路径同步到目标仓库根目录，打包或传输时注意保留以点号开头的隐藏目录。",
+          "quickSummary": "在仓库根目录跑 uipro init --ai codex 生成 .agents/skills/ui-ux-pro-max/，确认同一终端里有 python3，之后用 $ui-ux-pro-max 触发。",
           "verifyCode": "python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "请务必在运行 Codex CLI 的同一终端配置文件中执行此命令；若普通终端能跑而 Codex 内部报错，请检查 PATH 或虚拟环境是否一致。",
-          "invocationTitle": "在 Codex CLI 中使用 $ui-ux-pro-max（注意不是斜杠！）",
-          "invocationLead": "Codex CLI 最常见的踩坑点是照搬 Cursor 的 /ui-ux-pro-max 写法。Codex CLI 要求使用美元符号前缀 $ui-ux-pro-max 显式触发已安装的技能。",
+          "verifyNote": "在你启动 codex 的同一个终端里测。普通终端能跑、Codex 里报错，多半是 PATH 或沙箱权限没对上。",
+          "invocationTitle": "在 Codex CLI 里用 $ui-ux-pro-max（别打斜杠）",
+          "invocationLead": "Codex CLI 最容易踩的坑就是习惯性打 /ui-ux-pro-max。Codex 调技能必须用美元符号：$ui-ux-pro-max。",
           "invocationCalloutTitle": "Codex CLI 必须使用 $ 前缀触发",
-          "invocationCalloutBody": "请以 $ui-ux-pro-max 开头描述你的产品类型、页面场景、风格要求与技术栈；如果输入 /ui-ux-pro-max，Codex 会把它当作 CLI 内置命令解析而不会触发该技能。",
+          "invocationCalloutBody": "用 $ui-ux-pro-max 开头，后面直接写产品行业、页面、风格和技术栈。打 /ui-ux-pro-max 会被当成 CLI 命令报错。",
           "prompts": [
             {
               "title": "1. 先生成并持久化项目 MASTER.md 再写代码",
-              "scenario": "非常适合终端驱动的 Codex 工作流：先把设计令牌落盘并用 git diff 审核，再让 Codex 批量改动页面。",
+              "scenario": "在终端跑 Codex 时，先让它把设计令牌落盘、你看过 Git diff 再改多个 React/Next.js 文件。",
               "prompt": "$ui-ux-pro-max 为一个开发者 CLI 文档站生成并持久化设计系统（项目标识 devcli，使用 --persist）。要求等宽代码块清晰可读、中性背景层级克制、正文字体与按钮对比度满足 WCAG AA。",
               "tip": "落盘 design-system/devcli/MASTER.md 后先人工复核配色与反模式，确认无误再让 Codex 进入编码阶段。"
             },
             {
               "title": "2. 移动端高转化结账流程",
-              "scenario": "适合让 Codex 在严格布局和无障碍约束下输出高可用的交互表单。",
+              "scenario": "做移动端结账页时用，把触控热区、底部汇总栏和校验提示先锁死。",
               "prompt": "$ui-ux-pro-max 使用 React + Tailwind CSS 构建三步式移动端结账流程。采用 Flat 2.0 层级、底部吸顶合计栏、44px 以上触控热区、无轮播干扰，并具备清晰的表单校验错误提示。",
               "tip": "可配合单独执行一次 --stack react 或 --stack html-tailwind 查询，把框架级无障碍规则同步喂给 Codex。"
             },
             {
               "title": "3. 结合页面级覆写更新存量页面",
-              "scenario": "适合在成熟仓库里新增定价页或设置页，严格遵循全站主令牌并在单页微调密度。",
+              "scenario": "老仓库加定价页或设置页时用，避免把现有的 Tailwind 变量改乱。",
               "prompt": "$ui-ux-pro-max 读取 design-system/acme/MASTER.md 与 design-system/acme/pages/pricing.md，实现定价对比表与账单周期切换，保持现有 Tailwind CSS 变量体系不变。",
               "tip": "请显式点名让 Codex 读取 MASTER.md 和对应页面覆写文件，单纯生成文件不会自动被每次会话加载。"
             }
           ],
-          "workflowTitle": "Codex CLI 工作流与 AGENTS.md 配合建议",
-          "workflowLead": "终端型代理的优势在于流程完全透明可审查，合理拆分 AGENTS.md 与设计系统文件能大幅减少多轮对话漂移。",
+          "workflowTitle": "Codex CLI 和 AGENTS.md 怎么配合",
+          "workflowLead": "别往 AGENTS.md 里塞一堆色值，只留一行指向 MASTER.md 的路径就够了。",
           "workflowTips": [
             {
-              "title": "在 AGENTS.md 中指向持久化后的 MASTER.md",
-              "body": "在 AGENTS.md 里记录构建、校验命令，并加一条简短索引指向 design-system/<project-slug>/MASTER.md，避免把冗长色值硬塞进 AGENTS.md，同时让每次新开的 Codex 会话都有据可循。"
+              "title": "在 AGENTS.md 里放一行 MASTER.md 路径",
+              "body": "AGENTS.md 管构建命令和检查项，加一句“改界面先读 design-system/<project-slug>/MASTER.md”，每次新会话都能直接用。"
             },
             {
-              "title": "与 Antigravity 共享 .agents/skills/ 目录",
-              "body": "CLI 2.15.0 中 Codex 与 Antigravity 均使用 .agents/skills/ui-ux-pro-max/。同一仓库同时使用两款工具时只需维护一份目录，只需记住调用前缀分别是 $ui-ux-pro-max 与 /ui-ux-pro-max。"
+              "title": "和 Antigravity 共用 .agents/skills/",
+              "body": "CLI 2.15.0 里 Codex 和 Antigravity 都在 .agents/skills/ui-ux-pro-max/。团队共用一个目录就行，记住 Codex 用 $，Antigravity 用 /。"
             },
             {
-              "title": "在终端中分两次执行设计系统与技术栈查询",
-              "body": "由于 CLI 2.15.0 中 --design-system 会优先于 --stack 执行，建议在终端里再单独跑一次 python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"tables forms\" --stack nextjs，将两份输出一并交给 Codex。"
-            },
-            {
-              "title": "留意终端工作目录与沙箱中的 Python 路径",
-              "body": "确保是在包含 .agents/skills/ui-ux-pro-max/ 的仓库根目录启动 Codex，且受限终端或容器环境内能够直接运行 python3 --version。"
+              "title": "先查沙箱里的 python3 路径",
+              "body": "如果 Codex 跑在容器或受限 Shell 里，先在里面敲一次 python3 --version，并确保是从包含 .agents/skills/ 的目录启动。"
             }
           ],
           "faq": [
@@ -1247,70 +1218,62 @@
             {
               "q": "仓库里已经为 Antigravity 装过了，Codex 还需要重装吗？",
               "a": "两者在 CLI 2.15.0 中共享 .agents/skills/ui-ux-pro-max/。只要该目录已是同版本完整安装，运行 search.py 校验无误即可直接用 $ui-ux-pro-max；若要执行 --force 请先备份本地修改。"
-            },
-            {
-              "q": "离线内网机器上 Codex 也能运行该技能吗？",
-              "a": "运行时完全可以离线。CLI 2.15.0 默认从内置模板安装，search.py 完全基于本地 Python 3 与 CSV 数据运行；仅下载 npm 包或检查上游更新时需要联网。"
             }
-          ]
+          ],
+          "quickTitle": "Codex CLI 2.15.0 快速安装",
+          "layoutTitle": "Codex .agents/skills/ 目录结构与内置速查附录",
+          "layoutBody": "和 Cursor、Windsurf 不同，CLI 2.15.0 会把 Quick Reference 速查表直接写进 Codex 的 .agents/skills/ui-ux-pro-max/SKILL.md。仓库里有 .agents/ 时，uipro 自动识别也会优先选 codex。",
+          "persistTitle": "Codex CLI 终端检索与 React 技术栈命令",
+          "faqTitle": "Codex CLI $ui-ux-pro-max 与 .agents/ 常见问题"
         },
         "antigravity": {
           "h1": "在 Antigravity 中安装与使用 UI UX Pro Max Skill",
-          "lead": "Antigravity 专项接入指南（CLI 2.15.0）：通过 uipro init --ai antigravity 配置 .agents/skills/ui-ux-pro-max/，掌握 /ui-ux-pro-max 触发方式与多任务视觉一致性实践。",
+          "lead": "用 uipro init --ai antigravity 装进 .agents/skills/ui-ux-pro-max/，通过 /ui-ux-pro-max 调用，以及多 worktree 时的注意事项。",
           "metaTitle": "Antigravity 安装 UI UX Pro Max Skill：.agents/skills 配置",
           "metaDescription": "用 uipro init --ai antigravity 配置 .agents/skills/ui-ux-pro-max/，掌握 /ui-ux-pro-max 触发与排错。",
           "triggerLabel": "/ui-ux-pro-max <提示词>",
           "directoryLabel": ".agents/skills/ui-ux-pro-max/",
-          "quickSummary": "在工作区根目录执行 uipro init --ai antigravity（或加 --global 跨工作区复用），核实 .agents/skills/ui-ux-pro-max/ 已就位后，在对话中输入 /ui-ux-pro-max 即可调用。",
-          "prereqBody": "Antigravity 会读取工作区或全局目录下的 SKILL.md，并在生成设计建议时调用本地 Python 3 检索脚本。安装前请先确认 node -v（CLI 用）与 python3 --version（运行时用）均正常。",
-          "installNotes": "多成员协作或需要随分支锁定规则时推荐使用项目级 uipro init --ai antigravity；若经常在多个个人项目或新 Git worktree 间切换，可增加 --global。升级版本时执行 uipro update --ai antigravity，再在备份本地改动后执行 uipro init --ai antigravity --force。",
-          "manualTitle": "Antigravity 工作区离线复制与本地自检",
-          "manualBody": "在无法直接联网访问 npm 的隔离工作区中，可先在准备机空目录里用锁定包版本生成 .agents/skills/ui-ux-pro-max/，再整体复制进目标工作区。",
-          "manualCopyStep": "将完整的 .agents/skills/ui-ux-pro-max/（包含 SKILL.md、data/、scripts/）按原相对路径复制到目标 Antigravity 工作区根目录，注意保留隐藏目录。",
+          "quickSummary": "在工作区根目录跑 uipro init --ai antigravity（跨仓库加 --global），确认 .agents/skills/ui-ux-pro-max/ 在位，然后直接用 /ui-ux-pro-max。",
           "verifyCode": "python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "脚本返回匹配的无障碍规则即表明 Python 3 与内置 CSV 目录正常。随后请重新打开或刷新 Antigravity 会话，确保新添加的 .agents/skills/ 被正确扫描。",
+          "verifyNote": "有规则返回就说明本地 CSV 没问题。之后刷新一下 Antigravity 工作区；要是切了新的 Git worktree，记得检查未提交的 .agents/ 目录有没有带过去。",
           "invocationTitle": "在 Antigravity 中触发 /ui-ux-pro-max",
-          "invocationLead": "在 Antigravity 中请使用斜杠命令 /ui-ux-pro-max 显式触发设计智能技能，并在首条指令中交代产品行业、页面类型、风格偏好与技术栈约束。",
+          "invocationLead": "在 Antigravity 里用 /ui-ux-pro-max 触发。第一句把行业、目标页面、视觉风格和框架说清，少绕弯路。",
           "invocationCalloutTitle": "与 Codex 共用 .agents/skills/ 目录，但触发前缀不同",
-          "invocationCalloutBody": "Antigravity 与 Codex 都读取 .agents/skills/ui-ux-pro-max/，但 Antigravity 使用 /ui-ux-pro-max，而 Codex 使用 $ui-ux-pro-max。在 Antigravity 中请保持斜杠前缀。",
+          "invocationCalloutBody": "Antigravity 和 Codex 用同一个目录 .agents/skills/ui-ux-pro-max/，但 Antigravity 打 /ui-ux-pro-max，Codex 打 $ui-ux-pro-max。",
           "prompts": [
             {
               "title": "1. 多区块 SaaS 落地页（亮暗双主题校验）",
-              "scenario": "适合让 Antigravity 规划并落地完整营销页，在写代码前先确定统一设计令牌。",
+              "scenario": "让 Antigravity 整页搭落地页时用，先把色板、字体和暗黑对比度定住再建文件。",
               "prompt": "/ui-ux-pro-max 使用 Next.js + Tailwind CSS 设计并构建一个 AI 可观测性 SaaS 落地页。采用 Bento Grid 展示核心能力、清晰定价对比表、亮暗模式均满足 WCAG AA 对比度，并遵循 prefers-reduced-motion。",
               "tip": "建议先让 Antigravity 用 --persist 生成 design-system/<project-slug>/MASTER.md，再按模块逐步生成组件。"
             },
             {
               "title": "2. 医疗或强合规行业门户界面",
-              "scenario": "适合对行业反模式敏感的场景（如避免红绿状态混淆、避免警示性大红主色和过小点击区）。",
+              "scenario": "做医疗等强规范页面时用，避免红绿状态混淆或文字对比度不够。",
               "prompt": "/ui-ux-pro-max 使用 React + shadcn/ui 构建医院患者预约与病历查询门户。采用舒缓低饱和蓝绿色板、舒适行高、44px 以上触控目标与高可读性错误提示，避免高饱和纯红作为默认装饰色。",
               "tip": "紧接着单独执行一次 --stack shadcn 查询，把组件库规范与行业设计规则结合起来。"
             },
             {
               "title": "3. 多子任务或跨会话保持视觉统一",
-              "scenario": "适合在 Antigravity 中拆分多个子任务或工作树并行开发不同页面时，确保风格完全统一。",
+              "scenario": "把不同页面拆给多个任务或 worktree 并行做时用，防止各做各的样式。",
               "prompt": "/ui-ux-pro-max 在修改代码前先阅读 design-system/acme/MASTER.md 与 design-system/acme/pages/settings.md。严格依据其中的色彩、字号与间距规范重构团队设置页与账单页，并在完成后运行 lint 与构建检查。",
               "tip": "在任务提示中显式点名 MASTER.md 与页面覆写文件路径，能防止新会话或子代理忽略既有设计规范。"
             }
           ],
-          "workflowTitle": "Antigravity 实战工作流与工作区管理",
-          "workflowLead": "Antigravity 擅长长链路规划与多文件协同修改，提前固化一份可审查的设计契约能避免多轮改版后的样式失控。",
+          "workflowTitle": "Antigravity 工作区与 Git Worktree 注意事项",
+          "workflowLead": "Antigravity 一次经常同时改十几个文件。动手前先把 MASTER.md 写到磁盘上看一遍，比改完返工省事得多。",
           "workflowTips": [
             {
-              "title": "按场景选择项目级安装或 --global",
-              "body": "个人多仓库探索或频繁新建未提交 worktree 时，--global 最省心；团队共享仓库则推荐将 .agents/skills/ui-ux-pro-max/ 安装在项目根目录以便版本统一。"
+              "title": "个人用 --global，团队提交项目目录",
+              "body": "自己写多个项目或频繁开 Git worktree 时，--global 最省事；多人协作想锁定同一版本，就把 .agents/skills/ui-ux-pro-max/ 提交进 Git。"
             },
             {
-              "title": "先落盘 MASTER.md，再拆解多文件开发",
-              "body": "在让 Antigravity 一次性生成十几个组件之前，先用 --persist 生成 design-system/<project-slug>/MASTER.md，提前把关对比度、字体搭配和反模式清单。"
+              "title": "大改动前先看一遍 MASTER.md",
+              "body": "让 Antigravity 批量建十几个组件前，先用 --persist 生成 MASTER.md，自己扫一眼配色和反模式清单再放行。"
             },
             {
-              "title": "分开运行 --design-system 与 --stack",
-              "body": "CLI 2.15.0 中二者合并执行时 --design-system 会覆盖 --stack。请先跑 --design-system，再单独执行 --stack nextjs、--stack vue 等命令补充框架规范。"
-            },
-            {
-              "title": "切换子目录或新 worktree 后核对根目录",
-              "body": "如果打开的是仓库下级子目录，或切到了未提交 .agents/ 的全新 worktree，项目级技能将不可见；此时可将目录纳入仓库或补装一次 --global。"
+              "title": "切新 worktree 时注意隐藏目录",
+              "body": "开子目录或新建 Git worktree 时，如果没把 .agents/ 提交进仓库，项目级技能会找不到——要么提交它，要么用 --global。"
             }
           ],
           "faq": [
@@ -1325,80 +1288,68 @@
             {
               "q": "为什么 Antigravity 和 Codex 用的是同一个 .agents/skills/ 目录？",
               "a": "CLI 2.15.0 将两者的技能目录都映射到标准的 .agents/skills/ui-ux-pro-max/。仓库内无需重复安装两份，只需注意 Antigravity 用 /ui-ux-pro-max，Codex 用 $ui-ux-pro-max。"
-            },
-            {
-              "q": "卸载或重装技能会删掉我生成好的设计系统文档吗？",
-              "a": "不会。uipro uninstall --ai antigravity（含 --global）仅清理技能文件，design-system/<project-slug>/MASTER.md 和页面覆写文件会被完整保留。"
             }
-          ]
+          ],
+          "quickTitle": "Antigravity CLI 2.15.0 快速安装",
+          "layoutTitle": "Antigravity .agents/skills/ 映射与旧版 .agent/ 兼容",
+          "layoutBody": "CLI 2.15.0 把 --ai antigravity 映射到通用 agent 模板，把 SKILL.md 和 scripts/search.py 写进 .agents/skills/ui-ux-pro-max/。老工作区的 .agent/ 还能识别，新装统一用 .agents/skills/。",
+          "persistTitle": "Antigravity 医疗门户与 shadcn/ui 命令示例",
+          "faqTitle": "Antigravity 工作区与 Git Worktree 常见问题"
         },
         "windsurf": {
           "h1": "在 Windsurf 中安装与使用 UI UX Pro Max Skill",
-          "lead": "Windsurf 与 Cascade 专项指南（CLI 2.15.0）：通过 uipro init --ai windsurf 配置 .windsurf/skills/ui-ux-pro-max/，使用 /ui-ux-pro-max 实现高质量多文件界面生成。",
+          "lead": "用 uipro init --ai windsurf 装进 .windsurf/skills/ui-ux-pro-max/，在 Cascade 里调用 /ui-ux-pro-max 做多文件界面开发。",
           "metaTitle": "Windsurf 安装 UI UX Pro Max Skill：Cascade 提示词与排错",
           "metaDescription": "用 uipro init --ai windsurf 配置 .windsurf/skills/ui-ux-pro-max/，掌握 Cascade /ui-ux-pro-max 与排错。",
           "triggerLabel": "/ui-ux-pro-max <提示词>",
           "directoryLabel": ".windsurf/skills/ui-ux-pro-max/",
-          "quickSummary": "在项目根目录运行 uipro init --ai windsurf 生成 .windsurf/skills/ui-ux-pro-max/，重启 Windsurf 后即可在 Cascade 面板中使用 /ui-ux-pro-max。",
-          "prereqBody": "Windsurf 在触发该技能时通过本地 Python 3 运行检索脚本。打开 Cascade 前，请先检查 node -v（用于安装 ui-ux-pro-max-cli）与 python3 --version 是否可用。",
-          "installNotes": "默认命令会把技能写入当前项目的 .windsurf/skills/ui-ux-pro-max/，需要跨项目复用可追加 --global。使用 uipro update --ai windsurf 检查上游新版，更新前先备份本地编辑，再按提示执行 uipro init --ai windsurf --force。",
-          "manualTitle": "Windsurf 离线手动复制与 Python 自检",
-          "manualBody": "若目标工作区禁止直接运行 npm，可在联网准备机的空目录中用锁定包版本生成 .windsurf/skills/ui-ux-pro-max/，再整体复制到目标项目。",
-          "manualCopyStep": "将整个 .windsurf/skills/ui-ux-pro-max/ 目录（含 SKILL.md、data/ 与 scripts/）复制到目标项目根路径的对应位置，注意包含隐藏文件夹。",
+          "quickSummary": "在项目根目录跑 uipro init --ai windsurf 生成 .windsurf/skills/ui-ux-pro-max/，重开 Windsurf 后，在 Cascade 里用 /ui-ux-pro-max 开头调用。",
           "verifyCode": "python3 .windsurf/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "检索输出正常表明 Python 3 与复制过来的 CSV 知识库无误；接着在 Windsurf 中打开同一根目录，于 Cascade 内测试 /ui-ux-pro-max 确认加载成功。",
+          "verifyNote": "脚本能出结果就说明本地数据完好。用 Windsurf 打开包含 .windsurf/skills/ 的根目录，进 Cascade 试一下 /ui-ux-pro-max。",
           "invocationTitle": "在 Windsurf Cascade 中调用 /ui-ux-pro-max",
-          "invocationLead": "Cascade 擅长跨文件协同改写组件。在 UI 需求前加上 /ui-ux-pro-max，可让 Cascade 在写代码前先查询 [[styles]] 种风格、[[palettes]] 套配色与 [[ux]] 条 UX 准则。",
-          "invocationCalloutTitle": "推荐两阶段 Cascade 流程，避免大范围样式回滚",
-          "invocationCalloutBody": "第一轮先让 Cascade 输出或持久化 design-system/<project-slug>/MASTER.md，人工核对对比度与布局层次后，第二轮再放开让 Cascade 批量修改多个组件文件。",
+          "invocationLead": "在 Cascade 里用 /ui-ux-pro-max 开头，让它动多个文件前先查 [[styles]] 种风格、[[palettes]] 套配色和 [[ux]] 条 UX 规则。",
+          "invocationCalloutTitle": "让 Cascade 批量改文件前，先看方案",
+          "invocationCalloutBody": "先让 Cascade 把 design-system/<project-slug>/MASTER.md 写出来，核对配色和布局没问题，再同意它改多个组件文件。",
           "prompts": [
             {
               "title": "1. 多文件构建 SaaS 营销页与 Bento 特性区",
-              "scenario": "适合在 Cascade 中一次性协调 Hero、Bento Grid、客户证明与定价组件。",
+              "scenario": "在 Cascade 里同时生成首屏、特性区、评价和定价组件时用。",
               "prompt": "/ui-ux-pro-max 使用 Next.js + Tailwind CSS 为 AI 工作流自动化 SaaS 构建落地页。采用 Bento Grid 展示特性、清晰的定价对比表与有辨识度的字体组合，拒绝千篇一律的黑底紫光渐变卡片。",
               "tip": "在 Cascade 列出执行计划时先审阅色板与区块顺序，再批准跨文件写入。"
             },
             {
               "title": "2. 电商商品详情页（移动端体验优先）",
-              "scenario": "适合规格切换、主图浏览、底部吸顶购买栏等高交互转化页面。",
+              "scenario": "做电商商品详情页时用，把规格选择、移动端加购条和骨架屏一次写清楚。",
               "prompt": "/ui-ux-pro-max 使用 Vue 3 + Tailwind CSS 构建服饰品牌商品详情页。暖中性编辑风配色、移动端吸顶加购栏、无障碍尺码与颜色单选组，以及图片加载骨架屏。",
               "tip": "可再单独执行 python3 .windsurf/skills/ui-ux-pro-max/scripts/search.py --stack vue，把 Vue 框架实践一并提供给 Cascade。"
             },
             {
               "title": "3. 借助 MASTER.md 渐进式翻新旧页面",
-              "scenario": "适合在已有项目中逐页翻新界面，既统一视觉又不破坏旧有业务接口。",
+              "scenario": "给老项目逐页翻新时用，只动目标组件、不碰共享样式和接口。",
               "prompt": "/ui-ux-pro-max 读取 design-system/acme/MASTER.md 与 design-system/acme/pages/dashboard.md，仅重构分析页顶部栏与 KPI 指标卡，保持现有数据 Hook 不变并验证亮暗主题。",
               "tip": "每轮只让 Cascade 改动一组关联组件，Diff 清晰可控，排查样式回归更容易。"
             }
           ],
-          "workflowTitle": "Windsurf 与 Cascade 高效协作技巧",
-          "workflowLead": "将 .windsurf/skills/、Windsurf 规则与持久化设计文档清晰分工，能让 Cascade 在长对话中保持稳定审美输出。",
+          "workflowTitle": "Windsurf 规则与 Cascade 配合建议",
+          "workflowLead": "把工作区规则和设计令牌分开管，长对话里 Cascade 才不容易前后打架。",
           "workflowTips": [
             {
-              "title": "区分 Windsurf Rules 与视觉设计令牌",
-              "body": "在 Windsurf 规则里约定代码架构、命名规范与测试命令；把视觉配色、字号层级和反模式核查交给 .windsurf/skills/ui-ux-pro-max/ 与 design-system/<project-slug>/MASTER.md。"
+              "title": "Windsurf 规则里别混写色值",
+              "body": "工作区规则留给命名、架构和 lint 命令；视觉规范写进 design-system/<project-slug>/MASTER.md，互不干扰。"
             },
             {
-              "title": "善用 --variance、--motion 与 --density 微调参数",
-              "body": "若输出风格显得过于花哨或偏稀疏，可直接在 --design-system 中调整 --variance、--motion 和 --density（1–10），比在提示词里堆砌抽象形容词更有效。"
+              "title": "嫌太花或太素，直接调数字参数",
+              "body": "跑 --design-system 时用 --variance、--motion、--density（1–10）调输出，比在提示词里堆一堆形容词管用。"
             },
             {
-              "title": "--stack 检索务必与 --design-system 分开执行",
-              "body": "CLI 2.15.0 中同时传入二者时仅 --design-system 生效。建议额外运行 --stack react、--stack svelte 或 --stack tailwind，把两份结果一起喂给 Cascade。"
-            },
-            {
-              "title": "安装或切换作用域后完整重启 Windsurf",
-              "body": "若在 Windsurf 运行期间执行了 uipro init --ai windsurf 导致 Cascade 未列出 /ui-ux-pro-max，请关闭并重新在项目根目录打开 Windsurf。"
+              "title": "装完重开一次 Windsurf",
+              "body": "如果 Cascade 里没看到 /ui-ux-pro-max，关掉窗口，在包含 .windsurf/skills/ui-ux-pro-max/ 的根目录重新打开。"
             }
           ],
           "faq": [
             {
               "q": "为什么在 Windsurf Cascade 里看不到 /ui-ux-pro-max？",
               "a": "请核对是否在 Windsurf 当前打开的项目根目录运行了 uipro init --ai windsurf，检查 .windsurf/skills/ui-ux-pro-max/SKILL.md 是否存在，并彻底重启 Windsurf 以刷新斜杠命令。"
-            },
-            {
-              "q": "每次在 Cascade 里调用 /ui-ux-pro-max 都需要 Node.js 吗？",
-              "a": "不需要。Node.js 仅在用 ui-ux-pro-max-cli 安装或更新时用到；实际调用时由本地 Python 3 执行 .windsurf/skills/ui-ux-pro-max/scripts/ 下的检索脚本。"
             },
             {
               "q": "如何让 Cascade 在多个新对话里保持风格一致？",
@@ -1408,319 +1359,292 @@
               "q": "团队里有人用 Windsurf、有人用 Cursor，可以共用一个仓库吗？",
               "a": "完全可以。分别执行 uipro init --ai windsurf 和 uipro init --ai cursor 生成各自目录（.windsurf/skills/ 与 .cursor/skills/），同时全员共享同一份 design-system/<project-slug>/MASTER.md。"
             }
-          ]
+          ],
+          "quickTitle": "Windsurf Cascade CLI 2.15.0 快速安装",
+          "layoutTitle": "Windsurf .windsurf/skills/ 目录与 Cascade 验证",
+          "layoutBody": "uipro init --ai windsurf 会在 .windsurf/skills/ui-ux-pro-max/ 写入 SKILL.md、data/、scripts/search.py，并在 .windsurf/skills/ 同级放入 6 个子技能。Cascade 直接从这里读命令，不会碰 .windsurfrules。",
+          "persistTitle": "Windsurf 电商细节调优与 Vue 命令示例",
+          "faqTitle": "Windsurf Cascade 与多 IDE 协作常见问题"
         },
         "copilot": {
           "h1": "在 GitHub Copilot（VS Code）中安装与使用 UI UX Pro Max Skill",
-          "lead": "面向 VS Code GitHub Copilot 的 CLI 2.15.0 指南：使用 uipro init --ai copilot 初始化，在 Copilot Chat 中输入 / 选择 ui-ux-pro-max，并与 copilot-instructions.md 协同。",
+          "lead": "VS Code 里用 uipro init --ai copilot 会生成 .github/prompts/ui-ux-pro-max.prompt.md（mode: agent），在 Copilot Chat 输入 / 即可选用。",
           "metaTitle": "GitHub Copilot 安装 UI UX Pro Max Skill（VS Code 指南）",
-          "metaDescription": "在 VS Code 中用 uipro init --ai copilot 安装 UI UX Pro Max Skill，通过 /ui-ux-pro-max 调用设计系统并解决 Windows Python 路径问题。",
+          "metaDescription": "在 VS Code 中用 uipro init --ai copilot 安装 UI UX Pro Max Skill，核对 .github/prompts/ui-ux-pro-max.prompt.md 并解决 Windows Python 路径。",
           "triggerLabel": "/ui-ux-pro-max（VS Code Chat）",
-          "directoryLabel": "由 uipro init --ai copilot 自动生成",
-          "quickSummary": "在 VS Code 项目根目录运行 uipro init --ai copilot，重载 VS Code 窗口后，在 GitHub Copilot Chat 输入 / 并选择 ui-ux-pro-max 即可调用。",
-          "prereqBody": "VS Code 中的 GitHub Copilot 依赖本机 Python 3 执行本地检索脚本。Windows 用户建议从 python.org 安装 Python 3 并勾选“Add Python to PATH”（或在 PowerShell 中验证 py -3 --version），安装后再重启 VS Code。",
-          "installNotes": "在工作区根目录执行 uipro init --ai copilot 后，CLI 2.15.0 会在对应相对路径生成 Copilot 技能与提示词文件。跨项目复用可加 --global；检查上游更新使用 uipro update --ai copilot；卸载仅移除技能文件，不会删除 design-system/<project-slug>/。",
-          "manualTitle": "VS Code 离线准备与本地自检步骤",
-          "manualBody": "在无法直连公网 npm 的企业受限工作站上，可先在联网准备机新建空目录，运行锁定版包命令生成 Copilot 所需的全部目录与文件。",
-          "manualCopyStep": "将 uipro init --ai copilot 生成的全部文件与隐藏目录（包括可能生成的命令或提示文件）按原始相对路径完整复制到目标仓库，随后在 VS Code 中重载窗口。",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "请将 <generated-skill-dir> 替换为 uipro init --ai copilot 在你仓库中实际生成的目录路径（Windows PowerShell 如无 python3 别名可改用 py -3）。确认脚本可执行后再在 Copilot Chat 中测试。",
+          "directoryLabel": ".github/prompts/ui-ux-pro-max.prompt.md",
+          "quickSummary": "在 VS Code 打开的项目根目录跑 uipro init --ai copilot，重载窗口，然后在 Copilot Chat 里敲 / 选 ui-ux-pro-max。",
+          "verifyCode": "python3 .github/prompts/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "Windows PowerShell 里如果没有 python3 别名，换成 py -3 跑。脚本跑通后在 VS Code 执行 Developer: Reload Window，Copilot Chat 就能刷出 ui-ux-pro-max.prompt.md。",
           "invocationTitle": "在 VS Code GitHub Copilot Chat 中调用 /ui-ux-pro-max",
-          "invocationLead": "在 VS Code 打开 GitHub Copilot Chat，输入 / 查看可用提示列表并选择 ui-ux-pro-max；需要批量修改多文件组件时可配合 Agent 或 Edit 模式使用。",
+          "invocationLead": "在 VS Code Copilot Chat 里敲 /，从列表里选 ui-ux-pro-max。要一次改多个组件时切到 Agent 或 Edit 模式。",
           "invocationCalloutTitle": "从 VS Code 的 / 菜单选择 ui-ux-pro-max",
-          "invocationCalloutBody": "在 Copilot Chat 输入 / 后选择由 CLI 2.15.0 生成的 ui-ux-pro-max，随后直接补充你的产品行业、页面类型与前端框架约束。",
+          "invocationCalloutBody": "在 Copilot Chat 敲 / 会列出 CLI 2.15.0 生成的提示文件。选好 ui-ux-pro-max 后，直接接着写产品行业、页面和框架。",
           "prompts": [
             {
               "title": "1. 企业级 React + Tailwind 审计后台",
-              "scenario": "适合在 VS Code Copilot Agent 模式下构建高可读性表格、筛选器与权限设置界面。",
+              "scenario": "在 Copilot Agent 模式下做后台表格、筛选条和权限设置页时用。",
               "prompt": "/ui-ux-pro-max 使用 React + Tailwind CSS 构建企业级审计日志管理后台。采用高可读性中性配色、吸顶表头、支持键盘导航的筛选标签、WCAG AA 对比度以及完整的空状态与骨架屏。",
               "tip": "在 Copilot Chat 中一并附带项目现有的 Tailwind 配置文件，确保生成类名与当前版本兼容。"
             },
             {
               "title": "2. Angular / Laravel 等企业多栈界面",
-              "scenario": "UI UX Pro Max Skill 覆盖 [[stacks]] 种技术栈，不仅限于 Next.js，也涵盖 Angular、Laravel、Flutter 与桌面端栈。",
+              "scenario": "不做 Next.js 也能用——内置覆盖 [[stacks]] 种技术栈，包括 Angular、Laravel、Flutter 和桌面端。",
               "prompt": "/ui-ux-pro-max 使用 Angular 独立组件设计一个三步式 B2B 客户引导向导。要求表单校验汇总清晰、克制的靛蓝主色，以及无多余装饰动效。",
               "tip": "可额外执行一次 --stack angular 或 --stack laravel 查询，把框架规范与设计系统结果一同提供给 Copilot。"
             },
             {
               "title": "3. 团队协作下统一应用持久化 MASTER.md",
-              "scenario": "适合多人共用 VS Code Copilot 开发的仓库，避免不同成员生成的页面风格割裂。",
+              "scenario": "多人共用 VS Code Copilot 开发同一仓库时用，大家看同一份视觉规范。",
               "prompt": "/ui-ux-pro-max 请读取 design-system/acme/MASTER.md 与 design-system/acme/pages/billing.md，按其中的颜色、字号和间距规范更新订阅方案卡片。",
               "tip": "将 design-system/<project-slug>/MASTER.md 提交至 Git，让团队每位 Copilot 用户都基于同一份视觉基线协作。"
             }
           ],
-          "workflowTitle": "VS Code Copilot 实战与 copilot-instructions.md 协同",
-          "workflowLead": "把仓库工程指令与持久化设计系统拆开维护，可以让 Copilot 在写业务代码与写 UI 时各自精准命中上下文。",
+          "workflowTitle": "和 .github/copilot-instructions.md 怎么分工",
+          "workflowLead": "工程规范留在 .github/copilot-instructions.md，配色和字体交给 MASTER.md，两边别写重。",
           "workflowTips": [
             {
-              "title": "与 .github/copilot-instructions.md 清晰分工",
-              "body": "让 .github/copilot-instructions.md 聚焦构建命令、TypeScript 严格规范与 API 边界，并在其中指引开发者和 Copilot 查阅 design-system/<project-slug>/MASTER.md，不要在指令文件里重复堆砌冲突色值。"
+              "title": "别在 copilot-instructions.md 里堆色值",
+              "body": ".github/copilot-instructions.md 写构建脚本、TS 规范和接口边界，视觉部分直接指一句 design-system/<project-slug>/MASTER.md。"
             },
             {
-              "title": "在 VS Code 内置终端里核对 Python 3 路径",
-              "body": "在 Windows 和 macOS 上，VS Code 内置终端的 PATH 有时与外部终端不同。建议直接在 VS Code 终端里跑一次 python3 --version（Windows 可试 py -3 --version）提前排除环境问题。"
+              "title": "在 VS Code 内置终端里查 Python 3",
+              "body": "VS Code 内置终端的 PATH 有时候和系统终端不一样。直接在里面跑 python3 --version（Windows 试 py -3 --version）省得后面排错。"
             },
             {
-              "title": "分开运行 --design-system 与 --stack",
-              "body": "CLI 2.15.0 中同时传入时 --design-system 会优先覆盖 --stack。请先生成设计系统，再单独跑 --stack 命令补充对应技术栈规则。"
-            },
-            {
-              "title": "安装或更新文件后重载 VS Code 窗口",
-              "body": "每次执行 uipro init --ai copilot 或 uipro update --ai copilot 后，运行 Developer: Reload Window 以刷新 Copilot Chat 的 / 提示菜单。"
+              "title": "装完或更新后重载 VS Code",
+              "body": "跑完 uipro init --ai copilot 或 uipro update --ai copilot，执行一次 Developer: Reload Window 刷新 / 菜单。"
             }
           ],
           "faq": [
             {
-              "q": "为什么在 Copilot Chat 输入 / 后找不到 ui-ux-pro-max？",
-              "a": "请确认是在 VS Code 当前打开的工作区根目录（而非子目录）运行了 uipro init --ai copilot，检查生成的隐藏目录是否完整保留，并执行 Developer: Reload Window 刷新提示索引。"
+              "q": "为什么 Copilot 生成的是 ui-ux-pro-max.prompt.md 而不是 SKILL.md？",
+              "a": "CLI 2.15.0 遵循 VS Code Copilot 的 Prompt 文件规范：.github/prompts/ui-ux-pro-max.prompt.md 携带 `mode: agent` 前置元数据以便在 / 菜单中唤起，而 CSV 数据与 search.py 放在同级目录 .github/prompts/ui-ux-pro-max/ 内。"
             },
             {
-              "q": "Windows 的 VS Code 提示 python3: command not found 怎么处理？",
-              "a": "请从 python.org 安装 Python 3 并勾选“Add Python to PATH”，或在 PowerShell 中确认 py -3 --version 可用；修改环境变量后需完全重启 VS Code。"
+              "q": "在 Copilot Chat 输入 / 后看不到 ui-ux-pro-max 怎么办？",
+              "a": "请确认 .github/prompts/ui-ux-pro-max.prompt.md 位于 VS Code 当前打开的工作区根目录（非子目录），保持同级 .github/prompts/ui-ux-pro-max/ 目录完整，并执行 Developer: Reload Window。"
             },
             {
-              "q": "企业内网无法访问 npm 时，Copilot 还能用这个技能吗？",
-              "a": "可以。在可联网的准备机执行 npm exec --yes --package=[[cliPackage]] -- uipro init --ai copilot，将生成的全部文件按原始相对路径拷贝到内网仓库即可，本地 Python 检索不依赖外网。"
-            },
-            {
-              "q": "卸载 Copilot 技能会误删 design-system/ 目录吗？",
-              "a": "不会。uipro uninstall --ai copilot 仅删除技能安装文件，design-system/<project-slug>/MASTER.md 与页面覆写文件会被安全保留。"
+              "q": "Windows 下 VS Code 提示 python3: command not found 怎么解决？",
+              "a": "从 python.org 安装 Python 3 时勾选“Add Python to PATH”，或在 PowerShell 确认 py -3 --version 可用，修改后完全重启 VS Code 让内置终端继承新 PATH。"
             }
-          ]
+          ],
+          "quickTitle": "GitHub Copilot（VS Code）CLI 2.15.0 快速安装",
+          "layoutTitle": "Copilot 专属结构：.github/prompts/ui-ux-pro-max.prompt.md",
+          "layoutBody": "CLI 2.15.0 给 GitHub Copilot 做了单独的文件结构：入口不是 SKILL.md，而是带 `mode: agent` 的 .github/prompts/ui-ux-pro-max.prompt.md，数据和 scripts/search.py 放在同级的 .github/prompts/ui-ux-pro-max/ 目录里。",
+          "persistTitle": "VS Code Copilot 企业后台与 Angular 命令示例",
+          "faqTitle": "VS Code Copilot .prompt.md 与 Windows 常见问题"
         },
         "kiro": {
           "h1": "在 Kiro 中安装与使用 UI UX Pro Max Skill",
-          "lead": "Kiro 专项接入指南（CLI 2.15.0）：通过 uipro init --ai kiro 初始化，在对话输入 / 选择 ui-ux-pro-max，并将持久化 MASTER.md 融入 Spec 规格驱动开发。",
+          "lead": "用 uipro init --ai kiro 会把工作流直接装进 .kiro/steering/ui-ux-pro-max/，在对话敲 / 选 ui-ux-pro-max，配合 Spec 一起用。",
           "metaTitle": "Kiro 安装 UI UX Pro Max Skill：Spec 工作流与斜杠命令",
-          "metaDescription": "在 Kiro 中用 uipro init --ai kiro 安装 UI UX Pro Max Skill，通过 /ui-ux-pro-max 衔接 Spec 开发并校验 Python 3。",
+          "metaDescription": "在 Kiro 中用 uipro init --ai kiro 安装 .kiro/steering/ui-ux-pro-max/，通过 /ui-ux-pro-max 衔接 Spec 规格开发。",
           "triggerLabel": "/ui-ux-pro-max（输入 / 选择）",
-          "directoryLabel": "由 uipro init --ai kiro 自动生成",
-          "quickSummary": "在 Kiro 项目根目录运行 uipro init --ai kiro，重载 Kiro 窗口后，在对话中输入 / 并选择 ui-ux-pro-max 即可调用。",
-          "prereqBody": "Kiro 在调用该技能时通过本地 Python 3 执行内置检索脚本。Node.js 仅在运行 ui-ux-pro-max-cli 安装或更新模板时需要；开始前请先在终端验证 node -v 与 python3 --version。",
-          "installNotes": "在仓库根目录运行 uipro init --ai kiro 会在对应相对路径生成项目级 Kiro 技能文件；跨仓库个人复用可附加 --global。使用 uipro update --ai kiro 检查上游新版，执行 uipro uninstall --ai kiro 卸载时仅删除技能文件，不会影响 design-system/<project-slug>/。",
-          "manualTitle": "Kiro 离线准备与本地 Python 自检",
-          "manualBody": "若目标 Kiro 开发机处于内网或代理限制下无法访问 npm，可在能联网的准备机新建空临时目录，使用锁定版本号生成 Kiro 技能资产后再迁移。",
-          "manualCopyStep": "将 uipro init --ai kiro 生成的全部文件与隐藏目录（包含 SKILL.md、data/、scripts/ 及可能生成的命令定义）按原始相对路径完整复制到目标 Kiro 仓库根目录，随后重载 Kiro。",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "请将 <generated-skill-dir> 替换为 uipro init --ai kiro 在你项目中实际生成的目录路径。脚本输出正常即说明 Python 3 与本地 CSV 知识库可用，随后在 Kiro 对话中输入 / 验证命令列表。",
+          "directoryLabel": ".kiro/steering/ui-ux-pro-max/",
+          "quickSummary": "在 Kiro 项目根目录跑 uipro init --ai kiro，重载窗口，然后在对话里敲 / 选 ui-ux-pro-max。",
+          "verifyCode": "python3 .kiro/steering/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "脚本能出结果，说明 Python 3 和 .kiro/steering/ui-ux-pro-max/data/ 没问题。接着重载一次 Kiro 窗口，让它重新索引 .kiro/steering/。",
           "invocationTitle": "在 Kiro Chat 中通过 / 选择 ui-ux-pro-max",
-          "invocationLead": "在 Kiro 对话中输入 / 查看可用斜杠命令并选择 ui-ux-pro-max。将其与 Kiro 的 Spec 规格驱动开发结合，可在拆解实现任务前先锁定统一视觉规范。",
+          "invocationLead": "在 Kiro 对话里敲 / 选 ui-ux-pro-max。最好在 Kiro 拆任务清单之前先把视觉规范定下来。",
           "invocationCalloutTitle": "输入 / 后选择 ui-ux-pro-max",
-          "invocationCalloutBody": "CLI 2.15.0 会将 ui-ux-pro-max 注册进 Kiro 的斜杠命令菜单。选中后直接补充产品行业、目标页面、风格方向与前端技术栈即可。",
+          "invocationCalloutBody": "CLI 2.15.0 会把 ui-ux-pro-max 注册进 Kiro 的 / 菜单。选中后直接补上行业、目标页面、风格和前端栈。",
           "prompts": [
             {
               "title": "1. 在编写 Kiro Spec 任务清单前先锁定视觉令牌",
-              "scenario": "适合新项目启动前，先生成可审查的设计契约，再让 Kiro 拆解需求、设计与任务列表。",
+              "scenario": "新项目刚起步，在 Kiro 生成需求、设计和任务清单前先把视觉令牌定死。",
               "prompt": "/ui-ux-pro-max 为 B2B 云成本管理 SaaS 生成并持久化设计系统（项目标识 cloudcost，使用 --persist）。要求克制的板岩灰加靛蓝配色、高可读等宽数字指标、WCAG AA 对比度及清晰的行业反模式清单。",
               "tip": "在 Kiro 的设计 Spec 文档中直接引用 design-system/cloudcost/MASTER.md，后续所有 UI 子任务都能保持一致风格。"
             },
             {
               "title": "2. 按 Spec 推进高密度账单与用量仪表盘",
-              "scenario": "适合在 Kiro 执行具体前端任务时，确保组件交互、响应式断点与无障碍细节一步到位。",
+              "scenario": "在 Kiro 里跑具体 UI 任务时用，把筛选条、图表和骨架屏一次交代清楚。",
               "prompt": "/ui-ux-pro-max 依据 design-system/cloudcost/MASTER.md，使用 Next.js + shadcn/ui 实现账单总览与用量明细页。包含吸顶筛选器、色盲友好图表系列以及骨架屏加载状态。",
               "tip": "CLI 2.15.0 中 --design-system 与 --stack 合并传入时不会同时生效，请单独执行一次 search.py --stack shadcn 补充组件规范。"
             },
             {
               "title": "3. 为营销页或引导向导增加页面级覆写",
-              "scenario": "适合在既有 Kiro 仓库中新增高转化引导流程，既遵循主令牌又针对单页微调密度。",
+              "scenario": "老仓库里加引导页或注册向导时用，按单页覆写微调，不跑偏。",
               "prompt": "/ui-ux-pro-max 读取 design-system/acme/MASTER.md 与 design-system/acme/pages/onboarding.md，构建三步式工作区引导向导，要求无障碍表单校验汇总与 44px 以上触控热区。",
               "tip": "在 Kiro 对话中显式写明 MASTER.md 与页面覆写文件路径，避免跨任务执行时遗漏单页规则。"
             }
           ],
-          "workflowTitle": "Kiro Spec 规格驱动与 Steering 协同实践",
-          "workflowLead": "将 Kiro 的业务规格文档与 UI UX Pro Max 的视觉设计契约分层管理，能让多任务自动化实现既稳又美。",
+          "workflowTitle": "Kiro Spec 和 MASTER.md 怎么分工",
+          "workflowLead": "业务需求和测试标准写进 Spec，配色、字体和布局交给 MASTER.md，各管各的。",
           "workflowTips": [
             {
-              "title": "让 Kiro Steering/Spec 与 MASTER.md 各司其职",
-              "body": "业务需求、接口契约与验收标准写在 Kiro Spec/Steering 中；色彩令牌、字体搭配和反模式清单交由 design-system/<project-slug>/MASTER.md 管理，在 Spec 中只引用路径即可。"
+              "title": "Spec 管业务，MASTER.md 管视觉",
+              "body": "需求、接口和验收写在 Kiro Spec/Steering；配色、字体和反模式放进 design-system/<project-slug>/MASTER.md，UI 任务里引路径就行。"
             },
             {
-              "title": "拆解多任务前先用 --persist 落盘 MASTER.md",
-              "body": "当 Kiro 将需求拆成十多个实现任务时，提前固化 MASTER.md 可以避免后半程任务悄悄冒出不一致的灰阶、圆角或间距。"
+              "title": "拆多任务前先落盘 MASTER.md",
+              "body": "Kiro 把功能拆成十几个子任务时，提前写好 MASTER.md，后面的任务就不会悄悄冒出别的灰阶和圆角。"
             },
             {
-              "title": "--design-system 与 --stack 分两次执行",
-              "body": "CLI 2.15.0 中同时传入二者时仅 --design-system 生效。请先生成视觉系统，再单独运行 search.py --stack nextjs、--stack react 或 --stack vue。"
-            },
-            {
-              "title": "首次安装或升级后重载 Kiro 窗口",
-              "body": "若在 Kiro 已经打开的情况下运行了 uipro init --ai kiro 或 uipro update --ai kiro，请重载工作区窗口以刷新 / 命令菜单。"
+              "title": "首次安装或升级后重载 Kiro",
+              "body": "Kiro 开着的时候跑完 uipro init --ai kiro，重载窗口才能刷出 / 命令。"
             }
           ],
           "faq": [
             {
-              "q": "为什么在 Kiro 对话里输入 / 看不到 ui-ux-pro-max？",
-              "a": "请确认是在 Kiro 当前打开的工作区根目录（而非子目录）执行了 uipro init --ai kiro，检查生成的隐藏目录完整无缺失，并重载或重启 Kiro 刷新命令索引。"
+              "q": "为什么 uipro init --ai kiro 安装在 .kiro/steering/ 而不是 .kiro/skills/？",
+              "a": "CLI 2.15.0 将 Kiro 定义为 Workflow 类型，并把路径映射到 Kiro 原生识别的 .kiro/steering/ui-ux-pro-max/，方便与仓库现有的 Steering 文档一同加载。"
             },
             {
-              "q": "Kiro 的 Spec 文档和 design-system/<project-slug>/MASTER.md 怎么配合？",
-              "a": "先通过 --persist 生成并人工审阅 MASTER.md，再在 Kiro 设计 Spec 与具体 UI 提示中显式引用其路径；单靠保存文件并不保证每次新对话自动加载。"
+              "q": "Kiro 的 Spec 文档与 MASTER.md 如何分工不重复？",
+              "a": "业务需求、接口契约与验收标准写在 Kiro Spec 中；用 --persist 生成 design-system/<project-slug>/MASTER.md 专门管理色彩与字体令牌，并在 UI 任务中按路径引用即可。"
             },
             {
-              "q": "可以在所有 Kiro 项目里全局安装这个技能吗？",
-              "a": "可以。个人跨项目复用运行 uipro init --ai kiro --global；多人团队希望通过 Git 锁定统一版本时推荐项目级安装。"
-            },
-            {
-              "q": "执行 uipro uninstall --ai kiro 会删除已生成的 MASTER.md 吗？",
-              "a": "不会。卸载仅清理 Kiro 技能安装文件，design-system/<project-slug>/MASTER.md 与页面覆写文件都会安全保留。"
+              "q": "在 Kiro 对话输入 / 看不到 ui-ux-pro-max 怎么排查？",
+              "a": "确认 .kiro/steering/ui-ux-pro-max/SKILL.md 处于 Kiro 当前打开的工作区根目录（非子目录），并重载或重启 Kiro 刷新 .kiro/steering/ 索引。"
             }
-          ]
+          ],
+          "quickTitle": "Kiro CLI 2.15.0 快速安装",
+          "layoutTitle": "Kiro .kiro/steering/ 工作流目录与验证",
+          "layoutBody": "CLI 2.15.0 没有给 Kiro 建 skills/ 目录，而是按 Workflow 直接装进 .kiro/steering/ui-ux-pro-max/（含 SKILL.md、data/、scripts/search.py），并在 .kiro/steering/ 同级放下 6 个子技能。",
+          "persistTitle": "Kiro Spec 云成本 SaaS 与 Tailwind 命令示例",
+          "faqTitle": "Kiro .kiro/steering/ 与 Spec 协作常见问题"
         },
         "qoder": {
           "h1": "在 Qoder 中安装与使用 UI UX Pro Max Skill",
-          "lead": "Qoder 专项接入指南（CLI 2.15.0）：使用 uipro init --ai qoder 初始化，通过 /ui-ux-pro-max 触发设计智能，并在大型仓库与多文件前端任务中保持视觉一致。",
+          "lead": "用 uipro init --ai qoder 装进 .qoder/skills/ui-ux-pro-max/，用 /ui-ux-pro-max 触发，避免大仓库多文件改版越改越散。",
           "metaTitle": "Qoder 安装 UI UX Pro Max Skill：配置与 /ui-ux-pro-max",
-          "metaDescription": "在 Qoder 中通过 uipro init --ai qoder 配置 UI UX Pro Max Skill，使用 /ui-ux-pro-max 与本地自检保持多文件 UI 一致。",
+          "metaDescription": "在 Qoder 中用 uipro init --ai qoder 配置 .qoder/skills/ui-ux-pro-max/，通过 /ui-ux-pro-max 与 MASTER.md 保持多文件 UI 一致。",
           "triggerLabel": "/ui-ux-pro-max <提示词>",
-          "directoryLabel": "由 uipro init --ai qoder 自动生成",
-          "quickSummary": "在仓库根目录运行 uipro init --ai qoder（跨项目可加 --global），重载 Qoder 后在对话中以 /ui-ux-pro-max 开头即可调用。",
-          "prereqBody": "Qoder 在触发 /ui-ux-pro-max 时会调用本机 Python 3 执行内置检索脚本。Node.js 仅在用 ui-ux-pro-max-cli 安装或更新模板时需要；开始前建议在 Qoder 终端先确认 node -v 与 python3 --version。",
-          "installNotes": "项目级 uipro init --ai qoder 会在当前仓库生成 Qoder 技能资产，让全员复用同一套 [[styles]] 种 UI 风格与 [[palettes]] 套配色；个人多仓库复用可加 --global。检查更新使用 uipro update --ai qoder，卸载使用 uipro uninstall --ai qoder，不会删除你的 design-system/<project-slug>/ 目录。",
-          "manualTitle": "Qoder 离线复制安装与本地 Python 自检",
-          "manualBody": "在受限网络或无法直连公网 npm 的机器上，可先在联网准备机的空临时目录里使用锁定版本号生成 Qoder 技能文件，再整体迁移过去。",
-          "manualCopyStep": "将 uipro init --ai qoder 生成的全部文件与隐藏目录（包括 SKILL.md、data/、scripts/ 以及可能生成的命令文件）按原相对路径完整复制到目标仓库根目录，随后重启 Qoder。",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "请将 <generated-skill-dir> 替换为 uipro init --ai qoder 在仓库中实际创建的目录路径。脚本输出正常即证明 Python 3 与本地 CSV 目录可用，再在 Qoder 中打开仓库根目录测试 /ui-ux-pro-max。",
+          "directoryLabel": ".qoder/skills/ui-ux-pro-max/",
+          "quickSummary": "在仓库根目录跑 uipro init --ai qoder（跨项目加 --global），重载 Qoder 后，在对话里用 /ui-ux-pro-max 开头。",
+          "verifyCode": "python3 .qoder/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "先在本地跑一下 search.py，确认 .qoder/skills/ui-ux-pro-max/data/ 能读。然后在 Qoder 里打开带 .qoder/ 的仓库根目录并重载窗口。",
           "invocationTitle": "在 Qoder 中使用 /ui-ux-pro-max",
-          "invocationLead": "Qoder 通过 /ui-ux-pro-max 斜杠命令调用该技能。首轮指令写明产品类型、页面场景、视觉方向与技术栈约束，能让 Qoder 在长链路多文件修改中始终不跑偏。",
+          "invocationLead": "在 Qoder 里用 /ui-ux-pro-max 触发。第一句把行业、页面、风格和框架写清楚，后面跨文件改代码不容易偏。",
           "invocationCalloutTitle": "在 Qoder 发起前端任务时加上 /ui-ux-pro-max 前缀",
-          "invocationCalloutBody": "在 UI 需求开头加上 /ui-ux-pro-max，确保 Qoder 在扫描和改写仓库组件之前先运行本地设计系统推理工作流。",
+          "invocationCalloutBody": "发前端需求时在前面加上 /ui-ux-pro-max，让 Qoder 改组件之前先跑本地设计检索。",
           "prompts": [
             {
               "title": "1. 从零搭建 Next.js + Tailwind 开发者落地页与文档框架",
-              "scenario": "适合在 Qoder 中一次性初始化多页面前端结构，提前统一信息密度、字体层级与对比度。",
+              "scenario": "在 Qoder 里新建多页前端项目时用，先把信息密度、字体层级和对比度定住。",
               "prompt": "/ui-ux-pro-max 使用 Next.js + Tailwind CSS 构建开发者工具落地页与快速开始文档外壳。采用克制的中性背景、高可读代码块、Bento Grid 能力矩阵，亮暗模式均满足 WCAG AA 且不使用装饰性 Emoji。",
               "tip": "先让 Qoder 用 --persist 生成 design-system/<project-slug>/MASTER.md，后续所有新建页面都会基于同一份视觉规范。"
             },
             {
               "title": "2. 大型存量仓库的 Vue / React 仪表盘翻新",
-              "scenario": "适合 Qoder 分析大型现有仓库并在不破坏业务状态和旧变量的前提下升级界面。",
+              "scenario": "翻新老仓库的数据看板时用，先查现有变量，不破坏原来的状态逻辑。",
               "prompt": "/ui-ux-pro-max 先检查当前仓库的主题变量与组件库版本，再使用 Vue 3 + Tailwind CSS 重构高密度订单分析仪表盘，包含吸顶筛选条、等宽数字对齐、色盲友好图表与骨架屏。",
               "tip": "CLI 2.15.0 中 --design-system 会优先覆盖 --stack，请单独执行一次 --stack vue（或 --stack react）查询并将结果同步给 Qoder。"
             },
             {
               "title": "3. 借助 MASTER.md 推进多模块 UI 迭代",
-              "scenario": "适合在 Qoder 长任务中跨越多个路由页面协同改动，严守既定设计系统。",
+              "scenario": "长任务跨多个路由改页面时用，强制对齐同一套令牌。",
               "prompt": "/ui-ux-pro-max 修改代码前先阅读 design-system/acme/MASTER.md 与 design-system/acme/pages/pricing.md，严格依据其中令牌更新定价表与 FAQ 抽屉，验证亮暗双主题并运行 lint。",
               "tip": "每轮限定一组关联组件，并显式点名 MASTER.md 与页面覆写文件，改动最清晰可控。"
             }
           ],
-          "workflowTitle": "Qoder 大仓与长任务前端协作建议",
-          "workflowLead": "Qoder 擅长跨仓库检索与多文件持续执行，把视觉决策先落盘审阅再批量改写，能显著降低返工成本。",
+          "workflowTitle": "Qoder 大仓库改界面的几条经验",
+          "workflowLead": "Qoder 经常一口气改几十个文件，先把 MASTER.md 落盘看一眼，比改完再逐个回退快得多。",
           "workflowTips": [
             {
-              "title": "批量重构前先审阅持久化的 MASTER.md",
-              "body": "先用 --persist 生成 design-system/<project-slug>/MASTER.md，人工确认对比度、字体搭配和反模式清单，再让 Qoder 批量修改几十个前端组件。"
+              "title": "批量改代码前先审 MASTER.md",
+              "body": "先用 --persist 生成 design-system/<project-slug>/MASTER.md，确认颜色对比度和字体没问题，再让 Qoder 批量动组件。"
             },
             {
-              "title": "存量换肤前先盘点现有 CSS 变量",
-              "body": "在成熟项目里，先让 Qoder 检查框架版本与既有语义化 Token，再按小组件分组逐批改写并逐一验证亮暗主题。"
+              "title": "老项目先盘点现有 CSS 变量",
+              "body": "先让 Qoder 看清楚框架版本和已有的语义变量，再按小模块分批改，每批都看亮暗两套主题。"
             },
             {
-              "title": "--design-system 与 --stack 分开查询",
-              "body": "CLI 2.15.0 中二者合并调用时仅 --design-system 生效。先跑视觉方案，再单独运行 --stack nextjs、--stack vue 或 --stack shadcn 获取框架规范。"
-            },
-            {
-              "title": "确保在仓库根目录打开 Qoder 并重载窗口",
-              "body": "请确认 Qoder 打开的是执行 uipro init --ai qoder 的精确根目录（而非嵌套子目录），并在安装或更新后重载 Qoder。"
+              "title": "确认 Qoder 打开的是仓库根目录",
+              "body": "必须打开执行 uipro init --ai qoder 的根目录（不要开子目录），装完或升级后重载窗口。"
             }
           ],
           "faq": [
             {
-              "q": "执行 uipro init --ai qoder 后，为什么在 Qoder 里用 /ui-ux-pro-max 没生效？",
-              "a": "请排查三点：（1）Qoder 打开的是否就是执行初始化的仓库根目录；（2）生成的隐藏目录是否完整保留；（3）安装后是否重载/重启了 Qoder，且终端能正常运行 python3 --version。"
+              "q": "uipro init --ai qoder 具体会在仓库里创建哪些目录与文件？",
+              "a": "CLI 2.15.0 会生成 .qoder/skills/ui-ux-pro-max/SKILL.md、data/ 下的 CSV 数据、scripts/search.py，以及位于 .qoder/skills/ 下的 6 个同级子技能目录。"
             },
             {
-              "q": "Qoder 运行该技能时必须安装 Node.js 吗？",
-              "a": "不需要。Node.js 仅用于通过 ui-ux-pro-max-cli 安装或更新模板；实际运行时完全依赖本地 Python 3 检索内置 CSV 知识库。"
+              "q": "安装后在 Qoder 输入 /ui-ux-pro-max 没有触发怎么办？",
+              "a": "请确认 Qoder 打开的是包含 .qoder/skills/ui-ux-pro-max/SKILL.md 的仓库根目录（而非嵌套子包），重载 Qoder，并在其终端确认 python3 可用。"
             },
             {
-              "q": "怎样在 Qoder 的多步骤前端任务里防止风格前后不一致？",
-              "a": "通过 --persist 将设计系统持久化到 design-system/<project-slug>/MASTER.md（单页特例用 --page 生成覆写），并在每轮 UI 任务开头显式要求 Qoder 读取这些文件。"
-            },
-            {
-              "q": "更新或卸载 Qoder 技能会删掉 design-system/ 里的设计文档吗？",
-              "a": "不会。uipro update --ai qoder 与 uipro uninstall --ai qoder 仅管理技能安装文件，design-system/<project-slug>/MASTER.md 及页面覆写会被完整保留。"
+              "q": "如何在 Qoder 跨路由多文件重构时防止风格漂移？",
+              "a": "先生成并审阅 design-system/<project-slug>/MASTER.md，每轮只限定一组关联模块，并在提示词中显式指定读取 MASTER.md 与对应 pages/<name>.md。"
             }
-          ]
+          ],
+          "quickTitle": "Qoder CLI 2.15.0 快速安装",
+          "layoutTitle": "Qoder .qoder/skills/ 目录结构与 6 个内置子技能",
+          "layoutBody": "uipro init --ai qoder 会在 .qoder/skills/ui-ux-pro-max/ 生成 SKILL.md、CSV 数据和 scripts/search.py，同时在 .qoder/skills/ 下放入 6 个配套子技能（banner-design、brand、design、design-system、slides、ui-styling）。",
+          "persistTitle": "Qoder 大仓订单分析与 Nuxt.js 命令示例",
+          "faqTitle": "Qoder .qoder/skills/ 与多文件重构常见问题"
         },
         "claude-code": {
           "h1": "在 Claude Code 中安装与使用 UI UX Pro Max Skill",
-          "lead": "Claude Code 专项接入指南（CLI 2.15.0）：通过 uipro init --ai claude 配置 .claude/skills/ui-ux-pro-max/ 或全局 ~/.claude/skills/，掌握自然语言自动激活与 CLAUDE.md 分层协作。",
+          "lead": "用 uipro init --ai claude 装进 .claude/skills/ui-ux-pro-max/（或全局 ~/.claude/skills/），自然语言直接触发，和 CLAUDE.md 分开维护。",
           "metaTitle": "Claude Code 安装 UI UX Pro Max Skill：路径与 CLAUDE.md 指南",
           "metaDescription": "用 uipro init --ai claude 配置 .claude/skills/ui-ux-pro-max/ 与全局目录，掌握自动激活与 CLAUDE.md 协作。",
           "triggerLabel": "自然语言自动激活",
           "directoryLabel": ".claude/skills/ui-ux-pro-max/",
-          "quickSummary": "在仓库根目录运行 uipro init --ai claude（或加 --global 安装至 ~/.claude/skills/），重开 Claude Code 会话后直接用自然语言描述 UI 需求即可自动触发。",
-          "prereqBody": "Claude Code 在处理界面任务时通过本机 Python 3 调用检索脚本。Node.js 仅在用 ui-ux-pro-max-cli 安装或更新模板时需要；采用手动复制方案则只需 Python 3。",
-          "installNotes": "项目级安装会把文件写入当前仓库的 .claude/skills/ui-ux-pro-max/；附加 --global 会写入 ~/.claude/skills/ 以便跨仓库个人复用。请注意：npm install -g 安装的是 CLI 工具本身，而 --global 安装的是技能文件，二者是独立操作。",
-          "manualTitle": "手动复制 Claude Code 技能与本地自检",
-          "manualBody": "若目标开发机只有 Python 3 与 Claude Code、没有 npm 访问权限，可在准备机新建空临时目录，使用锁定版本号生成一套干净的 Claude Code 技能后再迁移。",
-          "manualCopyStep": "将完整的 .claude/skills/ui-ux-pro-max/ 目录（含 SKILL.md、data/、scripts/）按相同相对路径复制到目标仓库根目录，务必包含隐藏目录；覆盖已有安装前请先做好备份。",
+          "quickSummary": "在仓库根目录跑 uipro init --ai claude（跨仓库加 --global 装到 ~/.claude/skills/），新开一个 Claude Code 会话，直接说你要做什么页面就行。",
           "verifyCode": "python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "脚本返回匹配结果仅用于确认 Python 3 与复制的数据文件可用；随后请在项目根目录启动 Claude Code，并可显式要求使用 UI UX Pro Max 以确认技能已被加载。",
+          "verifyNote": "脚本能出结果，说明 Python 3 和数据文件都没问题。装完一定要退出并从仓库根目录新开一个 Claude Code 会话，旧会话不会热加载新技能。",
           "invocationTitle": "Claude Code 自动激活机制与高命中提示词",
-          "invocationLead": "与需要输入斜杠命令的 IDE 不同，Claude Code 在识别到明确的界面设计或前端开发意图时会自动加载 .claude/skills/ui-ux-pro-max/，无需额外前缀。",
-          "invocationCalloutTitle": "无需斜杠或 $ 前缀，把产品与页面信号说具体即可",
-          "invocationCalloutBody": "在 Claude Code 中直接自然对话即可。如果简短提问未触发技能，可直接注明“使用 UI UX Pro Max”并补全产品领域、页面类型与前端框架。",
+          "invocationLead": "Claude Code 不用打斜杠前缀。只要把页面类型、产品领域和视觉要求说具体，它会自动加载 .claude/skills/ui-ux-pro-max/。",
+          "invocationCalloutTitle": "不用打 / 或 $，把需求说具体就行",
+          "invocationCalloutBody": "直接正常对话。如果一句话太短没触发，补一句“用 UI UX Pro Max”并写清行业、页面和框架。",
           "prompts": [
             {
               "title": "1. 新建 SaaS 落地页并先出设计方案",
-              "scenario": "适合从零启动新站点，先让 Claude Code 跑出完整的色彩、字体与区块规范再编码。",
+              "scenario": "新开前端项目时用，先出色彩、字体和区块方案，再动文件。",
               "prompt": "使用 Next.js + Tailwind CSS 为开发者 API 监控 SaaS 构建一个落地页。包含首屏价值主张、状态预览、Bento Grid 特性区与定价表，确保亮暗模式均达到 WCAG AA 对比度。",
               "tip": "可以先让 Claude Code 展示设计系统摘要，并用 --persist -p \"<project>\" 落盘后再开始生成组件。"
             },
             {
               "title": "2. 复杂交互后台 + 单独 shadcn/ui 技术栈检索",
-              "scenario": "适合既要行业视觉判断，又要框架组件无障碍细节的生产级后台页面。",
+              "scenario": "做复杂后台页面时用，同时兼顾视觉层级和组件无障碍。",
               "prompt": "请使用 UI UX Pro Max 为 B2B 资金分析系统设计并实现 Next.js + shadcn/ui 仪表盘。要求紧凑 KPI 顶栏、支持筛选且等宽数字对齐的交易表、色盲友好图表配色以及骨架屏。",
               "tip": "提醒 Claude Code 将 --design-system 与 --stack shadcn 分两次调用 search.py，避免技术栈规范被忽略。"
             },
             {
               "title": "3. 基于 MASTER.md 与页面覆写重构既有页面",
-              "scenario": "适合在已有项目中定向优化单个路由，严守品牌视觉契约。",
+              "scenario": "老项目定向改某个路由时用，严格按已保存的令牌改，不波及其他页面。",
               "prompt": "先读取 design-system/acme/MASTER.md 与 design-system/acme/pages/pricing.md，仅按其中的令牌重构定价方案卡片与常见问题折叠区，完成后检查对比度并运行 pnpm run lint。",
               "tip": "每轮聚焦一组小组件并分别检查亮暗两种主题，改版质量最稳。"
             }
           ],
-          "workflowTitle": "Claude Code 实战与 CLAUDE.md 分层架构",
-          "workflowLead": "把 CLAUDE.md、.claude/skills/ui-ux-pro-max/ 和 design-system/<project-slug>/MASTER.md 职责分开，长会话迭代最不容易跑偏。",
+          "workflowTitle": "和 CLAUDE.md 怎么分工",
+          "workflowLead": "CLAUDE.md 管工程约定，MASTER.md 管配色和字体，两边各管各的，长会话不容易乱。",
           "workflowTips": [
             {
-              "title": "合理划分 CLAUDE.md 与 MASTER.md 的职责",
-              "body": "CLAUDE.md 负责记录仓库构建命令、架构规则与工作约定；配色、字体与页面覆写统一放在 design-system/<project-slug>/MASTER.md，在 CLAUDE.md 里只放路径指引即可。"
+              "title": "CLAUDE.md 里别写视觉色值",
+              "body": "构建命令、目录规范放 CLAUDE.md；配色、字体和页面覆写放 design-system/<project-slug>/MASTER.md，在 CLAUDE.md 里引一下路径就行。"
             },
             {
-              "title": "安装完成后重新启动 Claude Code 会话",
-              "body": "若在执行 uipro init --ai claude 时 Claude Code 会话已在运行，请退出并从仓库根目录重新启动会话，以确保加载新生成的 .claude/skills/ui-ux-pro-max/。"
+              "title": "装完一定要新开会话",
+              "body": "跑 uipro init --ai claude 时如果 Claude Code 已经开着，退出后从仓库根目录重新启动，它才会扫描 .claude/skills/ui-ux-pro-max/。"
             },
             {
-              "title": "--design-system 与 --stack 分两步执行",
-              "body": "CLI 2.15.0 中 --design-system 分支优先于 --stack。先执行 --design-system 输出整体设计系统，再单独执行一次 --stack nextjs 或 --stack shadcn 补充框架最佳实践。"
-            },
-            {
-              "title": "按协作方式选择项目级或 ~/.claude/skills/",
-              "body": "个人多仓库开发优先用 --global（~/.claude/skills/）一次到位；多人团队仓库则推荐提交项目级 .claude/skills/ui-ux-pro-max/ 以统一基线。"
+              "title": "个人用 --global，团队用项目级",
+              "body": "自己写多个项目用 --global（~/.claude/skills/）最省事；多人共用分支时，把 .claude/skills/ui-ux-pro-max/ 提交进仓库更能保证一致。"
             }
           ],
           "faq": [
             {
-              "q": "为什么 Claude Code 没有自动触发 UI UX Pro Max Skill？",
-              "a": "常见原因有三个：（1）安装时 Claude Code 已经在运行，需要退出重开会话；（2）启动位置在子目录而不是包含 .claude/skills/ui-ux-pro-max/ 的仓库根目录；（3）提示词过于简略，建议显式说明“使用 UI UX Pro Max”并补充产品类型与目标页面。"
+              "q": "npm install -g 与 uipro init --ai claude --global 有什么区别？",
+              "a": "npm install -g ui-ux-pro-max-cli@2.15.0 安装的是 uipro 命令行工具；uipro init --ai claude --global 则是把技能资产安装到 ~/.claude/skills/ui-ux-pro-max/ 供个人跨仓库复用。"
             },
             {
-              "q": "npm install -g 和 uipro init --ai claude --global 有什么区别？",
-              "a": "npm install -g ui-ux-pro-max-cli 是把 uipro 命令行工具安装到全局环境；uipro init --ai claude --global 则是把技能文件安装到 ~/.claude/skills/ 供 Claude Code 跨项目读取，两者是不同的步骤。"
+              "q": "为什么运行 uipro init --ai claude 后必须新开 Claude Code 会话？",
+              "a": "Claude Code 在会话启动时扫描 .claude/skills/ 与 ~/.claude/skills/。退出并在仓库根目录重新启动会话后，新生成的 SKILL.md 才能被识别。"
             },
             {
-              "q": "如何在不冲突的前提下配合 CLAUDE.md 使用？",
-              "a": "不要在 CLAUDE.md 中写死互相矛盾的色值或字体名；只需在 CLAUDE.md 中加一条说明，要求进行 UI 改动时优先读取 design-system/<project-slug>/MASTER.md 和对应页面覆写文件。"
-            },
-            {
-              "q": "如果新版本输出不符合预期，怎么锁定版本或安全回退？",
-              "a": "运行 npm view ui-ux-pro-max-cli versions --json 查看历史版本，安装指定精确版本号，备份本地改动后再执行 uipro init --ai claude --force 刷新技能文件。"
+              "q": "如何为 Claude Code 锁定或回退到特定版本的上游 CLI？",
+              "a": "先用 npm view ui-ux-pro-max-cli versions --json 查看版本号，安装目标精确版本，备份 .claude/skills/ 下的自定义改动后执行 uipro init --ai claude --force。"
             }
-          ]
+          ],
+          "quickTitle": "Claude Code CLI 2.15.0 快速安装",
+          "layoutTitle": "Claude Code .claude/skills/ 目录与内置速查附录",
+          "layoutBody": "CLI 2.15.0 会在 .claude/skills/ui-ux-pro-max/ 生成带 Quick Reference 速查表的 SKILL.md、data/、scripts/search.py 和 6 个子技能。想看纯提示词、CLAUDE.md 和本地技能的详细对比，可以看下面链接的专栏文章。",
+          "persistTitle": "Claude Code API 监控暗黑模式与 shadcn/ui 命令",
+          "faqTitle": "Claude Code .claude/skills/ 与触发机制常见问题"
         }
       }
     }
@@ -2009,7 +1933,8 @@
     "close": "关闭",
     "mode": {
       "light": "浅色",
-      "dark": "深色"
+      "dark": "深色",
+      "all": "全部模式"
     },
     "colors": "颜色:",
     "loadMore": "加载更多",
@@ -2025,7 +1950,56 @@
       "开源",
       "兼容 Claude Code",
       "非官方多语言翻译"
-    ]
+    ],
+    "colorRoles": {
+      "primary": "主色",
+      "secondary": "辅助色",
+      "cta": "行动色 CTA"
+    },
+    "categories": {
+      "all": "全部行业",
+      "saas": "SaaS 软件",
+      "aiChatbot": "AI / 对话助手",
+      "ecommerce": "电商零售",
+      "fintechCrypto": "金融科技 / 加密",
+      "healthcare": "医疗健康",
+      "creative": "创意设计",
+      "education": "教育学习",
+      "realEstate": "房产居住",
+      "gaming": "游戏娱乐",
+      "foodRestaurant": "餐饮美食",
+      "fitness": "健身运动",
+      "travel": "旅游出行",
+      "nftWeb3": "NFT / Web3",
+      "beautySpa": "美业水疗",
+      "developerTools": "开发者工具",
+      "entertainment": "影音娱乐",
+      "legal": "法律服务",
+      "events": "婚礼活动",
+      "petServices": "宠物服务",
+      "other": "其他行业"
+    },
+    "usageGuide": {
+      "title": "这 39 个外部参考怎么用",
+      "lead": "卡片链接都指向原项目托管的外部页面，标题和提示词保留原始英文方便对照。拿它们找方向，比凭空形容快得多。",
+      "items": [
+        {
+          "title": "先按行业和亮/暗模式筛",
+          "body": "挑出同行业的页面，重点看留白松紧和主色占了多大面积，心里有数再写提示词。"
+        },
+        {
+          "title": "看三色色值和原始提示词",
+          "body": "鼠标移到色点上能看主色、辅助色和 CTA 的十六进制色值；点「显示提示词」看原项目的写法。"
+        },
+        {
+          "title": "落盘成自己的 MASTER.md",
+          "body": "别直接抄演示 HTML。定好方向后，用 CLI 2.15.0 的 --design-system --persist 给自己仓库生成 design-system/<project-slug>/MASTER.md。"
+        }
+      ],
+      "dsgLink": "看设计系统生成器文档",
+      "cliLink": "看 CLI 2.15.0 安装指南",
+      "tutorialsLink": "跟做 5 步教程"
+    }
   },
   "feedback": {
     "title": "这页内容有帮助吗？",
@@ -2102,7 +2076,43 @@
     "metaTitle": "分步实战教程：从零打造真实界面",
     "metaDescription": "用 UI UX Pro Max Skill 跑通真实项目的分步实战教程：5 步构建 SaaS 落地页、选定配色与风格、增量迭代提示词并完成上线前检查。",
     "stepsOverviewTitle": "包含的实战步骤",
-    "viewSeries": "查看完整系列"
+    "viewSeries": "查看完整系列",
+    "hub": {
+      "eyebrow": "分步教程",
+      "intro": "跟着从头做一个能上线的页面：先定风格和色板，写出第一版，再一处一处改，最后进浏览器验收。直接从第 1 步开始就行。",
+      "totalReadTime": "全程约 {n} 分钟",
+      "startStepOne": "从第 1 步开始",
+      "outcomesTitle": "这 5 步会做哪些事",
+      "outcomes": [
+        "写代码前先把风格、色板和字体定下来",
+        "写出不靠空话的第一版 Hero 提示词",
+        "每次只修不对的那一处，不推倒重摇",
+        "用真实数据和图表，不塞编造数字和空卡片",
+        "上线前查对比度、375px 窄屏和键盘焦点"
+      ],
+      "prepTitle": "动手前先备好三样东西",
+      "prepSubtitle": "教程默认本地技能已经能跑通，而且每改完一轮你都会切到浏览器里看实际效果。",
+      "cards": [
+        {
+          "kind": "install",
+          "title": "1. 装好 CLI 2.15.0 和 Python 3",
+          "body": "先在项目目录初始化你的助手（Claude Code、Cursor、Codex、Antigravity、Windsurf 等），确认本地脚本能跑。",
+          "cta": "看安装指南"
+        },
+        {
+          "kind": "method",
+          "title": "2. 备一份 6 步提示词清单",
+          "body": "把教程套到自己项目时，照着这份清单填约束，少漏项。",
+          "cta": "看提示词清单"
+        },
+        {
+          "kind": "examples",
+          "title": "3. 先翻几眼 39 个外部演示",
+          "body": "按行业和亮/暗模式筛一遍，先看清同类页面的留白和用色尺度。",
+          "cta": "逛示例库"
+        }
+      ]
+    }
   },
   "provenance": {
     "identity": "本站是 UI UX Pro Max Skill 的非官方多语言翻译站，负责翻译与整理文档。技能、CLI 和数据集由原作者维护；本站与原项目无隶属关系，也不代表官方。",

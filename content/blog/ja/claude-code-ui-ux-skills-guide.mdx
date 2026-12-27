@@ -1,42 +1,53 @@
 ---
 title: "Claude Code 向け UI UX Skill ガイド：導入・ワークフロー・プロンプト実践"
-seoTitle: "Claude Code UI UX Skill ガイド：導入と実践ワークフロー"
-summary: "Claude Code に構造化された UI/UX デザインスキルを導入する方法を解説。通常プロンプト・CLAUDE.md・ローカル Skill の違いと CLI 2.15.0 の再現可能な手順を整理。"
+seoTitle: "Claude Code UI UX Skill ガイド：導入とワークフロー"
+summary: "単発プロンプト・CLAUDE.md・ローカル Skill の使い分けと、CLI 2.15.0 で MASTER.md を軸に UI を組む手順を整理します。"
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 tags: [claude-skills, design-system, prompt, workflow]
 relatedSlugs: [avoiding-ai-slop, ai-ui-design-system-prompt-checklist, design-tokens-before-components]
 faq:
   - q: "CLAUDE.md とローカルの .claude/skills/ UI/UX Skill の違いは？"
-    a: "CLAUDE.md は毎ターン読み込まれる短いリポジトリ規約に向いています。一方ローカル Skill はデザインデータと検索スクリプトを同梱し、UI 作業時のみオンデマンドで参照できます。"
-  - q: "プロジェクト単位とグローバル導入はどちらを選ぶべきですか？"
-    a: "チーム共有や再現性を重視する場合は uipro init --ai claude でプロジェクト内に導入し、個人の実験用途には --global で ~/.claude/skills/ に配置します。"
-  - q: "導入後も画一的な見た目になる場合の対処法は？"
-    a: "Python 3 の動作と .claude/skills/ui-ux-pro-max/ の配置を確認して Claude Code を再起動し、プロンプトで design-system/<project-slug>/MASTER.md の参照を明示してください。"
+    a: "CLAUDE.md は毎ターン読み込まれるため短い規約向きです。.claude/skills/ の Skill はデザインデータと検索スクリプトを同梱し、UI 作業のときだけ参照されます。"
+  - q: "コンポーネント実装前に design-system/<project-slug>/MASTER.md を作る理由は？"
+    a: "色・フォント・禁止事項を 1 ファイルに固定しておくと、別セッションや別ページを作るときも見た目が散らかりません。"
+  - q: "導入してもありふれた見た目になるときはどこを見るべきですか？"
+    a: "python3 が動くか、ルート直下に .claude/skills/ui-ux-pro-max/ があるか、導入後に新しい Claude Code セッションを開いたか、プロンプトに MASTER.md のパスを書いたかを確認します。"
 author: team
 contentKind: editorial
-reviewedAt: 2026-12-25
+reviewedAt: 2026-12-27
 ---
 
-Claude Code はコンポーネント設計や TypeScript の実装に優れていますが、視覚的な制約を与えないまま任せると、ありふれた SaaS テンプレートへ収束しがちです。専用の **UI UX Skill** を組み合わせることで、感覚的な形容詞ではなく構造化されたデザイン知識に基づいて設計を進められます。
+見た目の制約を書かずに Claude Code へ画面を頼むと、だいたい同じ SaaS テンプレートになります。`Inter`、紫のグラデーション、アイコン付き 3 列カードです。ローカルに UI/UX Skill を入れておくと、曖昧な形容詞ではなく手元の検索データから配色やレイアウトを引けます。
 
-本ガイドは当サイトが独立して整理した学習記事で、上流の `ui-ux-pro-max-cli@2.15.0` を前提とした実践ワークフローをまとめています。
+この記事では Claude Code で UI を制御する 3 つの方法を比べたうえで、`ui-ux-pro-max-cli@2.15.0` を使った一連の手順をまとめます。コマンドとフォルダ構成だけ手早く確認したい場合は [Claude Code 導入ガイド](/ja/docs/guides/claude-code/) へ進んでください。
 
-## Claude Code で UI を制御する 3 つの手法比較
+## Claude Code で UI を制御する 3 つの方法
 
-| 手法 | 配置場所 | 適した用途 | 主な制約 |
+現場でよく混同されますが、それぞれ向き不向きがはっきり違います。
+
+| 方法 | 置き場所 | 向いている用途 | 主な制約 |
 | :--- | :--- | :--- | :--- |
-| **単発プロンプト** | チャット入力 | 一度きりの試作 | セッションごとに見た目がぶれやすく、アクセシビリティ確認が抜けやすい |
-| **`CLAUDE.md`** | リポジトリ直下 | 短い固定ルール（命名規則、ブランド色など） | 常にコンテキストを消費するため、多数のスタイルや業界ルールは収まらない |
-| **ローカル UI/UX Skill** | `.claude/skills/ui-ux-pro-max/` | スタイル、配色、フォント、UX 指針、業界推論ルールのオンデマンド検索 | ローカルの Python 3 が必要。出力は実ブラウザでの検証が必須 |
+| **単発プロンプト** | チャット入力 | 使い捨ての試作 | セッションごとに見た目がぶれ、コントラストやモバイル確認が抜けやすい |
+| **`CLAUDE.md`** | リポジトリ直下 | 短い固定ルール（ビルドコマンド、命名、ブランド色数点） | 毎ターン読み込まれるため、多数のスタイルや UX 規約は収まらない |
+| **ローカル UI/UX Skill** | `.claude/skills/ui-ux-pro-max/` | スタイル、配色、フォント、UX 指針、フレームワーク別規則のオンデマンド検索 | ローカルに Python 3 が必要。最終確認は実ブラウザで行う前提 |
 
-## ステップ 1：Claude Code 向けに上流 Skill を導入（CLI 2.15.0）
+一番散らかりにくいのは、`CLAUDE.md` に開発ルールを置き、Skill で候補を探し、採用した仕様を `MASTER.md` に保存する分け方です。
+
+## ステップ 1：上流 Skill を導入する（CLI 2.15.0）
+
+Python 3（検索スクリプト用）と Node.js（CLI 導入・更新時のみ）を確認してから、版を固定して初期化します。
 
 <CodeBlock
   title="プロジェクト導入とグローバル導入（CLI 2.15.0）"
   language="bash"
-  code={`python3 --version
+  code={`# 1. Python 3 を確認
+python3 --version
+
+# 2. 上流 CLI をグローバル導入
 npm install -g ui-ux-pro-max-cli@2.15.0
+
+# 3. リポジトリ直下で初期化（.claude/skills/ui-ux-pro-max/ を作成）
 cd /path/to/your/project
 uipro init --ai claude
 
@@ -44,54 +55,74 @@ uipro init --ai claude
 uipro init --ai claude --global`}
 />
 
-Cursor・Windsurf・Codex・Antigravity 向けの手順は [インストールガイド](/ja/docs/cli-reference/) を参照してください。
+オフライン複製、Windows の `py -3`、Cursor・Windsurf・Codex・Antigravity の手順は [インストールガイド](/ja/docs/cli-reference/) にまとめています。
 
-## ステップ 2：コンポーネント実装前にデザインシステムを永続化する
+## ステップ 2：コンポーネントの前に MASTER.md を保存する
 
-1. **プロジェクト単位の仕様ファイルを生成**（`design-system/<project-slug>/MASTER.md`）：
+フォルダを作った直後に「アプリ全体を作って」と頼むと崩れやすくなります。3 段階に分けると安定します。
+
+1. **プロジェクト用のデザイン仕様をファイルに出す**：
 
 <CodeBlock
-  title="永続化されたデザインシステム生成"
+  title="デザインシステムをファイル保存する"
   language="bash"
   code={`python3 .claude/skills/ui-ux-pro-max/scripts/search.py \\
   "b2b fintech analytics dashboard dark mode" \\
   --design-system -p "acme-analytics" --persist`}
 />
 
-2. **技術スタック別の指針は別コマンドで検索**（CLI 2.15.0 では `--design-system` が `--stack` に優先するため、分けて実行して両方渡します）：
+作業ディレクトリ配下に `design-system/acme-analytics/MASTER.md` が生成されます。既存ファイルは `--force` を付けない限り上書きされません。
+
+2. **フレームワーク別の指針は別コマンドで引く**：
 
 <CodeBlock
-  title="技術スタック指針の個別検索"
+  title="技術スタック指針の個別検索（CLI 2.15.0）"
   language="bash"
   code={`python3 .claude/skills/ui-ux-pro-max/scripts/search.py \\
   "forms accessibility tables" --stack shadcn`}
 />
 
-3. **`MASTER.md` の読み込みを明示したプロンプトで実装を依頼**：
+<Callout tone="info" title="CLI 2.15.0 のフラグ仕様">
+  CLI 2.15.0 では `--design-system` と `--stack` を同時に渡すと `--design-system` だけが効きます。`--stack` は別コマンドで実行し、両方の結果と `design-system/<project-slug>/MASTER.md` をあわせて渡してください。
+</Callout>
+
+3. **`MASTER.md` を読むよう明示してから実装を依頼する**：
 
 <CodeBlock
-  title="MASTER.md を参照させるプロンプト例"
+  title="MASTER.md を指定するプロンプト例"
   language="text"
-  code={`まず design-system/acme-analytics/MASTER.md を読み込んでください。
-Next.js + Tailwind CSS で分析ダッシュボードを構築します：
-- MASTER.md のサーフェス色階調・フォント・余白グリッドに従う
-- 紫グラデーションや過度なドロップシャドウは禁止
-- サブラベルとテーブルヘッダーの WCAG AA コントラストを確認する`}
+  code={`まず design-system/acme-analytics/MASTER.md を読んでください。
+Next.js + Tailwind CSS で分析ダッシュボードの概要画面を作ります。
+条件：
+- MASTER.md の背景階層、見出し・本文フォント、余白グリッドを使う
+- 紫グラデーションと強いドロップシャドウは使わない
+- サブラベルとテーブルヘッダーの WCAG AA コントラストを満たす
+- カードを書く前に CSS カスタムプロパティを定義する`}
 />
 
-## ステップ 3：アンチ AI スロップ指針と併用する
+ファイルを保存することと、モデルがそれを読むことは別です。新しいセッションを始めるたびに `MASTER.md`（必要なら `design-system/<project-slug>/pages/` のページ別ファイル）を明示します。
 
-- テンプレ感を脱却する技法：[AI スロップ回避の 7 プロンプト技法](/ja/blog/avoiding-ai-slop/)
-- 全体の総まとめ：[AI UI デザインプロンプト完全チェックリスト](/ja/blog/ai-ui-design-system-prompt-checklist/)
-- 実例を見る：[39+ 件のライブデモ一覧](/ja/examples/)・[SaaS LP 構築 5 ステップチュートリアル](/ja/tutorials/build-a-saas-landing/)
+## ステップ 3：テンプレ回避のルールを重ねる
+
+Skill は候補を絞る道具で、細かい癖を止めるのはプロンプト側の制約です。以下もあわせて参照してください。
+
+- [AI スロップ回避の 7 プロンプト技法](/ja/blog/avoiding-ai-slop/)：禁止リストの書き方
+- [コンポーネントより先にトークン設計](/ja/blog/design-tokens-before-components/)：色コードの直書きを防ぐ
+- [ダークモード UI 設計ガイド](/ja/blog/dark-mode-thats-actually-dark/)：真っ黒背景や見にくい文字を避ける
+- [39 件の外部デモ一覧](/ja/examples/)・[5 ステップ SaaS LP チュートリアル](/ja/tutorials/build-a-saas-landing/)
+
+## Claude Code が Skill を読まないときの確認
 
 <Checklist
   storageKey="blog-claude-ux-skill-debug-ja"
-  title="Skill が効かないときの確認リスト"
+  title="クイックチェック"
   items={[
-    { id: 'folder', label: '.claude/skills/ui-ux-pro-max/SKILL.md と scripts/search.py の存在を確認' },
-    { id: 'python', label: 'ターミナルから scripts/search.py を直接実行し Python 3 動作を確認' },
-    { id: 'restart', label: 'uipro init 実行後に Claude Code を再起動したか確認' },
-    { id: 'explicit', label: 'プロンプトで UI UX Pro Max と design-system/<project-slug>/MASTER.md を明記' }
+    { id: 'folder', label: 'リポジトリ直下に .claude/skills/ui-ux-pro-max/SKILL.md と scripts/search.py があるか' },
+    { id: 'python', label: '端末から scripts/search.py を直接実行して Python 3 がエラーなく動くか' },
+    { id: 'restart', label: 'uipro init のあとに新しい Claude Code セッションを起動したか（既存セッションは自動読込しません）' },
+    { id: 'explicit', label: 'プロンプトで UI UX Pro Max と design-system/<project-slug>/MASTER.md を書いたか' },
+    { id: 'browser', label: '実ブラウザでコントラスト・375px 幅・ライト／ダークを確認したか' }
   ]}
 />
+
+CLI 本体の不具合は上流 GitHub へ、当サイトの翻訳や表記の修正は [お問い合わせ](/ja/contact/) からご連絡ください。

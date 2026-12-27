@@ -1,128 +1,128 @@
 ---
 title: "UI UX skills for Claude Code: setup, workflow, and prompt patterns"
 seoTitle: "UI UX Skills for Claude Code: Setup, Workflow & Prompts"
-summary: "How to equip Claude Code with structured UI/UX design skills: compare raw prompts, CLAUDE.md, and local skill folders, install CLI 2.15.0, and run repeatable design-system workflows."
+summary: "How local UI/UX skills work in Claude Code compared with ad-hoc prompts and CLAUDE.md, plus a repeatable CLI 2.15.0 setup and design-system workflow."
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 tags: [claude-skills, design-system, prompt, workflow]
 relatedSlugs: [avoiding-ai-slop, ai-ui-design-system-prompt-checklist, design-tokens-before-components]
 faq:
   - q: "What is the difference between CLAUDE.md and a local UI/UX skill in Claude Code?"
-    a: "CLAUDE.md holds short, always-loaded repository rules, while a local skill under .claude/skills/ bundles structured datasets and search scripts that Claude Code loads on demand for UI/UX tasks without bloating every coding turn."
-  - q: "Should I install the UI UX Pro Max skill per project or globally?"
-    a: "Install per project (uipro init --ai claude) when teammates share the repository and need reproducible design behavior, or add --global to write under ~/.claude/skills/ for personal experiments across repositories."
-  - q: "Why does Claude Code still produce generic styling after installation?"
-    a: "Verify that Python 3 is available, confirm .claude/skills/ui-ux-pro-max/ exists in the active workspace, restart Claude Code, and explicitly name your product type, target surface, and design-system file in the prompt."
+    a: "CLAUDE.md loads on every turn, so it works best for short repo rules. A local skill under .claude/skills/ holds larger datasets and search scripts that Claude Code loads only when you ask for UI work."
+  - q: "Why write design-system/<project-slug>/MASTER.md before generating components?"
+    a: "Saving your chosen palette, fonts, and ban list in MASTER.md gives later sessions one shared file to read instead of rolling different styles on every page."
+  - q: "Why does Claude Code still output generic styles after installation?"
+    a: "Check that python3 works, confirm .claude/skills/ui-ux-pro-max/ exists at the repo root, start a fresh Claude Code session, and name both your product type and MASTER.md in the prompt."
 author: team
 contentKind: editorial
-reviewedAt: 2026-12-25
+reviewedAt: 2026-12-27
 ---
 
-Claude Code is strong at component architecture, TypeScript types, and refactoring—yet left unguided, its visual output often converges on the same neutral SaaS defaults. Adding a dedicated **UI UX skill** gives the assistant a structured design reference instead of relying on ad-hoc adjectives.
+Leave Claude Code without visual constraints and it falls back to the same neutral SaaS layout: `Inter`, purple-blue gradients, and three-column icon cards. Adding a local UI/UX skill gives it a concrete lookup table instead of guessing from vague adjectives.
 
-This independent guide organizes how local UI/UX skills work in Claude Code, how they differ from `CLAUDE.md`, and a practical workflow built around the upstream `ui-ux-pro-max-cli@2.15.0` release.
+This guide compares the three ways people steer UI output in Claude Code and walks through a repeatable workflow based on `ui-ux-pro-max-cli@2.15.0`. If you only need install commands and folder checks, go straight to the [Claude Code setup reference](/docs/guides/claude-code/).
 
-## Comparing three ways to guide UI design in Claude Code
+## Three ways to steer UI in Claude Code
 
-Before installing anything, it helps to separate the three mechanisms developers commonly mix together:
+Developers often mix these three mechanisms together, even though each fits a different job:
 
-| Approach | Where it lives | Best used for | Main limitation |
+| Approach | Where it lives | Best for | Main limit |
 | :--- | :--- | :--- | :--- |
-| **Ad-hoc UI prompts** | Single chat message | Quick one-off spikes | Visual taste drifts between sessions; easy to forget accessibility checks |
-| **`CLAUDE.md` rules** | Project root | Short repo conventions (lint rules, folder paths, brand hex codes) | Always consumes context window; impractical to store dozens of styles and industry rules |
-| **Local UI/UX Agent Skill** | `.claude/skills/ui-ux-pro-max/` | Searchable styles, palettes, typography pairings, UX guidelines, and industry reasoning | Requires Python 3 locally; generated guidance still needs human review in the browser |
+| **One-off chat prompts** | Single message | Quick throwaway spikes | Style drifts between chats; easy to miss contrast and mobile checks |
+| **`CLAUDE.md` rules** | Repo root | Short repo rules (lint commands, paths, a few brand hex values) | Loads on every coding turn; too small for dozens of styles and UX rules |
+| **Local UI/UX skill** | `.claude/skills/ui-ux-pro-max/` | On-demand lookup of styles, palettes, font pairings, UX rules, and stack notes | Needs local Python 3; you still have to inspect the output in a browser |
 
-In practice, the cleanest setup combines **`CLAUDE.md` + a local UI/UX skill**: the skill supplies structured design candidates, and persisted design-system files capture the final decisions your repository actually ships.
+The cleanest split is to keep repo rules in `CLAUDE.md`, let the local skill suggest design candidates, and save the choices you actually ship into `MASTER.md`.
 
-## Step 1: Install the upstream skill for Claude Code
+## Step 1: Install the upstream skill (CLI 2.15.0)
 
-Check that Node.js (for CLI installation) and Python 3 (for the local search script) are available, then install the pinned upstream package and initialize the Claude Code skill directory:
+Verify Python 3 (needed by the local search script) and Node.js (needed only to run the CLI), then install the pinned package and initialize Claude Code:
 
 <CodeBlock
   title="Project-local vs global install (CLI 2.15.0)"
   language="bash"
-  code={`# 1. Verify prerequisites
+  code={`# 1. Check Python 3
 python3 --version
 
 # 2. Install the upstream CLI globally
 npm install -g ui-ux-pro-max-cli@2.15.0
 
-# 3. Initialize inside your project root (writes .claude/skills/ui-ux-pro-max/)
+# 3. Initialize inside your repo root (writes .claude/skills/ui-ux-pro-max/)
 cd /path/to/your/project
 uipro init --ai claude
 
-# Optional: install globally under ~/.claude/skills/ instead
+# Optional: install globally under ~/.claude/skills/
 uipro init --ai claude --global`}
 />
 
-For offline transfer steps, Windows `py -3` notes, or other assistants such as Cursor, Windsurf, Codex, and Antigravity, see the full [Installation Guide](/docs/cli-reference/).
+For offline transfers, Windows `py -3` setup, or other editors (Cursor, Windsurf, Codex, Antigravity), check the [Installation Guide](/docs/cli-reference/).
 
-## Step 2: Run the design-system workflow before writing components
+## Step 2: Save the design system before writing components
 
-Once the skill folder is in place, avoid jumping straight to `"build my whole app"`. A repeatable three-step pass keeps styling coherent across pages:
+Once the folder is in place, resist asking Claude Code to build the whole app in one shot. Running three short steps keeps pages consistent:
 
-1. **Generate and persist a project design system** so layout, palette mood, typography, and anti-patterns live in a concrete file:
+1. **Generate and save a project design system** so colors, typography, and ban rules sit in a reviewable file:
 
 <CodeBlock
-  title="Generate a persisted design-system specification"
+  title="Generate a saved design-system file"
   language="bash"
   code={`python3 .claude/skills/ui-ux-pro-max/scripts/search.py \\
   "b2b fintech analytics dashboard dark mode" \\
   --design-system -p "acme-analytics" --persist`}
 />
 
-This writes `design-system/acme-analytics/MASTER.md` under your current working directory (existing `MASTER.md` files are preserved unless `--force` is passed).
+This writes `design-system/acme-analytics/MASTER.md` in your current working directory. Existing `MASTER.md` files stay untouched unless you pass `--force`.
 
-2. **Query stack-specific guidelines separately** when targeting a specific framework:
+2. **Run stack-specific searches separately** for your framework:
 
 <CodeBlock
-  title="Run an independent stack search (CLI 2.15.0)"
+  title="Separate stack search (CLI 2.15.0)"
   language="bash"
   code={`python3 .claude/skills/ui-ux-pro-max/scripts/search.py \\
   "forms accessibility tables" --stack shadcn`}
 />
 
-<Callout tone="info" title="Important CLI 2.15.0 behavior">
-  In CLI 2.15.0, `--design-system` takes precedence over `--stack` if passed in the same command. Run stack queries separately and provide both outputs—along with `design-system/<project-slug>/MASTER.md`—to Claude Code.
+<Callout tone="info" title="CLI 2.15.0 flag behavior">
+  In CLI 2.15.0, `--design-system` overrides `--stack` when both are passed in the same command. Run `--stack` in a second call and hand both outputs, plus `design-system/<project-slug>/MASTER.md`, to Claude Code.
 </Callout>
 
-3. **Prompt Claude Code with explicit file references and constraints**:
+3. **Tell Claude Code to read `MASTER.md` before editing files**:
 
 <CodeBlock
-  title="Grounded Claude Code UI prompt"
+  title="Prompt referencing MASTER.md"
   language="text"
   code={`Read design-system/acme-analytics/MASTER.md first.
 Build the analytics overview page in Next.js + Tailwind CSS.
 Requirements:
 - Follow the surface tokens, heading/body fonts, and spacing grid from MASTER.md
-- Avoid generic purple gradients and heavy drop shadows
+- Avoid purple gradients and heavy drop shadows
 - Verify WCAG AA contrast for muted labels and table headers
-- Keep code modular: define CSS custom properties before building cards`}
+- Define CSS custom properties before building cards`}
 />
 
-Notice that **writing a file and having the assistant read it are two separate actions**. Asking Claude Code to read `MASTER.md` (and any `--page` override file under `design-system/<project-slug>/pages/`) ensures the rules actually govern the session.
+Writing a file and getting the assistant to read it are separate steps. Mention `MASTER.md` (and any `--page` override under `design-system/<project-slug>/pages/`) whenever you start a new session.
 
-## Step 3: Layer anti-slop discipline on top of the skill
+## Step 3: Pair the skill with plain prompt rules
 
-A UI/UX skill narrows the search space, while your prompt constraints protect execution quality. Pair your Claude Code workflow with these deeper guides:
+The skill narrows the options; your prompt rules catch the sloppy habits models fall back on. Pair this setup with:
 
-- Eliminate template clichés with [Anti-AI Slop Prompts: 7 Techniques](/blog/avoiding-ai-slop/)
-- Establish maintainable CSS variables via [Tokens before components](/blog/design-tokens-before-components/)
-- Avoid washed-out dark themes with [Dark Mode UI Design](/blog/dark-mode-thats-actually-dark/)
-- Inspect 39+ industry references in the [live design system examples gallery](/examples/) or follow the [5-step SaaS landing page tutorial](/tutorials/build-a-saas-landing/)
+- [Anti-AI Slop Prompts: 7 Techniques](/blog/avoiding-ai-slop/) to ban generic templates
+- [Tokens before components](/blog/design-tokens-before-components/) to stop hardcoded hex sprawl
+- [Dark Mode UI Design](/blog/dark-mode-thats-actually-dark/) to avoid washed-out dark surfaces
+- [Live design system examples](/examples/) and the [5-step SaaS landing page tutorial](/tutorials/build-a-saas-landing/)
 
-## Troubleshooting when Claude Code ignores a UI skill
+## When Claude Code ignores the skill
 
 <Checklist
   storageKey="blog-claude-ux-skill-debug"
-  title="Quick skill verification checklist"
+  title="Quick checks"
   items={[
-    { id: 'folder', label: 'Confirm .claude/skills/ui-ux-pro-max/SKILL.md and scripts/search.py exist' },
-    { id: 'python', label: 'Test scripts/search.py directly from the terminal to confirm Python 3 works' },
-    { id: 'restart', label: 'Restart Claude Code after running uipro init so newly added skills are discovered' },
-    { id: 'explicit', label: 'Mention UI UX Pro Max and design-system/<project-slug>/MASTER.md explicitly in your prompt' },
-    { id: 'browser', label: 'Review contrast, mobile responsiveness, and dark/light parity in a real browser' }
+    { id: 'folder', label: 'Confirm .claude/skills/ui-ux-pro-max/SKILL.md and scripts/search.py exist at the repo root' },
+    { id: 'python', label: 'Run scripts/search.py directly in your terminal to confirm Python 3 works' },
+    { id: 'restart', label: 'Start a new Claude Code session after running uipro init (running sessions do not hot-load skills)' },
+    { id: 'explicit', label: 'Name UI UX Pro Max and design-system/<project-slug>/MASTER.md in your prompt' },
+    { id: 'browser', label: 'Check contrast, 375px width, and light/dark modes in a real browser' }
   ]}
 />
 
-If you run into CLI installation bugs, report them on the upstream project repository; for documentation or translation fixes on this site, use the feedback links on our [Contact page](/contact/).
+Report CLI bugs on the upstream GitHub repo. For fixes to this translation site, use the links on [Contact](/contact/).

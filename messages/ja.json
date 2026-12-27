@@ -1064,55 +1064,38 @@
     },
     "guides": {
       "ui": {
-        "quickBoxEyebrow": "10 秒クイックセットアップ",
-        "quickBoxTitle": "導入コマンド・呼び出し構文・生成ディレクトリ一覧",
         "cliTargetLabel": "CLI ターゲット",
         "triggerFieldLabel": "呼び出し構文",
-        "directoryFieldLabel": "スキル配置先",
-        "tocQuickInstall": "クイック導入",
-        "tocPrereq": "前提条件チェック",
-        "tocCliSetup": "グローバル・更新・削除",
-        "tocManualVerify": "オフライン複製と検証",
-        "tocInvocation": "呼び出し方とプロンプト",
-        "tocWorkflow": "実践ワークフロー",
-        "tocFaq": "トラブル対処 FAQ",
-        "tocOtherAssistants": "他の AI ツール",
-        "prereqTitle": "前提条件とランタイム確認",
-        "prereqCodeTitle": "Node.js（CLI 用）と Python 3（実行時検索用）を確認",
-        "cliSetupTitle": "グローバル導入・アップデート・アンインストール",
-        "cliProjectCodeTitle": "プロジェクト単位の CLI 導入",
-        "cliLifecycleCodeTitle": "--global・更新・削除コマンド",
-        "manualPrepCodeTitle": "準備用マシンで固定バージョンから生成",
-        "manualVerifyCodeTitle": "ローカル Python 検索エンジンの動作確認",
-        "promptBlockLabel": "そのまま使えるプロンプト",
-        "persistWorkflowTitle": "MASTER.md の永続化と技術スタック別検索",
-        "persistCodeTitle": "デザインシステム保存と --stack 検索コマンド",
-        "faqTitle": "トラブルシューティング・よくある質問",
-        "otherAssistantsTitle": "他の AI コーディングツール向けガイド",
-        "otherAssistantsLead": "別ツールへの切り替えや複数 IDE が混在するチーム開発では、各ツール専用の CLI ターゲットをご利用ください。",
-        "relatedLinksTitle": "関連ドキュメント・実践記事",
-        "allAssistantsCta": "全 20 種 CLI ターゲット一覧",
-        "dsgCta": "デザインシステム生成の仕組み",
-        "examplesCta": "39+ 実例ギャラリーを見る",
-        "antiSlopCta": "AI 量産感を消すプロンプト",
-        "claudeBlogCta": "Claude Code スキル実践解説"
+        "directoryFieldLabel": "生成エントリ",
+        "globalPathLabel": "グローバル（--global）",
+        "tocQuickInstall": "導入コマンド",
+        "tocLayoutVerify": "配置と検証",
+        "tocInvocation": "プロンプト例",
+        "tocWorkflow": "運用のコツ",
+        "tocFaq": "FAQ",
+        "cliProjectCodeTitle": "CLI 2.15.0 インストール",
+        "verifyCodeTitle": "ローカル Python 3 検索チェック",
+        "promptBlockLabel": "プロンプト",
+        "cliReferenceNotePrefix": "オフライン複製、Windows の Python 設定、更新・削除、全 20 ツール一覧は",
+        "cliReferenceLinkLabel": "CLI インストール完全ガイド",
+        "cliReferenceNoteSuffix": "を参照してください。",
+        "relatedLinksTitle": "関連ガイド",
+        "dsgCta": "デザインシステム生成器",
+        "examplesCta": "39+ 件のライブデモ",
+        "antiSlopCta": "アンチ AI スロップ技法",
+        "claudeBlogCta": "Claude Code 運用比較"
       },
       "items": {
         "cursor": {
           "h1": "Cursor への UI UX Pro Max Skill 導入・活用ガイド",
-          "lead": "CLI 2.15.0 準拠の Cursor 専用手順：uipro init --ai cursor で .cursor/skills/ui-ux-pro-max/ を構成し、/ui-ux-pro-max と .cursor/rules/ を競合なく併用します。",
+          "lead": "uipro init --ai cursor で .cursor/skills/ui-ux-pro-max/ に入れ、/ui-ux-pro-max を呼び出します。.cursor/rules/ と衝突しない分け方もまとめています。",
           "metaTitle": "Cursor に UI UX Pro Max Skill を導入：設定とスラッシュコマンド",
           "metaDescription": "uipro init --ai cursor で .cursor/skills/ui-ux-pro-max/ を設定し、/ui-ux-pro-max の実践例や認識されない時の対処法を解説。",
           "triggerLabel": "/ui-ux-pro-max <プロンプト>",
           "directoryLabel": ".cursor/skills/ui-ux-pro-max/",
           "quickSummary": "リポジトリルートで固定版 CLI を実行して .cursor/skills/ui-ux-pro-max/ を生成し、起動中の Cursor を再読み込みしてから Chat/Agent で /ui-ux-pro-max を呼び出します。",
-          "prereqBody": "Cursor はデザインシステム生成時に同梱スクリプトを Python 3 で実行します。Node.js は ui-ux-pro-max-cli の導入・更新時のみ必要で、.cursor/skills/ui-ux-pro-max/ 配置後は Python 3 だけで動作します。",
-          "installNotes": "チーム共有リポジトリではプロジェクト単位で導入すると全員が同一の [[styles]] スタイルと [[palettes]] 配色を参照できます。個人用途で複数リポジトリに横断適用する場合は --global を付与してください。CLI 2.15.0 の uipro update は GitHub リリースを確認し、更新時は uipro init --ai cursor --force の再実行を案内します。アンインストールしても design-system/<project-slug>/ は保持されます。",
-          "manualTitle": "Cursor 向けオフライン複製とローカル Python 自己検証",
-          "manualBody": "社内プロキシ制限やグローバル npm 禁止環境では、準備用マシンの空ディレクトリで固定パッケージ版から Cursor 用ファイルを生成し、そのまま転送します。",
-          "manualCopyStep": "生成された .cursor/skills/ui-ux-pro-max/ 一式（SKILL.md・data/・scripts/）を、隠しディレクトリを含めて対象リポジトリの同じ相対パスへコピーします。上書き前に既存変更をバックアップしてください。",
           "verifyCode": "python3 .cursor/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "検索結果が返れば Python 3 と配置ファイルは正常ですが、Cursor 側のコマンド認識自体は自動保証されません。同じルートフォルダを Cursor で開き /ui-ux-pro-max を試してください。",
+          "verifyNote": "結果が返れば Python 3 が .cursor/skills/ui-ux-pro-max/data/ を正常に読めています。次に Cursor で同じリポジトリルートを開き /ui-ux-pro-max を確認します。",
           "invocationTitle": "Cursor Chat / Agent での /ui-ux-pro-max 呼び出し",
           "invocationLead": "Cursor では /ui-ux-pro-max スラッシュコマンドで明示的にスキルを起動します。初回プロンプトに製品ドメイン・対象画面・スタイル方向・技術スタックを含めると推論精度が大きく向上します。",
           "invocationCalloutTitle": "Cursor ではスラッシュ接頭辞が必須です",
@@ -1138,7 +1121,7 @@
             }
           ],
           "workflowTitle": "Cursor 実践ワークフローと .cursor/rules/ の住み分け",
-          "workflowLead": "既存の .cursor/rules/ や旧 .cursorrules があるプロジェクトでは、実装規約と視覚デザイン規約の責務を分けることで指示の衝突を防げます。",
+          "workflowLead": "既存の .cursor/rules/ や .cursorrules があるリポジトリでは、コード規約と配色トークンを分けて置くとぶつかりません。",
           "workflowTips": [
             {
               "title": ".cursor/rules/ はコード規約に専念させる",
@@ -1147,10 +1130,6 @@
             {
               "title": "Composer スレッドで @MASTER.md を明示参照する",
               "body": "design-system/<project-slug>/MASTER.md を保存しても全スレッドが自動参照するとは限りません。UI 作業の開始時に @design-system/<project-slug>/MASTER.md（および pages/ 側の個別ルール）を明示してください。"
-            },
-            {
-              "title": "--design-system と --stack は 2 回に分けて実行する",
-              "body": "CLI 2.15.0 では --design-system 分岐が --stack より優先されます。先にデザインシステムを生成し、続けて python3 .cursor/skills/ui-ux-pro-max/scripts/search.py --stack nextjs / --stack shadcn を個別実行します。"
             },
             {
               "title": "初回導入・大幅更新後はウィンドウを再読み込みする",
@@ -1169,28 +1148,24 @@
             {
               "q": ".cursor/skills/ui-ux-pro-max/ は Git にコミットすべきですか？",
               "a": "全員が npm install -g なしで同じ版を共有したいチームではコミットが有効です。各自 --global で管理する場合は .gitignore に追加しつつ、design-system/<project-slug>/MASTER.md のみ共有してください。"
-            },
-            {
-              "q": "uipro update --ai cursor で自分の MASTER.md が上書きされますか？",
-              "a": "上書きされません。uipro update と uipro uninstall の対象は .cursor/skills/ui-ux-pro-max/ のみであり、design-system/<project-slug>/MASTER.md やページ上書きファイルはそのまま残ります。"
             }
-          ]
+          ],
+          "quickTitle": "Cursor 向け CLI 2.15.0 クイック導入",
+          "layoutTitle": "Cursor .cursor/skills/ の配置とローカル検索検証",
+          "layoutBody": "uipro init --ai cursor は .cursor/skills/ui-ux-pro-max/ に SKILL.md（name: ui-ux-pro-max フロントマター付き）、CSV データ、scripts/search.py を生成し、同階層に 6 つのサブスキル（banner-design / brand / design / design-system / slides / ui-styling）を配置します。",
+          "persistTitle": "Cursor 向け Next.js＆料金ページ設計コマンド",
+          "faqTitle": "Cursor 導入と .cursor/rules/ 共存の FAQ"
         },
         "codex": {
           "h1": "Codex CLI への UI UX Pro Max Skill 導入ガイド",
-          "lead": "OpenAI Codex CLI（CLI 2.15.0）専用手順：uipro init --ai codex による .agents/skills/ui-ux-pro-max/ 配置、固有の $ui-ux-pro-max 呼び出し、AGENTS.md 連携を解説。",
+          "lead": "uipro init --ai codex で .agents/skills/ui-ux-pro-max/ に入れ、$ui-ux-pro-max（/ ではない）で呼び出します。AGENTS.md への書き方も確認できます。",
           "metaTitle": "Codex CLI で UI UX Pro Max Skill を導入：$ui-ux-pro-max ガイド",
           "metaDescription": "uipro init --ai codex で .agents/skills/ui-ux-pro-max/ を構築し、$ui-ux-pro-max の使い方とシェル環境トラブルの解決手順を解説。",
           "triggerLabel": "$ui-ux-pro-max <プロンプト>",
           "directoryLabel": ".agents/skills/ui-ux-pro-max/",
           "quickSummary": "ワークスペースルートで uipro init --ai codex を実行して .agents/skills/ui-ux-pro-max/ を作成し、同じシェルで python3 を確認したら $ui-ux-pro-max 接頭辞で呼び出します。",
-          "prereqBody": "Codex CLI はターミナル環境上で動作するため、codex を起動する同じシェルから python3 が PATH で解決できる必要があります。Node.js は ui-ux-pro-max-cli の導入・更新時のみ使用します。",
-          "installNotes": "既定では現在の Git リポジトリ内の .agents/skills/ui-ux-pro-max/ に配置され、--global を付けると同一マシンの複数プロジェクトで共有できます。Codex と Antigravity は .agents/skills/ を共有するため、--force 実行前にローカル変更を確認してください。",
-          "manualTitle": "Codex CLI 向けオフライン転送とシェル自己検証",
-          "manualBody": "Python 3 はあるものの npm へ接続できないリモート SSH 環境やビルドマシンでは、ローカルで固定バージョンから生成し隠しフォルダ .agents ごと同期します。",
-          "manualCopyStep": ".agents/skills/ui-ux-pro-max/ 全体（SKILL.md・data/・scripts/）を、ドットディレクトリを含めて宛先リポジトリルートの同一相対パスへ転送してください。",
           "verifyCode": "python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "必ず Codex CLI を起動するシェル設定上で検証してください。通常シェルで成功し Codex 内で失敗する場合は PATH や仮想環境の差異を確認します。",
+          "verifyNote": "codex を起動するのと同じシェルプロファイルで実行してください。通常端末で成功し Codex 内で失敗する場合は PATH やサンドボックス権限を確認します。",
           "invocationTitle": "Codex CLI での $ui-ux-pro-max 呼び出し（スラッシュ不可）",
           "invocationLead": "Codex CLI で最も多いつまずきは Cursor 同様に /ui-ux-pro-max と打ってしまうことです。Codex CLI ではドル記号接頭辞の $ui-ux-pro-max で明示的に呼び出します。",
           "invocationCalloutTitle": "Codex CLI では必ず $ 接頭辞を使います",
@@ -1216,7 +1191,7 @@
             }
           ],
           "workflowTitle": "Codex CLI 運用コツと AGENTS.md の役割分担",
-          "workflowLead": "コマンド実行履歴が透明な Codex では、AGENTS.md とデザイン仕様ファイルを疎結合に保つと複数セッションでも品質がぶれません。",
+          "workflowLead": "AGENTS.md に色コードを詰め込まず、MASTER.md へのパスだけ書いておくのがシンプルです。",
           "workflowTips": [
             {
               "title": "AGENTS.md から MASTER.md への参照リンクを置く",
@@ -1225,10 +1200,6 @@
             {
               "title": "Antigravity との .agents/skills/ 共有を理解する",
               "body": "CLI 2.15.0 では Codex CLI と Antigravity が同じ .agents/skills/ui-ux-pro-max/ を利用します。両ツール併用時も配置は 1 つで済み、呼び出し接頭辞だけ $ と / を使い分けます。"
-            },
-            {
-              "title": "端末で --stack 検索を別コマンドとして実行する",
-              "body": "CLI 2.15.0 では --design-system が --stack に優先するため、python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"tables forms\" --stack nextjs を別に実行し両方の結果を渡します。"
             },
             {
               "title": "長時間タスク前にサンドボックスと Python PATH を確認",
@@ -1247,28 +1218,24 @@
             {
               "q": "すでに Antigravity 用に導入済みですが、Codex 用に再実行が必要ですか？",
               "a": "CLI 2.15.0 では両者とも .agents/skills/ui-ux-pro-max/ を共有します。同一バージョンで導入済みなら search.py を確認してそのまま $ui-ux-pro-max を試せます。--force を使う前はバックアップを推奨します。"
-            },
-            {
-              "q": "オフライン環境でも Codex からスキルを使えますか？",
-              "a": "検索実行はローカル Python 3 のみで完結するためオフライン動作します。CLI 2.15.0 は同梱テンプレートから配置され、ネットワークが必要なのは npm パッケージ取得や更新確認時のみです。"
             }
-          ]
+          ],
+          "quickTitle": "Codex CLI 向け CLI 2.15.0 クイック導入",
+          "layoutTitle": "Codex .agents/skills/ 構成と Quick Reference 同梱仕様",
+          "layoutBody": "Cursor や Windsurf と異なり、CLI 2.15.0 は Codex 用 .agents/skills/ui-ux-pro-max/SKILL.md に Quick Reference 付録を直接組み込みます。また .agents/ を持つリポジトリを自動検出する際、uipro は antigravity より codex を優先提案します。",
+          "persistTitle": "Codex CLI 端末検索＆React スタックコマンド",
+          "faqTitle": "Codex CLI $ui-ux-pro-max・.agents/ の FAQ"
         },
         "antigravity": {
           "h1": "Antigravity への UI UX Pro Max Skill 導入ガイド",
-          "lead": "Antigravity 専用セットアップ（CLI 2.15.0）：uipro init --ai antigravity による .agents/skills/ui-ux-pro-max/ 構成、/ui-ux-pro-max 呼び出し、複数タスク間の一貫性管理。",
+          "lead": "uipro init --ai antigravity で .agents/skills/ui-ux-pro-max/ に入れ、/ui-ux-pro-max を使います。Git worktree 利用時の注意点も押さえています。",
           "metaTitle": "Antigravity に UI UX Pro Max Skill を導入：.agents/skills 設定",
           "metaDescription": "uipro init --ai antigravity で .agents/skills/ui-ux-pro-max/ を導入し、/ui-ux-pro-max の使い方や認識トラブルの解消法を解説。",
           "triggerLabel": "/ui-ux-pro-max <プロンプト>",
           "directoryLabel": ".agents/skills/ui-ux-pro-max/",
           "quickSummary": "ワークスペースルートで uipro init --ai antigravity（横断利用なら --global）を実行し、.agents/skills/ui-ux-pro-max/ を確認して /ui-ux-pro-max を呼び出します。",
-          "prereqBody": "Antigravity は SKILL.md を読み込み、リクエスト時にローカルの Python 3 検索スクリプトを実行します。事前に node -v（CLI 用）と python3 --version（実行時用）を確認してください。",
-          "installNotes": "チームリポジトリで版を固定したい場合はプロジェクト単位の uipro init --ai antigravity、個人の複数ワークスペースや新規 Git worktree で広く使いたい場合は --global が便利です。更新時は uipro update --ai antigravity の後、変更を確認して uipro init --ai antigravity --force を実行します。",
-          "manualTitle": "Antigravity ワークスペース向け手動転送と検証",
-          "manualBody": "npm へ直接接続できない隔離ワークスペースでは、npm が使える環境の一時ディレクトリで固定パッケージ版から .agents/skills/ui-ux-pro-max/ を生成しコピーします。",
-          "manualCopyStep": ".agents/skills/ui-ux-pro-max/ 全体（SKILL.md・data/・scripts/）を、隠しフォルダを保持したまま Antigravity ワークスペースのルートへ配置します。",
           "verifyCode": "python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "アクセシビリティ指針が返れば Python 3 と同梱 CSV は正常です。その後 Antigravity セッションを再起動または再読み込みして新しい .agents/skills/ を認識させます。",
+          "verifyNote": "検索結果が出ればローカル CSV は正常です。その後 Antigravity のワークスペースを再読み込み（新規 Git worktree では未追跡フォルダに注意）して /ui-ux-pro-max を確認します。",
           "invocationTitle": "Antigravity での /ui-ux-pro-max 呼び出し",
           "invocationLead": "Antigravity ではスラッシュコマンド /ui-ux-pro-max で明示的に起動します。最初の指示に製品カテゴリ・画面種別・視覚トーン・技術スタックを添えると 1 回目で的確なルールが選ばれます。",
           "invocationCalloutTitle": "Codex と同じ .agents/skills/ ですが接頭辞は / です",
@@ -1294,7 +1261,7 @@
             }
           ],
           "workflowTitle": "Antigravity 実践ワークフローとワークスペース管理",
-          "workflowLead": "複数ステップの計画と多ファイル編集に強い Antigravity では、最初に永続化したデザイン契約を置くと反復ごとの視覚ブレが消えます。",
+          "workflowLead": "Antigravity は一度に多くのファイルを書き換えます。先に MASTER.md を保存して確認しておくと手戻りが減ります。",
           "workflowTips": [
             {
               "title": "プロジェクト導入と --global の使い分け",
@@ -1303,10 +1270,6 @@
             {
               "title": "多ファイル生成の前に MASTER.md を確定する",
               "body": "10 個以上のコンポーネントを一気に生成させる前に --persist で design-system/<project-slug>/MASTER.md を作り、コントラスト・フォント・禁止事項を点検します。"
-            },
-            {
-              "title": "--design-system と --stack を分けて実行する",
-              "body": "CLI 2.15.0 では同時指定時に --design-system が優先されます。視覚設計後に --stack nextjs や --stack vue を別実行してフレームワーク規則を補います。"
             },
             {
               "title": "worktree やブランチ切替時のルート位置に注意",
@@ -1325,28 +1288,24 @@
             {
               "q": "なぜ Antigravity と Codex は同じ .agents/skills/ui-ux-pro-max/ を使うのですか？",
               "a": "CLI 2.15.0 で両プラットフォームが標準の .agents/skills/ 配置に統一されているためです。二重配置は不要ですが、Antigravity は /ui-ux-pro-max、Codex は $ui-ux-pro-max と呼び分けます。"
-            },
-            {
-              "q": "スキルをアンインストールするとデザイントークンも消えますか？",
-              "a": "消えません。uipro uninstall --ai antigravity（--global 含む）はスキル本体のみを削除し、design-system/<project-slug>/MASTER.md とページ上書きファイルは保護されます。"
             }
-          ]
+          ],
+          "quickTitle": "Antigravity 向け CLI 2.15.0 クイック導入",
+          "layoutTitle": "Antigravity .agents/skills/ マッピングと旧 .agent/ 互換",
+          "layoutBody": "CLI 2.15.0 では --ai antigravity が汎用 agent テンプレートへ割り当てられ、.agents/skills/ui-ux-pro-max/ に SKILL.md と scripts/search.py を生成します。古い .agent/ も検出対象ですが、新規導入は .agents/skills/ に統一されます。",
+          "persistTitle": "Antigravity 医療ポータル＆shadcn/ui コマンド",
+          "faqTitle": "Antigravity ワークスペース＆Git Worktree の FAQ"
         },
         "windsurf": {
           "h1": "Windsurf への UI UX Pro Max Skill 導入ガイド",
-          "lead": "Windsurf & Cascade 専用手順（CLI 2.15.0）：uipro init --ai windsurf で .windsurf/skills/ui-ux-pro-max/ を配置し、Cascade で /ui-ux-pro-max を安全に使いこなします。",
+          "lead": "uipro init --ai windsurf で .windsurf/skills/ui-ux-pro-max/ に入れ、Cascade で /ui-ux-pro-max を呼び出します。",
           "metaTitle": "Windsurf に UI UX Pro Max Skill を導入：Cascade 活用ガイド",
           "metaDescription": "uipro init --ai windsurf で .windsurf/skills/ui-ux-pro-max/ を設定し、Cascade で /ui-ux-pro-max を使う手順。",
           "triggerLabel": "/ui-ux-pro-max <プロンプト>",
           "directoryLabel": ".windsurf/skills/ui-ux-pro-max/",
           "quickSummary": "プロジェクトルートで uipro init --ai windsurf を実行して .windsurf/skills/ui-ux-pro-max/ を作成し、Windsurf 再起動後に Cascade で /ui-ux-pro-max を呼び出します。",
-          "prereqBody": "Windsurf はスキル起動時にローカルの Python 3 で検索スクリプトを実行します。Cascade を開く前に node -v（CLI 用）と python3 --version の両方を点検してください。",
-          "installNotes": "uipro init --ai windsurf は .windsurf/skills/ui-ux-pro-max/ にプロジェクト向けファイルを生成します。横断利用時は --global を付与してください。更新は uipro update --ai windsurf、上書き更新前はバックアップ後に uipro init --ai windsurf --force を実行します。",
-          "manualTitle": "Windsurf 向け手動複製と Python 検証",
-          "manualBody": "対象ワークスペースで npm を実行できない環境では、準備用マシンで固定パッケージ版から .windsurf/skills/ui-ux-pro-max/ を生成して持ち込みます。",
-          "manualCopyStep": ".windsurf/skills/ui-ux-pro-max/ 一式（SKILL.md・data/・scripts/）を、隠しフォルダごとプロジェクトルートの同一相対パスへコピーします。",
           "verifyCode": "python3 .windsurf/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "正常にマッチが返れば Python 3 と CSV 知識ベースは動作しています。続いて同じルートを Windsurf で開き Cascade 上で /ui-ux-pro-max を試してください。",
+          "verifyNote": "ガイドラインが返ればローカル検索は正常です。Windsurf で .windsurf/skills/ を含むルートを開き、Cascade 上で /ui-ux-pro-max を呼び出します。",
           "invocationTitle": "Windsurf Cascade で /ui-ux-pro-max を起動する",
           "invocationLead": "複数ファイル連携が得意な Cascade で UI 作業の冒頭に /ui-ux-pro-max を付けると、コード変更前に [[styles]] 種のスタイル・[[palettes]] 配色・[[ux]] 条の UX 規約を参照します。",
           "invocationCalloutTitle": "2 段階 Cascade フローで広範囲のスタイル崩れを防止",
@@ -1372,7 +1331,7 @@
             }
           ],
           "workflowTitle": "Windsurf & Cascade 実践のコツ",
-          "workflowLead": ".windsurf/skills/、Windsurf ルール、永続化 MASTER.md の 3 層を整理すると、長い Cascade セッションでも出力品質が安定します。",
+          "workflowLead": "ワークスペースのルールと配色・フォント定義を分けておくと、長いセッションでも指示がぶれません。",
           "workflowTips": [
             {
               "title": "Windsurf ルールと視覚トークンを分離する",
@@ -1381,10 +1340,6 @@
             {
               "title": "--variance・--motion・--density で方向性を微調整する",
               "body": "装飾過多や余白不足を感じた時は、曖昧な形容詞を足す代わりに --design-system の --variance・--motion・--density（1〜10）で数値指定してください。"
-            },
-            {
-              "title": "--stack 検索は --design-system と分けて実行する",
-              "body": "CLI 2.15.0 では同時指定しても --design-system が優先されます。--stack react・--stack svelte・--stack tailwind を別実行して両方 Cascade に渡してください。"
             },
             {
               "title": "導入やスコープ変更後は Windsurf を再起動する",
@@ -1397,10 +1352,6 @@
               "a": "Windsurf で開いているルートディレクトリで uipro init --ai windsurf を実行したか、.windsurf/skills/ui-ux-pro-max/SKILL.md が存在するかを確認し、Windsurf を再起動してください。"
             },
             {
-              "q": "Cascade で /ui-ux-pro-max を使うたびに Node.js が必要ですか？",
-              "a": "いいえ。Node.js は ui-ux-pro-max-cli の導入・更新時のみ必要で、利用時は .windsurf/skills/ui-ux-pro-max/scripts/ 内のローカル Python 3 スクリプトが動きます。"
-            },
-            {
               "q": "別チャットになっても Cascade のデザインを揃える方法は？",
               "a": "--persist で design-system/<project-slug>/MASTER.md（個別画面は --page）を保存し、新しい Cascade 会話の冒頭でそのファイルを明示的に読ませてください。"
             },
@@ -1408,23 +1359,23 @@
               "q": "同じリポジトリで Windsurf と Cursor を併用できますか？",
               "a": "可能です。uipro init --ai windsurf と uipro init --ai cursor の両方を実行して各 IDE 用ディレクトリを用意し、design-system/<project-slug>/MASTER.md はチームで 1 つを共有します。"
             }
-          ]
+          ],
+          "quickTitle": "Windsurf Cascade 向け CLI 2.15.0 クイック導入",
+          "layoutTitle": "Windsurf .windsurf/skills/ 配置と Cascade 動作確認",
+          "layoutBody": "uipro init --ai windsurf は .windsurf/skills/ui-ux-pro-max/SKILL.md、data/、scripts/search.py に加え 6 つのサブスキルを .windsurf/skills/ に配置します。Cascade は .windsurfrules とは独立してここからスラッシュスキルを読み込みます。",
+          "persistTitle": "Windsurf ストアフロント調整＆Vue コマンド",
+          "faqTitle": "Windsurf Cascade＆複数 IDE 運用の FAQ"
         },
         "copilot": {
           "h1": "GitHub Copilot（VS Code）への UI UX Pro Max Skill 導入ガイド",
-          "lead": "VS Code 版 GitHub Copilot 専用手順（CLI 2.15.0）：uipro init --ai copilot の導入、Copilot Chat の /ui-ux-pro-max 選択、copilot-instructions.md 連携を解説。",
+          "lead": "VS Code では uipro init --ai copilot が .github/prompts/ui-ux-pro-max.prompt.md（mode: agent）を作り、Copilot Chat の / から選べます。",
           "metaTitle": "GitHub Copilot に UI UX Pro Max Skill を導入（VS Code ガイド）",
-          "metaDescription": "VS Code で uipro init --ai copilot を使い UI UX Pro Max Skill を設定。/ui-ux-pro-max の使い方と Windows の Python 3 対処を解説。",
+          "metaDescription": "VS Code の GitHub Copilot に uipro init --ai copilot で導入。.github/prompts/ui-ux-pro-max.prompt.md の検証と Windows Python 対策を解説。",
           "triggerLabel": "/ui-ux-pro-max（VS Code Chat）",
-          "directoryLabel": "uipro init --ai copilot が自動生成",
+          "directoryLabel": ".github/prompts/ui-ux-pro-max.prompt.md",
           "quickSummary": "VS Code のプロジェクトルートで uipro init --ai copilot を実行し、ウィンドウを再読み込みしてから GitHub Copilot Chat で / を入力し ui-ux-pro-max を選択します。",
-          "prereqBody": "VS Code 上の GitHub Copilot はスキル検索スクリプトの実行にローカル Python 3 を使います。Windows では python.org から 'Add Python to PATH' にチェックを入れて導入し（または PowerShell で py -3 --version を確認）、VS Code を再起動してください。",
-          "installNotes": "ワークスペースルートで uipro init --ai copilot を実行すると、CLI 2.15.0 が所定の相対パスへ Copilot 用スキルとプロンプト資産を生成します。ユーザー横断なら --global、更新確認は uipro update --ai copilot、削除は uipro uninstall --ai copilot を使い、design-system/<project-slug>/ は保持されます。",
-          "manualTitle": "VS Code 向けオフライン準備とローカル検証",
-          "manualBody": "社内制限で VS Code 端末から npm レジストリへ接続できない場合は、準備用マシンの空ディレクトリで固定パッケージ版から Copilot 資産一式を生成します。",
-          "manualCopyStep": "uipro init --ai copilot が生成したすべてのファイル・隠しディレクトリ（生成されたコマンドやプロンプト定義を含む）を元の相対パス通り対象リポジトリへコピーし、VS Code を再読み込みします。",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "<generated-skill-dir> は uipro init --ai copilot が実際に作成したディレクトリパスに置き換えてください（Windows PowerShell で python3 が無い場合は py -3 を試用）。スクリプト成功後に Copilot Chat で動作を確認します。",
+          "verifyCode": "python3 .github/prompts/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "Windows の VS Code PowerShell で python3 が未登録の場合は py -3 を使用してください。確認後 Developer: Reload Window を実行すると Copilot Chat に反映されます。",
           "invocationTitle": "VS Code GitHub Copilot Chat での /ui-ux-pro-max 活用",
           "invocationLead": "VS Code の Copilot Chat で / を打つと利用可能なスラッシュプロンプト一覧が出るため ui-ux-pro-max を選びます。複数ファイルの UI 更新には Agent / Edit モードとの併用が効果的です。",
           "invocationCalloutTitle": "VS Code の / メニューから ui-ux-pro-max を選択",
@@ -1450,7 +1401,7 @@
             }
           ],
           "workflowTitle": "VS Code Copilot 運用と copilot-instructions.md 連携",
-          "workflowLead": "リポジトリ共通指示とデザインシステム仕様を分担させると、業務ロジックと UI 設計の文脈が干渉しません。",
+          "workflowLead": "ビルドや型チェックの規約は .github/copilot-instructions.md に置き、色やフォントは MASTER.md へ逃がします。",
           "workflowTips": [
             {
               "title": ".github/copilot-instructions.md と役割を分ける",
@@ -1461,48 +1412,40 @@
               "body": "Windows/macOS では VS Code 内蔵ターミナルの PATH が外部ターミナルと異なることがあります。VS Code 内で python3 --version（Windows は py -3 --version）を直接確認してください。"
             },
             {
-              "title": "--stack 検索は --design-system と分けて実行する",
-              "body": "CLI 2.15.0 では同時指定すると --design-system のみが優先されます。Copilot に技術スタック指針を渡す際は search.py --stack を別途実行してください。"
-            },
-            {
               "title": "生成・更新後は VS Code を再読み込みする",
               "body": "uipro init --ai copilot や uipro update --ai copilot を実行した後は Developer: Reload Window で Copilot Chat の / 候補を更新します。"
             }
           ],
           "faq": [
             {
-              "q": "Copilot Chat で / を打っても ui-ux-pro-max が出ないのはなぜですか？",
-              "a": "VS Code で開いているフォルダのルート（サブフォルダではなく）で uipro init --ai copilot を実行したか、隠しディレクトリが欠けていないかを確認し、Developer: Reload Window を実行してください。"
+              "q": "なぜ Copilot では SKILL.md ではなく ui-ux-pro-max.prompt.md が作られるのですか？",
+              "a": "CLI 2.15.0 は VS Code Copilot のプロンプトファイル規約に合わせ、`mode: agent` を持つ .github/prompts/ui-ux-pro-max.prompt.md を / メニュー入口にし、データと search.py を .github/prompts/ui-ux-pro-max/ に格納します。"
             },
             {
-              "q": "Windows の VS Code で 'python3: command not found' を直すには？",
-              "a": "python.org から 'Add Python to PATH' を有効にして Python 3 を導入するか、PowerShell で py -3 --version を確認した上で VS Code を完全に再起動してください。"
+              "q": "Copilot Chat で / を打っても ui-ux-pro-max が出ない原因は？",
+              "a": "VS Code で開いているワークスペース直下に .github/prompts/ui-ux-pro-max.prompt.md と隣接フォルダ .github/prompts/ui-ux-pro-max/ が揃っているか確認し、Developer: Reload Window を実行してください。"
             },
             {
-              "q": "社内ファイアウォール環境でも GitHub Copilot で使えますか？",
-              "a": "はい。通信可能な準備機で npm exec --yes --package=[[cliPackage]] -- uipro init --ai copilot を実行し、全生成ファイルを元の相対パスで持ち込めばローカル Python 検索だけで動作します。"
-            },
-            {
-              "q": "Copilot スキルをアンインストールすると design-system/ も消えますか？",
-              "a": "消えません。uipro uninstall --ai copilot はスキル導入ファイルのみを削除し、design-system/<project-slug>/MASTER.md とページ上書きファイルを保持します。"
+              "q": "Windows の VS Code で python3: command not found が出る場合の対処は？",
+              "a": "python.org から Add Python to PATH を有効にして導入するか PowerShell で py -3 --version を確認し、その後 VS Code を完全に再起動してください。"
             }
-          ]
+          ],
+          "quickTitle": "GitHub Copilot（VS Code）向け CLI 2.15.0 導入",
+          "layoutTitle": "Copilot 独自構造：.github/prompts/ui-ux-pro-max.prompt.md",
+          "layoutBody": "CLI 2.15.0 の GitHub Copilot は SKILL.md ではなく、`mode: agent` フロントマター付きの VS Code プロンプトファイル .github/prompts/ui-ux-pro-max.prompt.md を作成し、data/ と scripts/search.py は同階層の .github/prompts/ui-ux-pro-max/ に分離配置します。",
+          "persistTitle": "VS Code Copilot 管理画面＆Angular コマンド",
+          "faqTitle": "VS Code Copilot .prompt.md＆Windows PATH の FAQ"
         },
         "kiro": {
           "h1": "Kiro への UI UX Pro Max Skill 導入ガイド",
-          "lead": "Kiro 専用手順（CLI 2.15.0）：uipro init --ai kiro で導入し、チャットで / から ui-ux-pro-max を選択。永続化 MASTER.md を Spec 駆動開発と連携させます。",
+          "lead": "uipro init --ai kiro は .kiro/steering/ui-ux-pro-max/ に直接入ります。Kiro の Spec と MASTER.md を役割分担して使えます。",
           "metaTitle": "Kiro に UI UX Pro Max Skill を導入：Spec 連携と設定手順",
-          "metaDescription": "uipro init --ai kiro で Kiro に UI UX Pro Max Skill を導入し、/ui-ux-pro-max の呼び出しや Spec 連携・検証手順を解説。",
+          "metaDescription": "Kiro に uipro init --ai kiro で .kiro/steering/ui-ux-pro-max/ を導入。/ui-ux-pro-max 呼び出しと Spec 連携手順を解説。",
           "triggerLabel": "/ui-ux-pro-max（/ メニューから選択）",
-          "directoryLabel": "uipro init --ai kiro が自動生成",
+          "directoryLabel": ".kiro/steering/ui-ux-pro-max/",
           "quickSummary": "Kiro のプロジェクトルートで uipro init --ai kiro を実行し、ウィンドウ再読み込み後、チャットで / を打って ui-ux-pro-max を選択します。",
-          "prereqBody": "Kiro はスキル実行時に同梱の検索スクリプトをローカルの Python 3 で動かします。Node.js は ui-ux-pro-max-cli の導入・更新時のみ必要です。開始前に端末で node -v と python3 --version を確認してください。",
-          "installNotes": "リポジトリルートで uipro init --ai kiro を実行すると、所定の相対パスへプロジェクト向け Kiro スキル資産が生成されます。横断利用は --global、更新確認は uipro update --ai kiro、削除は uipro uninstall --ai kiro を使用し、design-system/<project-slug>/ は保護されます。",
-          "manualTitle": "Kiro 向けオフライン準備とローカル Python 検証",
-          "manualBody": "社内プロキシ等で Kiro 端末から npm に接続できない場合は、通信可能な準備用マシンの空フォルダで固定パッケージ版から生成して持ち込みます。",
-          "manualCopyStep": "uipro init --ai kiro が生成したすべてのファイルと隠しディレクトリ（SKILL.md・data/・scripts/ および生成コマンド定義を含む）を元の相対パス通り Kiro ワークスペースルートへコピーし、再読み込みします。",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "<generated-skill-dir> は uipro init --ai kiro が実際に作成したディレクトリパスに置き換えてください。検索成功で Python 3 と CSV データの正常動作を確認できたら、Kiro チャットで / 候補を確認します。",
+          "verifyCode": "python3 .kiro/steering/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "出力が得られれば Python 3 と .kiro/steering/ui-ux-pro-max/data/ は正常です。導入後に Kiro ウィンドウを再読み込みして .kiro/steering/ を再索引してください。",
           "invocationTitle": "Kiro チャットで /ui-ux-pro-max を選択して実行",
           "invocationLead": "Kiro チャットで / を入力すると利用可能なコマンド一覧が表示されるため ui-ux-pro-max を選びます。Spec 駆動開発と組み合わせると、タスク分解前に視覚設計を固定できます。",
           "invocationCalloutTitle": "Kiro チャットで / を入力し ui-ux-pro-max を選択",
@@ -1528,7 +1471,7 @@
             }
           ],
           "workflowTitle": "Kiro の Spec 駆動・Steering 運用ベストプラクティス",
-          "workflowLead": "業務要件・技術設計・視覚トークンの置き場を分担すると、自動化された複数タスク実装でもデザインが崩れません。",
+          "workflowLead": "要件とテスト条件は Spec に、色・フォント・余白は MASTER.md に分けると重複しません。",
           "workflowTips": [
             {
               "title": "Kiro Steering / Spec と MASTER.md の役割を分ける",
@@ -1539,48 +1482,40 @@
               "body": "Kiro が機能を 10 以上のタスクへ分割する前に --persist で MASTER.md を保存しておくと、後半タスクでグレー階調や角丸・余白がずれるのを防げます。"
             },
             {
-              "title": "--design-system と --stack は別コマンドで実行する",
-              "body": "CLI 2.15.0 では同時指定すると --stack フィルターが無視されます。先に視覚設計を行い、続けて --stack nextjs・--stack react・--stack vue を個別実行してください。"
-            },
-            {
               "title": "導入やバージョン更新後は Kiro を再読み込みする",
               "body": "Kiro 起動中に uipro init --ai kiro や uipro update --ai kiro を実行した場合は、ワークスペースを再読み込みして / 候補を更新します。"
             }
           ],
           "faq": [
             {
-              "q": "Kiro チャットで / を入力しても ui-ux-pro-max が出ない原因は？",
-              "a": "Kiro で開いているワークスペースルート（サブフォルダではなく）で uipro init --ai kiro を実行したか、隠しディレクトリが揃っているかを確認し、Kiro を再読み込みまたは再起動してください。"
+              "q": "uipro init --ai kiro が .kiro/skills/ ではなく .kiro/steering/ に入る理由は？",
+              "a": "CLI 2.15.0 では Kiro テンプレートが Workflow 扱いで .kiro/steering/ui-ux-pro-max/ にマッピングされており、既存のステアリング文書と同じ仕組みで認識されます。"
             },
             {
-              "q": "Kiro の Spec と design-system/<project-slug>/MASTER.md はどう併用しますか？",
-              "a": "まず --persist で MASTER.md を作成・確認し、そのパスを Kiro の設計 Spec と UI プロンプト内で明示参照します。保存だけでは毎回の会話で自動読込されない点に留意してください。"
+              "q": "Kiro の Spec 文書と MASTER.md の役割はどう分けるべきですか？",
+              "a": "要件・API 仕様・受入条件は Kiro Spec に置き、色やタイポグラフィは --persist で生成した MASTER.md に分離して UI タスクからパス指定で参照します。"
             },
             {
-              "q": "すべての Kiro プロジェクト向けにグローバル導入できますか？",
-              "a": "はい。個人プロジェクト横断なら uipro init --ai kiro --global を使い、チーム全体で版を固定したい場合はプロジェクト単位で導入します。"
-            },
-            {
-              "q": "uipro uninstall --ai kiro で保存済みのデザインシステムも消えますか？",
-              "a": "いいえ。削除されるのは Kiro スキル導入ファイルのみで、design-system/<project-slug>/MASTER.md とページ上書きファイルは残ります。"
+              "q": "Kiro チャットで / を入力しても ui-ux-pro-max が表示されないときは？",
+              "a": "Kiro で開いているルート直下に .kiro/steering/ui-ux-pro-max/SKILL.md があるか確認し、ワークスペースを再読み込みしてください。"
             }
-          ]
+          ],
+          "quickTitle": "Kiro 向け CLI 2.15.0 クイック導入",
+          "layoutTitle": "Kiro .kiro/steering/ ワークフロー配置と検証",
+          "layoutBody": "CLI 2.15.0 は Kiro を Workflow として扱い、skills/ ではなく .kiro/steering/ui-ux-pro-max/（SKILL.md・data/・scripts/search.py）と 6 つのサブスキルを .kiro/steering/ 配下に展開します。Kiro のステアリング構成と自然に統合できます。",
+          "persistTitle": "Kiro Spec クラウド SaaS＆Tailwind コマンド",
+          "faqTitle": "Kiro .kiro/steering/＆Spec 連携の FAQ"
         },
         "qoder": {
           "h1": "Qoder への UI UX Pro Max Skill 導入ガイド",
-          "lead": "Qoder 専用手順（CLI 2.15.0）：uipro init --ai qoder で導入し、/ui-ux-pro-max とローカル Python 3 検証により大規模リポジトリの多ファイル UI 改修を統一します。",
+          "lead": "uipro init --ai qoder で .qoder/skills/ui-ux-pro-max/ を用意し、複数ファイルの UI 改修で /ui-ux-pro-max を使います。",
           "metaTitle": "Qoder に UI UX Pro Max Skill を導入：設定と /ui-ux-pro-max",
-          "metaDescription": "uipro init --ai qoder で Qoder に UI UX Pro Max Skill を導入し、/ui-ux-pro-max の使い方と多ファイル改修のコツを解説。",
+          "metaDescription": "Qoder に uipro init --ai qoder で .qoder/skills/ui-ux-pro-max/ を導入。/ui-ux-pro-max と MASTER.md で複数ファイル UI 改修を統一。",
           "triggerLabel": "/ui-ux-pro-max <プロンプト>",
-          "directoryLabel": "uipro init --ai qoder が自動生成",
+          "directoryLabel": ".qoder/skills/ui-ux-pro-max/",
           "quickSummary": "リポジトリルートで uipro init --ai qoder（横断利用なら --global）を実行し、Qoder 再読み込み後に /ui-ux-pro-max を先頭に付けて呼び出します。",
-          "prereqBody": "Qoder は /ui-ux-pro-max 実行時に同梱の Python 3 検索スクリプトをローカルで動かします。Node.js は ui-ux-pro-max-cli の導入・更新時のみ必要です。先に Qoder 端末で node -v と python3 --version を確認してください。",
-          "installNotes": "プロジェクト単位の uipro init --ai qoder でリポジトリ内へ Qoder 用スキル資産を配置すると、チーム全員で [[styles]] 種のスタイルと [[palettes]] 配色を共有できます。個人横断は --global、更新は uipro update --ai qoder、削除は uipro uninstall --ai qoder を使い、design-system/<project-slug>/ は保持されます。",
-          "manualTitle": "Qoder 向けオフライン複製とローカル Python 検証",
-          "manualBody": "npm レジストリへ接続できない隔離環境や社内ネットワークでは、準備用マシンの空フォルダで固定パッケージ版から Qoder 資産を生成して持ち込みます。",
-          "manualCopyStep": "uipro init --ai qoder が作成した全ファイルと隠しフォルダ（SKILL.md・data/・scripts/ および生成コマンド定義を含む）を元の相対パス通り対象リポジトリへコピーし、Qoder を再起動してください。",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "<generated-skill-dir> は uipro init --ai qoder が実際に作成したディレクトリに置き換えてください。検索が通れば Python 3 と CSV データは正常です。続いて Qoder でルートを開き /ui-ux-pro-max を検証します。",
+          "verifyCode": "python3 .qoder/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "複数ファイル改修に入る前に search.py で .qoder/skills/ui-ux-pro-max/data/ の疎通を確認し、.qoder/ を含むルートで Qoder を再読み込みしてください。",
           "invocationTitle": "Qoder での /ui-ux-pro-max 呼び出し",
           "invocationLead": "Qoder ではスラッシュコマンド /ui-ux-pro-max でスキルを呼び出します。最初の指示に製品領域・対象ページ・視覚方向・技術スタックを明確に書くと、長時間の多ファイル編集でも方針がぶれません。",
           "invocationCalloutTitle": "Qoder のフロントエンド依頼は /ui-ux-pro-max で開始",
@@ -1606,7 +1541,7 @@
             }
           ],
           "workflowTitle": "Qoder の大規模リポジトリ・長時間タスク運用のコツ",
-          "workflowLead": "リポジトリ横断解析と多ファイル編集に強い Qoder では、一括書き換えの前に視覚契約をファイル化して確認するのが最も効果的です。",
+          "workflowLead": "Qoder でまとめて複数ファイルを直す前に、MASTER.md を書き出して一度目を通しておくと崩れにくくなります。",
           "workflowTips": [
             {
               "title": "大規模リファクタ前に永続化 MASTER.md をレビュー",
@@ -1617,48 +1552,40 @@
               "body": "運用中のコードベースでは、まず Qoder に既存セマンティックトークンと依存版を棚卸しさせ、小さなコンポーネント群ごとに段階改修して各テーマを検証します。"
             },
             {
-              "title": "--design-system と --stack クエリを明確に分離",
-              "body": "CLI 2.15.0 では同時指定すると --design-system のみが効きます。視覚設計後に --stack nextjs・--stack vue・--stack shadcn を別コマンドで実行してください。"
-            },
-            {
               "title": "ルートディレクトリで Qoder を開き再読み込みする",
               "body": "uipro init --ai qoder を実行した正確なルート（サブフォルダではなく）を Qoder で開き直し、/ui-ux-pro-max が認識されるようにしてください。"
             }
           ],
           "faq": [
             {
-              "q": "uipro init --ai qoder 実行後に Qoder で /ui-ux-pro-max が効かないのはなぜ？",
-              "a": "（1）コマンドを実行した同じリポジトリルートを Qoder で開いているか、（2）生成された隠しディレクトリが欠けていないか、（3）導入後に Qoder を再起動し端末で python3 --version が通るか、の 3 点を確認してください。"
+              "q": "uipro init --ai qoder を実行すると具体的に何が生成されますか？",
+              "a": "CLI 2.15.0 は .qoder/skills/ui-ux-pro-max/SKILL.md、data/ の CSV 群、scripts/search.py、および .qoder/skills/ 内の 6 つの同階層サブスキルを生成します。"
             },
             {
-              "q": "Qoder でスキルを使う際、実行時にも Node.js が必要ですか？",
-              "a": "不要です。Node.js は ui-ux-pro-max-cli の導入・更新時のみ使い、実行時はローカルの Python 3 で内蔵 CSV データを検索します。"
+              "q": "導入直後に Qoder で /ui-ux-pro-max が反応しない原因は？",
+              "a": ".qoder/skills/ui-ux-pro-max/SKILL.md があるリポジトリルートを Qoder で開いているか確認し、再読み込みしたうえで端末内の python3 を確認してください。"
             },
             {
-              "q": "複数ステップの Qoder フロントエンド改修でデザインを統一する方法は？",
-              "a": "--persist で design-system/<project-slug>/MASTER.md（個別画面は --page）を保存し、各 UI タスクの冒頭で Qoder に明示的に読ませてください。"
-            },
-            {
-              "q": "Qoder スキルを更新・アンインストールすると design-system/ は消えますか？",
-              "a": "消えません。uipro update --ai qoder と uipro uninstall --ai qoder はスキル導入ファイルのみを対象とし、MASTER.md やページ上書きファイルは保護されます。"
+              "q": "Qoder で複数画面を改修する際のデザイン崩れを防ぐには？",
+              "a": "先に design-system/<project-slug>/MASTER.md をレビューし、1 回の改修範囲を小モジュール単位に絞って MASTER.md と pages/<name>.md を明示指定します。"
             }
-          ]
+          ],
+          "quickTitle": "Qoder 向け CLI 2.15.0 クイック導入",
+          "layoutTitle": "Qoder .qoder/skills/ 構成と 6 つの付属サブスキル",
+          "layoutBody": "uipro init --ai qoder は .qoder/skills/ui-ux-pro-max/（SKILL.md・data/・scripts/search.py）に加え、6 つのサブスキル（banner-design / brand / design / design-system / slides / ui-styling）を .qoder/skills/ 配下に生成します。",
+          "persistTitle": "Qoder 大規模注文分析＆Nuxt.js コマンド",
+          "faqTitle": "Qoder .qoder/skills/＆複数ファイル改修の FAQ"
         },
         "claude-code": {
           "h1": "Claude Code への UI UX Pro Max Skill 導入ガイド",
-          "lead": "CLI 2.15.0 基準の Claude Code 専用手順：uipro init --ai claude、.claude/skills/ui-ux-pro-max/ と ~/.claude/skills/ の使い分け、自動起動と CLAUDE.md 連携を解説。",
+          "lead": "uipro init --ai claude で .claude/skills/ui-ux-pro-max/（または ~/.claude/skills/）に入れ、自然言語から自動起動させます。",
           "metaTitle": "Claude Code に UI UX Pro Max Skill を導入：設定と CLAUDE.md",
           "metaDescription": "uipro init --ai claude で .claude/skills/ui-ux-pro-max/ を設定し、--global の違い・自動起動・CLAUDE.md 連携を解説。",
           "triggerLabel": "自然言語で自動起動",
           "directoryLabel": ".claude/skills/ui-ux-pro-max/",
           "quickSummary": "リポジトリルートで uipro init --ai claude（横断利用は --global で ~/.claude/skills/）を実行し、新しい Claude Code セッションを開いて自然に UI 要件を伝えます。",
-          "prereqBody": "Claude Code は UI/UX タスク処理時にローカルの Python 3 経由で検索スクリプトを実行します。Node.js は ui-ux-pro-max-cli の導入・更新時のみ必要で、手動コピー運用なら Python 3 だけで足ります。",
-          "installNotes": "プロジェクト導入は .claude/skills/ui-ux-pro-max/ に、uipro init --ai claude --global は ~/.claude/skills/ に配置されます。npm install -g は CLI 本体の導入であり、--global はスキル自体の配置先指定という別操作である点に注意してください。",
-          "manualTitle": "生成済み Claude Code スキルの手動コピーと検証",
-          "manualBody": "対象マシンに Python 3 と Claude Code はあるが npm が使えない環境では、準備機の空ディレクトリで固定パッケージ版から生成してコピーします。",
-          "manualCopyStep": ".claude/skills/ui-ux-pro-max/ 一式（SKILL.md・data/・scripts/）を隠しディレクトリごと対象リポジトリの同じ相対パスへコピーします。既存環境がある場合は事前にバックアップしてください。",
           "verifyCode": "python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "検索成功は Python 3 とコピー済みデータの動作を確認するものです。続いて対象プロジェクトで Claude Code を開き、必要に応じて UI UX Pro Max を使うよう明示して読み込みを確認してください。",
+          "verifyNote": "検索結果が返れば Python 3 とデータセットは正常です。既存セッションは新規スキルを自動読込しないため、リポジトリルートから新しい Claude Code セッションを起動してください。",
           "invocationTitle": "Claude Code の自動起動と高精度プロンプト例",
           "invocationLead": "スラッシュ入力が必要な IDE と違い、Claude Code は製品領域・対象画面・視覚方針が明確な UI 依頼を受けると .claude/skills/ui-ux-pro-max/ を自動で活用します。",
           "invocationCalloutTitle": "/ や $ は不要 — 製品と画面の条件を具体的に伝えるだけ",
@@ -1684,7 +1611,7 @@
             }
           ],
           "workflowTitle": "Claude Code 運用と CLAUDE.md の設計分離",
-          "workflowLead": "CLAUDE.md・.claude/skills/ui-ux-pro-max/・design-system/<project-slug>/MASTER.md の役割を分けると、長いセッションでも予測可能性が高まります。",
+          "workflowLead": "CLAUDE.md に開発規約、MASTER.md に視覚トークンを分けておくと長時間のやり取りでも散らかりません。",
           "workflowTips": [
             {
               "title": "CLAUDE.md と MASTER.md の責務を明確に分ける",
@@ -1695,32 +1622,29 @@
               "body": "Claude Code 起動中に uipro init --ai claude を実行した場合は、一度終了しリポジトリルートから再起動して .claude/skills/ui-ux-pro-max/ を検出させます。"
             },
             {
-              "title": "--design-system と --stack は 2 コマンドで実行する",
-              "body": "CLI 2.15.0 では --design-system が --stack より優先されます。先に --design-system を回し、続けて --stack nextjs や --stack shadcn を個別実行してください。"
-            },
-            {
               "title": "プロジェクト配置と ~/.claude/skills/ を目的に応じて選ぶ",
               "body": "個人の複数リポジトリで素早く使うなら --global（~/.claude/skills/）、チーム全員の再現性を揃えたい共有リポジトリならプロジェクト直下の配置を選びます。"
             }
           ],
           "faq": [
             {
-              "q": "Claude Code が自動で UI UX Pro Max を使わない時の原因は？",
-              "a": "主な原因は 3 つです。（1）uipro init --ai claude 実行前から開いていたセッションのまま — 再起動してください。（2）.claude/skills/ui-ux-pro-max/ のあるルートではなくサブフォルダから起動している。（3）プロンプトが曖昧 — UI UX Pro Max の利用と製品・画面種別を明記してください。"
-            },
-            {
               "q": "npm install -g と uipro init --ai claude --global の違いは？",
-              "a": "npm install -g ui-ux-pro-max-cli は uipro コマンド本体を端末へ入れる操作です。uipro init --ai claude --global はスキル一式を ~/.claude/skills/ へ配置し、複数リポジトリから Claude Code が参照できるようにする操作です。"
+              "a": "npm install -g ui-ux-pro-max-cli@2.15.0 は uipro コマンド本体を導入し、uipro init --ai claude --global はスキル一式を ~/.claude/skills/ui-ux-pro-max/ へ配置します。"
             },
             {
-              "q": "CLAUDE.md と競合させずに併用するにはどうすればよいですか？",
-              "a": "CLAUDE.md に矛盾する色やフォントを直接書かず、UI 作業時は design-system/<project-slug>/MASTER.md（および該当する pages/<page>.md）を参照するよう短い指針を 1 行添えてください。"
+              "q": "uipro init --ai claude の後に新しいセッションが必要な理由は？",
+              "a": "Claude Code はセッション起動時に .claude/skills/ と ~/.claude/skills/ を走査します。ルートディレクトリから再起動すると新規 SKILL.md が即座に認識されます。"
             },
             {
-              "q": "バージョンを固定したり安全にダウングレードできますか？",
-              "a": "可能です。npm view ui-ux-pro-max-cli versions --json で正確な npm バージョンを選んで導入し、ローカル編集をバックアップしてから uipro init --ai claude --force で更新します。"
+              "q": "特定バージョンの CLI に固定またはダウングレードするには？",
+              "a": "npm view ui-ux-pro-max-cli versions --json で版番号を確認して該当版を入れ、.claude/skills/ の独自編集を退避してから uipro init --ai claude --force を実行します。"
             }
-          ]
+          ],
+          "quickTitle": "Claude Code 向け CLI 2.15.0 クイック導入",
+          "layoutTitle": "Claude Code .claude/skills/ 構成と Quick Reference 同梱",
+          "layoutBody": "CLI 2.15.0 は Quick Reference 付録付きの SKILL.md を .claude/skills/ui-ux-pro-max/ に出力し、data/・scripts/search.py・6 つのサブスキルを配置します。通常プロンプト・CLAUDE.md・ローカル Skill の詳細な比較は下の解説記事をご覧ください。",
+          "persistTitle": "Claude Code API 監視ダークモード＆shadcn/ui コマンド",
+          "faqTitle": "Claude Code .claude/skills/＆自動起動の FAQ"
         }
       }
     }
@@ -2009,7 +1933,8 @@
     "close": "閉じる",
     "mode": {
       "light": "ライト",
-      "dark": "ダーク"
+      "dark": "ダーク",
+      "all": "すべてのモード"
     },
     "colors": "カラー:",
     "loadMore": "さらに読み込む",
@@ -2025,7 +1950,56 @@
       "オープンソース",
       "Claude Code 対応",
       "非公式多言語翻訳"
-    ]
+    ],
+    "colorRoles": {
+      "primary": "プライマリ",
+      "secondary": "セカンダリ",
+      "cta": "CTA"
+    },
+    "categories": {
+      "all": "すべて",
+      "saas": "SaaS",
+      "aiChatbot": "AI・チャットボット",
+      "ecommerce": "EC・小売",
+      "fintechCrypto": "フィンテック・暗号資産",
+      "healthcare": "医療・ヘルスケア",
+      "creative": "クリエイティブ",
+      "education": "教育・学習",
+      "realEstate": "不動産",
+      "gaming": "ゲーム",
+      "foodRestaurant": "飲食・レストラン",
+      "fitness": "フィットネス",
+      "travel": "旅行・観光",
+      "nftWeb3": "NFT・Web3",
+      "beautySpa": "美容・スパ",
+      "developerTools": "開発者ツール",
+      "entertainment": "エンタメ",
+      "legal": "法律・法務",
+      "events": "イベント・ウェディング",
+      "petServices": "ペットサービス",
+      "other": "その他"
+    },
+    "usageGuide": {
+      "title": "39 件の外部デモの使い方",
+      "lead": "各カードは上流プロジェクトの外部デモへつながっています。正確な照合のため、デモ名とプロンプトは英語のまま残しています。",
+      "items": [
+        {
+          "title": "まず業界とライト／ダークで絞る",
+          "body": "近い分野の画面を並べると、余白の広さやアクセント色の比率がつかみやすくなります。"
+        },
+        {
+          "title": "3 色パレットと元プロンプトを見る",
+          "body": "色丸にカーソルを乗せると HEX 値が出ます。「プロンプトを表示」で元の書き方も確認できます。"
+        },
+        {
+          "title": "自分の MASTER.md を作る",
+          "body": "デモの HTML をそのまま流用せず、方向が決まったら --design-system --persist で自リポジトリ用の MASTER.md を生成します。"
+        }
+      ],
+      "dsgLink": "デザインシステム生成器を見る",
+      "cliLink": "CLI 2.15.0 を入れる",
+      "tutorialsLink": "5 ステップチュートリアル"
+    }
   },
   "feedback": {
     "title": "このページは役に立ちましたか?",
@@ -2102,7 +2076,43 @@
     "metaTitle": "実践チュートリアル：ステップ形式で UI を構築",
     "metaDescription": "UI UX Pro Max Skill で実務レベルの UI を作るステップガイド：5 ステップの SaaS LP 構築、配色選定、プロンプト反復改善、公開前チェックリスト。",
     "stepsOverviewTitle": "含まれる実践ステップ",
-    "viewSeries": "シリーズ全体を見る"
+    "viewSeries": "シリーズ全体を見る",
+    "hub": {
+      "eyebrow": "手順付きチュートリアル",
+      "intro": "公開できるページを最初から組み上げます。先にスタイルと配色を決め、最初のプロンプトを書き、1 か所ずつ直して実ブラウザで確認します。",
+      "totalReadTime": "合計 約 {n} 分",
+      "startStepOne": "ステップ 01 へ",
+      "outcomesTitle": "5 ステップでやること",
+      "outcomes": [
+        "コードを書く前にスタイル・配色・フォントを決める",
+        "曖昧な言葉を避けて最初の Hero プロンプトを書く",
+        "全体を作り直さず、ずれた 1 か所だけピンポイントで直す",
+        "架空の数字や飾りカードをやめて実データの図表を使う",
+        "公開前にコントラスト、375px 幅、キーボード操作を確認する"
+      ],
+      "prepTitle": "始める前に用意するもの",
+      "prepSubtitle": "ローカルで Skill が動くこと、各ステップのあとに実ブラウザで見た目を確認することを前提にしています。",
+      "cards": [
+        {
+          "kind": "install",
+          "title": "1. CLI 2.15.0 と Python 3 を用意する",
+          "body": "お使いのツール（Claude Code・Cursor・Codex・Antigravity・Windsurf 等）向けに初期化しておきます。",
+          "cta": "導入手順を見る"
+        },
+        {
+          "kind": "method",
+          "title": "2. 6 段階プロンプトチェックリストを手元に置く",
+          "body": "自分の案件へ応用するときに制約の抜け漏れを防げます。",
+          "cta": "チェックリストを見る"
+        },
+        {
+          "kind": "examples",
+          "title": "3. 39 件の外部デモをざっと眺める",
+          "body": "業界とライト／ダークで絞り込むと、余白やアクセント色の加減がつかみやすくなります。",
+          "cta": "デモ一覧を見る"
+        }
+      ]
+    }
   },
   "provenance": {
     "identity": "当サイトは UI UX Pro Max Skill の非公式多言語翻訳サイトです。文書の翻訳・整理を行い、スキル、CLI、データセットは原作者が管理します。原プロジェクトとは無関係で、公式の承認を受けていません。",

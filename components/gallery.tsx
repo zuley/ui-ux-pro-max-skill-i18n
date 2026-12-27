@@ -15,6 +15,30 @@ const PromptModal = dynamic(() =>
   import('@/components/prompt-modal').then((module) => module.PromptModal)
 );
 
+const CATEGORY_KEY_MAP: Record<string, string> = {
+  All: 'all',
+  SaaS: 'saas',
+  'AI/Chatbot': 'aiChatbot',
+  'E-commerce': 'ecommerce',
+  'Fintech/Crypto': 'fintechCrypto',
+  Healthcare: 'healthcare',
+  Creative: 'creative',
+  Education: 'education',
+  'Real Estate': 'realEstate',
+  Gaming: 'gaming',
+  'Food & Restaurant': 'foodRestaurant',
+  Fitness: 'fitness',
+  Travel: 'travel',
+  'NFT/Web3': 'nftWeb3',
+  'Beauty/Spa': 'beautySpa',
+  'Developer Tools': 'developerTools',
+  Entertainment: 'entertainment',
+  Legal: 'legal',
+  Events: 'events',
+  'Pet Services': 'petServices',
+  Other: 'other',
+};
+
 export function Gallery({
   demos,
   preview = false,
@@ -31,6 +55,17 @@ export function Gallery({
   const [query, setQuery] = useState('');
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState<{ title: string; content: string } | null>(null);
+
+  const getCategoryLabel = (cat: string) => {
+    const key = CATEGORY_KEY_MAP[cat];
+    return key ? t(`categories.${key}`) : cat;
+  };
+
+  const getModeLabel = (mode: 'All Modes' | 'Light' | 'Dark') => {
+    if (mode === 'All Modes') return t('mode.all');
+    if (mode === 'Light') return t('mode.light');
+    return t('mode.dark');
+  };
 
   const categories = useMemo(() => {
     const list: string[] = ['All'];
@@ -50,15 +85,18 @@ export function Gallery({
         activeMode === 'All Modes' ||
         (activeMode === 'Light' && demo.mode === 'light') ||
         (activeMode === 'Dark' && demo.mode === 'dark');
+      const catKey = CATEGORY_KEY_MAP[demo.category];
+      const localizedCat = (catKey ? t(`categories.${catKey}`) : demo.category).toLowerCase();
       const queryMatch =
         !q ||
         demo.name.toLowerCase().includes(q) ||
         demo.category.toLowerCase().includes(q) ||
+        localizedCat.includes(q) ||
         demo.style.toLowerCase().includes(q) ||
         demo.prompt.toLowerCase().includes(q);
       return categoryMatch && modeMatch && queryMatch;
     });
-  }, [activeCategory, activeMode, demos, query]);
+  }, [activeCategory, activeMode, demos, query, t]);
 
   const shown = preview ? demos.slice(0, 6) : filtered;
 
@@ -145,7 +183,7 @@ export function Gallery({
                     : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
               >
-                {cat}
+                {getCategoryLabel(cat)}
               </button>
             ))}
           </div>
@@ -166,7 +204,7 @@ export function Gallery({
                     : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
               >
-                {mode}
+                {getModeLabel(mode)}
               </button>
             ))}
           </div>
@@ -208,7 +246,7 @@ export function Gallery({
             <div className="p-5">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-medium text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded">
-                  {demo.category}
+                  {getCategoryLabel(demo.category)}
                 </span>
               </div>
 
@@ -218,9 +256,9 @@ export function Gallery({
 
               <div className="flex items-center gap-2 mb-4 text-xs text-gray-500 dark:text-gray-400">
                 <span className="font-medium">{t('colors')}</span>
-                <ColorDot name="Primary" hex={demo.primary_color} />
-                <ColorDot name="Secondary" hex={demo.secondary_color} />
-                <ColorDot name="CTA" hex={demo.cta_color} />
+                <ColorDot name={t('colorRoles.primary')} hex={demo.primary_color} />
+                <ColorDot name={t('colorRoles.secondary')} hex={demo.secondary_color} />
+                <ColorDot name={t('colorRoles.cta')} hex={demo.cta_color} />
               </div>
 
               <div className="flex gap-2">

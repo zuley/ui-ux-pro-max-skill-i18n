@@ -1064,97 +1064,76 @@
     },
     "guides": {
       "ui": {
-        "quickBoxEyebrow": "10-second setup summary",
-        "quickBoxTitle": "Install commands, trigger syntax, and folder location",
         "cliTargetLabel": "CLI target",
         "triggerFieldLabel": "Invocation syntax",
-        "directoryFieldLabel": "Skill directory",
-        "tocQuickInstall": "Quick Install",
-        "tocPrereq": "Prerequisites",
-        "tocCliSetup": "Global, Update & Uninstall",
-        "tocManualVerify": "Offline Copy & Self-Check",
-        "tocInvocation": "Invocation & Prompts",
-        "tocWorkflow": "Workflow Best Practices",
-        "tocFaq": "Troubleshooting FAQ",
-        "tocOtherAssistants": "Other AI Assistants",
-        "prereqTitle": "Prerequisites & runtime check",
-        "prereqCodeTitle": "Verify Node.js (for CLI) and Python 3 (for skill runtime)",
-        "cliSetupTitle": "Global install, updates, and cleanup",
-        "cliProjectCodeTitle": "Project-local CLI install",
-        "cliLifecycleCodeTitle": "Global scope, update, and uninstall commands",
-        "manualPrepCodeTitle": "Generate files on a preparation machine (pinned package)",
-        "manualVerifyCodeTitle": "Verify the local Python search engine",
-        "promptBlockLabel": "Copyable prompt",
-        "persistWorkflowTitle": "Persist a project MASTER.md and run separate stack search",
-        "persistCodeTitle": "Design system persistence & stack query commands",
-        "faqTitle": "Troubleshooting & FAQ",
-        "otherAssistantsTitle": "Setup guides for other AI assistants",
-        "otherAssistantsLead": "Switch assistants or configure a multi-tool team repository using the exact CLI target for each platform.",
-        "relatedLinksTitle": "Related documentation & guides",
-        "allAssistantsCta": "All 20 CLI Targets",
+        "directoryFieldLabel": "Generated entry",
+        "globalPathLabel": "Global (--global)",
+        "tocQuickInstall": "Install",
+        "tocLayoutVerify": "Files & Verify",
+        "tocInvocation": "Prompts",
+        "tocWorkflow": "Tips",
+        "tocFaq": "FAQ",
+        "cliProjectCodeTitle": "CLI 2.15.0 install",
+        "verifyCodeTitle": "Local Python 3 search check",
+        "promptBlockLabel": "Prompt",
+        "cliReferenceNotePrefix": "Need offline copy steps, Windows Python notes, update/uninstall commands, or all 20 targets? See the",
+        "cliReferenceLinkLabel": "full CLI installation guide",
+        "cliReferenceNoteSuffix": ".",
+        "relatedLinksTitle": "Next steps",
         "dsgCta": "Design System Generator",
         "examplesCta": "Browse 39+ Live Demos",
         "antiSlopCta": "Anti-AI Slop Prompts",
-        "claudeBlogCta": "Claude Code Skills Deep Dive"
+        "claudeBlogCta": "Claude Code workflow guide"
       },
       "items": {
         "cursor": {
           "h1": "Install UI UX Pro Max Skill in Cursor",
-          "lead": "Step-by-step setup for Cursor using uipro init --ai cursor, .cursor/skills/ui-ux-pro-max/ directory verification, /ui-ux-pro-max slash commands, and .cursor/rules/ coexistence.",
+          "lead": "Install UI UX Pro Max Skill in Cursor with uipro init --ai cursor, check .cursor/skills/ui-ux-pro-max/, invoke /ui-ux-pro-max, and keep .cursor/rules/ from clashing.",
           "metaTitle": "Install UI UX Pro Max Skill in Cursor: Setup & Slash Commands",
           "metaDescription": "Install UI UX Pro Max Skill in Cursor with uipro init --ai cursor. Verify .cursor/skills/ui-ux-pro-max/, use /ui-ux-pro-max, and fix detection.",
           "triggerLabel": "/ui-ux-pro-max <prompt>",
           "directoryLabel": ".cursor/skills/ui-ux-pro-max/",
-          "quickSummary": "Run the pinned CLI from your repository root to scaffold .cursor/skills/ui-ux-pro-max/, reload Cursor if it was already open, then invoke /ui-ux-pro-max inside Chat or Agent mode.",
-          "prereqBody": "Cursor executes the bundled search script with Python 3 when generating design systems. Node.js is only required to run ui-ux-pro-max-cli on the machine where you initialize or update the skill; once files are in .cursor/skills/ui-ux-pro-max/, only Python 3 is needed at prompt time.",
-          "installNotes": "Use project-local installation when a team shares a repository so every teammate gets the same [[styles]] UI styles and [[palettes]] palettes. Add --global when you want the skill available across personal Cursor workspaces. In CLI 2.15.0, uipro update checks GitHub releases and prompts you to run uipro init --ai cursor --force when upgrading versions; uninstalling removes skill files while keeping your design-system/<project-slug>/ folder.",
-          "manualTitle": "Offline copy & local Python self-check for Cursor",
-          "manualBody": "Behind a restricted corporate network or in a repo that forbids global npm tools, generate the Cursor skill in an empty temp directory on a preparation machine with the pinned package, then transfer it intact.",
-          "manualCopyStep": "Copy the full .cursor/skills/ui-ux-pro-max/ directory—including SKILL.md, data/, and scripts/—into the same relative path at your destination repository root, preserving hidden dotfiles. Back up any edited catalog files before replacing.",
+          "quickSummary": "Run the command at your repo root to create .cursor/skills/ui-ux-pro-max/. If Cursor is already open, reload the window, then start UI requests with /ui-ux-pro-max.",
           "verifyCode": "python3 .cursor/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "A clean JSON or tabular match proves Python 3 and the copied data/ and scripts/ assets work. It does not by itself prove Cursor has indexed the slash command—open the same root folder in Cursor and test /ui-ux-pro-max.",
+          "verifyNote": "If you see ranked guidelines, Python 3 can read .cursor/skills/ui-ux-pro-max/data/. Next, open the same repo root in Cursor and type /ui-ux-pro-max to confirm Cursor indexed it.",
           "invocationTitle": "Using /ui-ux-pro-max in Cursor Chat & Agent mode",
-          "invocationLead": "Cursor triggers the skill explicitly via the /ui-ux-pro-max slash command. Supply product domain, page surface, style direction, and tech stack constraints in the first turn so the reasoning engine filters anti-patterns accurately.",
+          "invocationLead": "Cursor does not auto-trigger the skill. Start the message with /ui-ux-pro-max and name the product, page type, style, and framework up front.",
           "invocationCalloutTitle": "Slash command vs plain chat in Cursor",
-          "invocationCalloutBody": "Unlike Claude Code (which activates automatically), start your Cursor UI request with /ui-ux-pro-max so the editor loads SKILL.md and runs the local search workflow before editing components.",
+          "invocationCalloutBody": "Start your UI prompt with /ui-ux-pro-max so Cursor reads SKILL.md and runs the local search before editing files.",
           "prompts": [
             {
               "title": "1. New SaaS landing page in Next.js + Tailwind",
-              "scenario": "Use in Cursor Agent mode when starting a marketing page from scratch and you want layout order, typography, and contrast rules before scaffolding components.",
+              "scenario": "Good in Cursor Agent mode when starting from an empty page and you want layout order and contrast locked down first.",
               "prompt": "/ui-ux-pro-max Build a B2B developer-analytics SaaS landing page in Next.js + Tailwind CSS. Clean editorial dark mode, pricing above the fold, WCAG AA contrast, zero neon gradients or decorative emojis.",
-              "tip": "Ask Cursor to summarize the chosen palette, font pairing, and anti-patterns before editing app/page.tsx so you can approve visual direction in one step."
+              "tip": "Ask Cursor to print the chosen palette, fonts, and ban list before touching app/page.tsx."
             },
             {
               "title": "2. Data-dense dashboard with shadcn/ui constraints",
-              "scenario": "Use when building internal admin or fintech screens where default AI cards waste screen height and hide table actions.",
+              "scenario": "Useful for admin or fintech screens where default AI cards waste space and bury table actions.",
               "prompt": "/ui-ux-pro-max Design a B2B fintech reconciliation dashboard using Next.js + shadcn/ui. High information density, sticky filter bar, tabular numerals, colorblind-safe chart palette, and skeleton loading states.",
               "tip": "In CLI 2.15.0, --design-system does not combine with --stack in a single command. Run search.py --stack shadcn separately and paste or reference both outputs in Cursor."
             },
             {
               "title": "3. Existing codebase refresh with persistent MASTER.md",
-              "scenario": "Use on an active Cursor project where you want consistent tokens across multiple PRs instead of re-rolling styles every chat.",
+              "scenario": "Use on an existing repo when you want later PRs to match the same tokens instead of rolling new styles each chat.",
               "prompt": "/ui-ux-pro-max First inspect tailwind.config and globals.css, then read design-system/acme/MASTER.md and design-system/acme/pages/pricing.md. Refactor only the pricing cards and billing toggle to match those tokens without breaking dark mode.",
-              "tip": "Persisting design-system/<project-slug>/MASTER.md via --persist keeps future Cursor Agent sessions anchored to one visual contract."
+              "tip": "Save design-system/<project-slug>/MASTER.md with --persist and mention it in later Agent threads."
             }
           ],
-          "workflowTitle": "Cursor workflow tips & .cursor/rules/ coexistence",
-          "workflowLead": "Cursor projects often already contain .cursor/rules/ files or legacy .cursorrules. Separating engineering rules from visual design tokens prevents contradictory instructions.",
+          "workflowTitle": "Using it alongside .cursor/rules/",
+          "workflowLead": "Most Cursor repos already have .cursor/rules/ or an old .cursorrules file. Keep code rules and visual tokens in separate files so they do not contradict each other.",
           "workflowTips": [
             {
-              "title": "Keep .cursor/rules/ focused on code architecture",
-              "body": "Use .cursor/rules/ for TypeScript conventions, folder boundaries, and testing rules. Let .cursor/skills/ui-ux-pro-max/ and your persisted design-system/<project-slug>/MASTER.md own color tokens, typography scale, and UX checklists so rules never fight each other."
+              "title": "Keep colors out of .cursor/rules/",
+              "body": "Use .cursor/rules/ for TypeScript rules, folder boundaries, and tests. Leave colors, fonts, and UX checks to .cursor/skills/ui-ux-pro-max/ and design-system/<project-slug>/MASTER.md."
             },
             {
-              "title": "Reference MASTER.md explicitly in Composer threads",
-              "body": "Saving design-system/<project-slug>/MASTER.md does not guarantee every Cursor thread reads it automatically. Mention @design-system/<project-slug>/MASTER.md (and any page override under pages/) at the start of UI-heavy tasks."
+              "title": "Tag @MASTER.md in Composer threads",
+              "body": "Saving design-system/<project-slug>/MASTER.md on disk does not force Cursor to read it every chat. Tag @design-system/<project-slug>/MASTER.md (and any page override) when starting a UI task."
             },
             {
-              "title": "Split --design-system and --stack queries",
-              "body": "In CLI 2.15.0, the --design-system branch takes precedence over --stack. Generate your visual system first, then run python3 .cursor/skills/ui-ux-pro-max/scripts/search.py with --stack react, --stack nextjs, or --stack shadcn to pull framework rules."
-            },
-            {
-              "title": "Reload window after first init or major upgrade",
-              "body": "If you ran uipro init --ai cursor while Cursor was already open, run Developer: Reload Window so Cursor re-scans .cursor/skills/ and registers /ui-ux-pro-max in the slash palette."
+              "title": "Reload Cursor after init or upgrade",
+              "body": "If Cursor was open when you ran uipro init --ai cursor, run Developer: Reload Window so it picks up /ui-ux-pro-max."
             }
           ],
           "faq": [
@@ -1169,70 +1148,62 @@
             {
               "q": "Should I commit .cursor/skills/ui-ux-pro-max/ to Git?",
               "a": "Commit it if your team wants identical UI guidelines across machines without requiring everyone to run npm install -g. If teammates prefer managing skills individually via --global, add .cursor/skills/ui-ux-pro-max/ to .gitignore while still committing design-system/<project-slug>/MASTER.md."
-            },
-            {
-              "q": "Will uipro update --ai cursor overwrite my project's MASTER.md?",
-              "a": "No. uipro update and uipro uninstall target the skill installation under .cursor/skills/ui-ux-pro-max/. Your design-system/<project-slug>/MASTER.md and page override files remain untouched unless you overwrite them yourself."
             }
-          ]
+          ],
+          "quickTitle": "Quick Cursor setup via CLI 2.15.0",
+          "layoutTitle": "Cursor .cursor/skills/ layout & search.py self-check",
+          "layoutBody": "uipro init --ai cursor writes SKILL.md (frontmatter name: ui-ux-pro-max), the CSV data, and scripts/search.py under .cursor/skills/ui-ux-pro-max/. It also copies six companion sub-skills (banner-design, brand, design, design-system, slides, ui-styling) into .cursor/skills/.",
+          "persistTitle": "Cursor Next.js + pricing override workflow commands",
+          "faqTitle": "Cursor setup & .cursor/rules/ FAQ"
         },
         "codex": {
           "h1": "Install UI UX Pro Max Skill for Codex CLI",
-          "lead": "Exact CLI 2.15.0 installation for OpenAI Codex CLI using uipro init --ai codex, .agents/skills/ui-ux-pro-max/ layout, the $ui-ux-pro-max trigger prefix, and AGENTS.md workflows.",
+          "lead": "Install UI UX Pro Max Skill for Codex CLI with uipro init --ai codex, verify .agents/skills/ui-ux-pro-max/, trigger with $ui-ux-pro-max, and wire it into AGENTS.md.",
           "metaTitle": "UI UX Pro Max Skill for Codex CLI: Install & $ui-ux-pro-max",
           "metaDescription": "Set up UI UX Pro Max Skill in Codex CLI with uipro init --ai codex. Verify .agents/skills/ui-ux-pro-max/, invoke with $ui-ux-pro-max, and fix shell issues.",
           "triggerLabel": "$ui-ux-pro-max <prompt>",
           "directoryLabel": ".agents/skills/ui-ux-pro-max/",
-          "quickSummary": "Initialize .agents/skills/ui-ux-pro-max/ from your workspace root with uipro init --ai codex, verify Python 3 in the same shell, and invoke the skill with the $ui-ux-pro-max prefix.",
-          "prereqBody": "Codex CLI runs inside your terminal environment, so whatever shell launches codex must also resolve python3 on PATH. Node.js is only needed to install or refresh templates with ui-ux-pro-max-cli.",
-          "installNotes": "Project-local installation writes into .agents/skills/ui-ux-pro-max/ inside the current Git repo; add --global to share the skill across projects on the same machine. Note that Codex and Antigravity both use the .agents/skills/ convention—review local customizations before running uipro init --ai codex --force.",
-          "manualTitle": "Offline transfer & shell self-check for Codex CLI",
-          "manualBody": "If your build box or remote SSH server has Python 3 but cannot access npm directly, prepare the skill bundle locally with the pinned CLI version and sync the hidden .agents directory over SSH or Git.",
-          "manualCopyStep": "Transfer the entire .agents/skills/ui-ux-pro-max/ folder (including SKILL.md, data/, and scripts/) to the destination repository root at the exact same relative path. Include dotfiles when archiving or rsyncing.",
+          "quickSummary": "Run uipro init --ai codex at your repo root, check that python3 works in the same shell, and start UI prompts with $ui-ux-pro-max.",
           "verifyCode": "python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Run this check in the same shell profile where you run Codex CLI. If python3 works here but fails inside Codex, check your shell PATH or virtual environment activation.",
-          "invocationTitle": "Invoking $ui-ux-pro-max in Codex CLI (Not Slash!)",
-          "invocationLead": "The single most common mistake in Codex CLI is typing /ui-ux-pro-max like Cursor or Windsurf. Codex CLI explicitly invokes installed skills with a dollar sign prefix: $ui-ux-pro-max.",
+          "verifyNote": "Run this in the exact shell you use to start codex. If it works in your normal terminal but fails inside Codex, check your shell PATH or sandbox settings.",
+          "invocationTitle": "Call $ui-ux-pro-max in Codex CLI (not /)",
+          "invocationLead": "The usual mistake in Codex CLI is typing /ui-ux-pro-max like Cursor or Windsurf. Codex uses a dollar sign: $ui-ux-pro-max.",
           "invocationCalloutTitle": "Always use the $ prefix in Codex CLI",
-          "invocationCalloutBody": "Start your Codex prompt with $ui-ux-pro-max followed by product domain, target screen, style cues, and stack constraints. Typing /ui-ux-pro-max will be parsed as a CLI command rather than a skill.",
+          "invocationCalloutBody": "Start with $ui-ux-pro-max, then add your product, screen, style, and stack. Typing /ui-ux-pro-max gets read as a CLI slash command instead.",
           "prompts": [
             {
               "title": "1. Generate a persisted design system before coding",
-              "scenario": "Ideal for terminal-driven Codex sessions where you want deterministic tokens written to disk before Codex edits multiple React or Next.js files.",
+              "scenario": "Use when you want tokens saved to disk and checked in Git before Codex touches multiple React or Next.js files.",
               "prompt": "$ui-ux-pro-max Generate and persist a design system for a developer CLI documentation site (project slug: devcli) using --persist. Keep typography crisp with monospace code blocks, restrained neutral surface tokens, and WCAG AA contrast.",
               "tip": "Once design-system/devcli/MASTER.md is written, review the diff in Git before asking Codex to refactor layouts."
             },
             {
               "title": "2. High-contrast checkout flow for mobile web",
-              "scenario": "Use when asking Codex to build focused conversion screens with strict layout and accessibility guardrails.",
+              "scenario": "Useful for mobile checkout screens where touch targets and validation errors are easy to get wrong.",
               "prompt": "$ui-ux-pro-max Build a 3-step mobile checkout flow in React + Tailwind CSS. Flat 2.0 hierarchy, sticky order total bar, 44px+ touch targets, no auto-rotating promos, and accessible form validation states.",
               "tip": "Pair the prompt with a separate --stack react or --stack html-tailwind search so framework-specific accessibility details stay grounded."
             },
             {
               "title": "3. Page-level override on an existing repo",
-              "scenario": "Use when shipping a new pricing or settings view inside an established codebase without drifting from existing brand tokens.",
+              "scenario": "Use when adding a pricing or settings view to an existing codebase without drifting from current CSS variables.",
               "prompt": "$ui-ux-pro-max Read design-system/acme/MASTER.md and design-system/acme/pages/pricing.md, then implement the pricing comparison table and billing toggle while keeping our existing Tailwind CSS variables intact.",
               "tip": "Explicitly point Codex at both MASTER.md and the page override file; saving files under design-system/ does not force automatic loading."
             }
           ],
-          "workflowTitle": "Codex CLI workflow tips & AGENTS.md coordination",
-          "workflowLead": "Terminal-first workflows shine when skill discovery, shell permissions, and repository instructions stay modular and inspectable.",
+          "workflowTitle": "Codex CLI tips and AGENTS.md",
+          "workflowLead": "Point AGENTS.md at your saved MASTER.md file instead of stuffing color tokens into AGENTS.md itself.",
           "workflowTips": [
             {
-              "title": "Document your MASTER.md pointer in AGENTS.md",
-              "body": "Keep AGENTS.md focused on repository commands, build gates, and where your persisted design-system/<project-slug>/MASTER.md lives. That gives every fresh Codex CLI session a reliable starting checklist without bloating AGENTS.md with raw CSS tokens."
+              "title": "Point AGENTS.md at MASTER.md",
+              "body": "Keep build commands and test rules in AGENTS.md, then add one line pointing to design-system/<project-slug>/MASTER.md for UI work."
             },
             {
-              "title": "Shared .agents/skills/ path with Antigravity",
-              "body": "In CLI 2.15.0, both Codex CLI and Antigravity install to .agents/skills/ui-ux-pro-max/. Teams using both tools in one repository share one clean folder—just remember Codex triggers with $ui-ux-pro-max while Antigravity uses /ui-ux-pro-max."
+              "title": "Same .agents/skills/ folder as Antigravity",
+              "body": "CLI 2.15.0 puts both Codex and Antigravity in .agents/skills/ui-ux-pro-max/. Teams using both share one folder: use $ui-ux-pro-max in Codex and /ui-ux-pro-max in Antigravity."
             },
             {
-              "title": "Run stack searches explicitly in your terminal",
-              "body": "Because --design-system takes precedence over --stack in CLI 2.15.0, run python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"tables forms\" --stack nextjs as a second command and feed both outputs into your Codex task."
-            },
-            {
-              "title": "Verify sandbox & Python PATH before long runs",
-              "body": "If Codex runs in a restricted shell or container, confirm python3 --version succeeds inside that environment and that you launched Codex from the same directory containing .agents/skills/ui-ux-pro-max/."
+              "title": "Check python3 inside restricted shells",
+              "body": "If Codex runs in a container or sandboxed shell, check python3 --version inside that shell and launch codex from the folder holding .agents/skills/."
             }
           ],
           "faq": [
@@ -1247,70 +1218,62 @@
             {
               "q": "I already installed for Antigravity—do I need to reinstall for Codex?",
               "a": "Both targets share .agents/skills/ui-ux-pro-max/ in CLI 2.15.0. If that folder already contains SKILL.md, data/, and scripts/ from the same CLI version, verify search.py and test $ui-ux-pro-max directly; back up edits before running --force."
-            },
-            {
-              "q": "Can Codex use the skill offline on an air-gapped machine?",
-              "a": "Yes for local search execution. CLI 2.15.0 installs from bundled templates by default, and search.py runs locally with Python 3. You only need network access to fetch the npm package or run remote release checks."
             }
-          ]
+          ],
+          "quickTitle": "Quick Codex CLI setup via CLI 2.15.0",
+          "layoutTitle": "Codex .agents/skills/ layout & Quick Reference bundle",
+          "layoutBody": "CLI 2.15.0 builds a Quick Reference section straight into Codex’s .agents/skills/ui-ux-pro-max/SKILL.md. If a repo already has .agents/, uipro auto-detection picks codex ahead of antigravity.",
+          "persistTitle": "Codex CLI terminal search & React stack commands",
+          "faqTitle": "Codex CLI $ui-ux-pro-max & .agents/ FAQ"
         },
         "antigravity": {
           "h1": "Install UI UX Pro Max Skill in Antigravity",
-          "lead": "Dedicated Antigravity setup guide for CLI 2.15.0: uipro init --ai antigravity, .agents/skills/ui-ux-pro-max/ verification, /ui-ux-pro-max commands, and multi-task MASTER.md workflows.",
+          "lead": "Install UI UX Pro Max Skill in Antigravity with uipro init --ai antigravity, check .agents/skills/ui-ux-pro-max/, and trigger /ui-ux-pro-max.",
           "metaTitle": "Install UI UX Pro Max Skill in Antigravity: .agents/skills Guide",
           "metaDescription": "Install UI UX Pro Max Skill in Antigravity via uipro init --ai antigravity. Set up .agents/skills/ui-ux-pro-max/, run /ui-ux-pro-max, and fix issues.",
           "triggerLabel": "/ui-ux-pro-max <prompt>",
           "directoryLabel": ".agents/skills/ui-ux-pro-max/",
-          "quickSummary": "Run uipro init --ai antigravity in your workspace root (or add --global across workspaces), confirm .agents/skills/ui-ux-pro-max/ is present, and invoke /ui-ux-pro-max in Antigravity.",
-          "prereqBody": "Antigravity reads SKILL.md and executes the bundled Python 3 search script locally at request time. Check node -v for running ui-ux-pro-max-cli and python3 --version so the catalog query engine can run without errors.",
-          "installNotes": "Choose project-local uipro init --ai antigravity when you want predictable UI standards pinned per repository, or pass --global to make the skill available across all Antigravity workspaces. When upgrading CLI versions, run uipro update --ai antigravity followed by uipro init --ai antigravity --force after reviewing any local edits.",
-          "manualTitle": "Manual transfer & self-check for Antigravity workspaces",
-          "manualBody": "When setting up an isolated Antigravity workspace without direct npm access, generate .agents/skills/ui-ux-pro-max/ in a temporary folder on a machine with npm and copy the generated tree over.",
-          "manualCopyStep": "Copy the full .agents/skills/ui-ux-pro-max/ directory—including SKILL.md, data/, and scripts/—into the root of your Antigravity workspace, preserving hidden folders.",
+          "quickSummary": "Run uipro init --ai antigravity at your workspace root (or add --global), check that .agents/skills/ui-ux-pro-max/ exists, then call /ui-ux-pro-max.",
           "verifyCode": "python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Seeing ranked accessibility guidelines confirms Python 3 and the bundled CSV datasets work. Next, reopen or refresh your Antigravity workspace so it picks up the new .agents/skills/ directory.",
+          "verifyNote": "If search.py returns guidelines, the local CSV files work. Refresh the Antigravity workspace afterward (if you are in a fresh Git worktree, make sure untracked .agents/ files are present or installed globally).",
           "invocationTitle": "Invoking /ui-ux-pro-max in Antigravity",
-          "invocationLead": "In Antigravity, trigger the skill explicitly with the /ui-ux-pro-max slash command. Give the agent clear product type, target surface, visual mood, and framework constraints so it selects the right industry rules on the first pass.",
+          "invocationLead": "Trigger the skill in Antigravity with /ui-ux-pro-max. State the product domain, screen, style, and stack in the first message.",
           "invocationCalloutTitle": "Same .agents/skills/ path as Codex, different trigger prefix",
-          "invocationCalloutBody": "Both Antigravity and Codex store files in .agents/skills/ui-ux-pro-max/, but Antigravity uses /ui-ux-pro-max while Codex uses $ui-ux-pro-max. Always use the slash command inside Antigravity.",
+          "invocationCalloutBody": "Antigravity and Codex share .agents/skills/ui-ux-pro-max/, but Antigravity uses /ui-ux-pro-max while Codex uses $ui-ux-pro-max.",
           "prompts": [
             {
               "title": "1. Multi-section product landing page with dark & light parity",
-              "scenario": "Use when delegating a full landing page build in Antigravity and you want cohesive tokens before any files are generated.",
+              "scenario": "Use when building a full landing page in Antigravity and you want tokens set before files are created.",
               "prompt": "/ui-ux-pro-max Design and build an AI observability SaaS landing page in Next.js + Tailwind CSS. Crisp bento grid for capabilities, clear pricing comparison, verified light and dark mode contrast, and prefers-reduced-motion support.",
               "tip": "Instruct Antigravity to persist design-system/<project-slug>/MASTER.md first so follow-up subtasks inherit identical typography and spacing."
             },
             {
               "title": "2. Healthcare or regulated-industry portal",
-              "scenario": "Use when industry anti-patterns (such as red-green status confusion or low contrast) matter as much as aesthetics.",
+              "scenario": "Useful for healthcare or regulated apps where contrast and colorblind-safe status colors matter.",
               "prompt": "/ui-ux-pro-max Build a patient appointment and records portal in React + shadcn/ui. Calming muted teal palette, generous line-height, 44px+ touch targets, WCAG AA/AAA text contrast, and clear error states without alarmist red chrome.",
               "tip": "Follow up with a separate --stack shadcn search so Antigravity combines industry reasoning with component-library implementation rules."
             },
             {
               "title": "3. Multi-agent or long-session UI consistency",
-              "scenario": "Use when splitting pages across separate Antigravity tasks or worktrees so every screen shares one design language.",
+              "scenario": "Use when splitting pages across worktrees or separate tasks so every screen uses the same tokens.",
               "prompt": "/ui-ux-pro-max Read design-system/acme/MASTER.md and design-system/acme/pages/settings.md before editing. Build the workspace settings and billing views strictly from those tokens and run our lint/build checks afterward.",
               "tip": "Naming MASTER.md and page override files explicitly ensures subagents or new conversations apply the exact saved rules."
             }
           ],
-          "workflowTitle": "Antigravity workflow tips & workspace hygiene",
-          "workflowLead": "Antigravity excels at multi-step planning and multi-file edits—giving it a persisted design contract up front eliminates visual drift across iterations.",
+          "workflowTitle": "Antigravity workspaces and Git worktrees",
+          "workflowLead": "Antigravity often edits a dozen files in one run. Saving and reviewing MASTER.md first saves you from reverting a huge diff later.",
           "workflowTips": [
             {
-              "title": "Project-local vs --global workspace scope",
-              "body": "Use --global when experimenting across personal projects. Switch to project-local .agents/skills/ui-ux-pro-max/ on team repos so every branch and worktree resolves the exact same skill revision."
+              "title": "Local folder vs --global",
+              "body": "Use --global for solo work across repos and fresh Git worktrees. Commit project-local .agents/skills/ui-ux-pro-max/ when teammates need the exact same revision."
             },
             {
-              "title": "Anchor multi-step plans on MASTER.md",
-              "body": "Before letting Antigravity scaffold 10+ components, generate design-system/<project-slug>/MASTER.md with --persist and inspect the color contrast, typography scale, and anti-pattern list first."
+              "title": "Review MASTER.md before big edits",
+              "body": "Generate design-system/<project-slug>/MASTER.md with --persist and check the colors and fonts before letting Antigravity scaffold ten components."
             },
             {
-              "title": "Combine --design-system with a separate --stack pass",
-              "body": "In CLI 2.15.0, --design-system overrides --stack if combined in one CLI call. Run --design-system to establish the visual system, then run --stack nextjs or --stack vue separately for framework-level patterns."
-            },
-            {
-              "title": "Check workspace root after worktree or branch switches",
-              "body": "If you open a subfolder instead of the repository root—or switch into a fresh Git worktree where untracked .agents/ files were not committed—Antigravity will not see the project-local skill until you commit it or install --global."
+              "title": "Watch out for fresh Git worktrees",
+              "body": "If you open a subfolder or switch into a new worktree where untracked .agents/ files were not committed, Antigravity will not see the local skill unless you commit it or install --global."
             }
           ],
           "faq": [
@@ -1325,80 +1288,68 @@
             {
               "q": "Why do Antigravity and Codex share .agents/skills/ui-ux-pro-max/?",
               "a": "CLI 2.15.0 maps both platforms to the shared .agents/skills/ directory layout. You do not need duplicate copies, but remember to invoke with /ui-ux-pro-max in Antigravity and $ui-ux-pro-max in Codex."
-            },
-            {
-              "q": "How do I uninstall or reset the skill without losing my design tokens?",
-              "a": "Run uipro uninstall --ai antigravity (or add --global). This removes only the skill files while keeping your design-system/<project-slug>/MASTER.md and page override files safe."
             }
-          ]
+          ],
+          "quickTitle": "Quick Antigravity setup via CLI 2.15.0",
+          "layoutTitle": "Antigravity .agents/skills/ mapping & legacy .agent/ check",
+          "layoutBody": "CLI 2.15.0 maps --ai antigravity to its generic agent template and writes SKILL.md plus scripts/search.py under .agents/skills/ui-ux-pro-max/. Older .agent/ folders are still detected, while new installs go into .agents/skills/.",
+          "persistTitle": "Antigravity healthcare portal & shadcn/ui commands",
+          "faqTitle": "Antigravity workspace & Git worktree FAQ"
         },
         "windsurf": {
           "h1": "Install UI UX Pro Max Skill in Windsurf",
-          "lead": "Complete Windsurf installation and Cascade guide: uipro init --ai windsurf, .windsurf/skills/ui-ux-pro-max/ path checks, /ui-ux-pro-max prompts, and multi-file UI refactoring.",
+          "lead": "Install UI UX Pro Max Skill in Windsurf with uipro init --ai windsurf, check .windsurf/skills/ui-ux-pro-max/, and call /ui-ux-pro-max in Cascade.",
           "metaTitle": "Install UI UX Pro Max Skill in Windsurf: Setup & Cascade Prompts",
           "metaDescription": "Install UI UX Pro Max Skill in Windsurf via uipro init --ai windsurf. Set up .windsurf/skills/ui-ux-pro-max/, use Cascade /ui-ux-pro-max, and fix errors.",
           "triggerLabel": "/ui-ux-pro-max <prompt>",
           "directoryLabel": ".windsurf/skills/ui-ux-pro-max/",
-          "quickSummary": "Run uipro init --ai windsurf inside your project root to create .windsurf/skills/ui-ux-pro-max/, restart Windsurf if open, then call /ui-ux-pro-max inside Cascade.",
-          "prereqBody": "Windsurf runs the bundled Python 3 search script locally whenever the skill is invoked. Verify both node -v (for installing ui-ux-pro-max-cli) and python3 --version before opening Cascade.",
-          "installNotes": "Running uipro init --ai windsurf writes project-local skill assets under .windsurf/skills/ui-ux-pro-max/. Add --global if you want the skill available across Windsurf projects. Use uipro update --ai windsurf to check for new upstream releases and uipro init --ai windsurf --force to refresh bundled templates after backing up local edits.",
-          "manualTitle": "Manual setup & Python verification for Windsurf",
-          "manualBody": "In restricted environments where npm cannot run inside the target workspace, generate .windsurf/skills/ui-ux-pro-max/ on a preparation machine with the pinned package and copy it into your project.",
-          "manualCopyStep": "Transfer the entire .windsurf/skills/ui-ux-pro-max/ folder (SKILL.md, data/, and scripts/) to the matching relative path in your project root, ensuring hidden directories are included.",
+          "quickSummary": "Run uipro init --ai windsurf at your project root to create .windsurf/skills/ui-ux-pro-max/, restart Windsurf if open, then call /ui-ux-pro-max in Cascade.",
           "verifyCode": "python3 .windsurf/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "A clean match validates Python 3 and the copied CSV catalogs. To verify Windsurf integration itself, open the repository root in Windsurf and invoke /ui-ux-pro-max in Cascade.",
+          "verifyNote": "If search.py prints rules, the local data works. Open the exact root folder containing .windsurf/skills/ in Windsurf and run /ui-ux-pro-max in Cascade.",
           "invocationTitle": "Triggering /ui-ux-pro-max inside Windsurf Cascade",
-          "invocationLead": "Windsurf Cascade excels at coordinated multi-file edits. Prefix your UI task with /ui-ux-pro-max so Cascade consults the [[styles]] styles, [[palettes]] palettes, and [[ux]] UX rules before touching components.",
-          "invocationCalloutTitle": "Two-phase Cascade workflow prevents wide visual regressions",
-          "invocationCalloutBody": "Ask Cascade to output or persist your design-system/<project-slug>/MASTER.md first, inspect palette contrast and layout hierarchy, and only then approve multi-file component edits.",
+          "invocationLead": "Prefix Cascade UI tasks with /ui-ux-pro-max so it queries the [[styles]] styles, [[palettes]] palettes, and [[ux]] UX rules before editing multiple files.",
+          "invocationCalloutTitle": "Check MASTER.md before letting Cascade edit many files",
+          "invocationCalloutBody": "Have Cascade write design-system/<project-slug>/MASTER.md first. Check the palette and layout plan, then approve component edits.",
           "prompts": [
             {
               "title": "1. Multi-file SaaS marketing site with bento layout",
-              "scenario": "Use in Cascade when creating hero, feature grid, testimonials, and pricing components together.",
+              "scenario": "Use in Cascade when generating hero, features, testimonials, and pricing components together.",
               "prompt": "/ui-ux-pro-max Create a landing page for an AI workflow automation SaaS in Next.js + Tailwind CSS. Bento-grid feature section, clear pricing table, crisp typography pairing, no generic purple-on-black glow cards.",
               "tip": "Review the proposed tokens and section order in Cascade's plan before letting it write across multiple component files."
             },
             {
               "title": "2. E-commerce storefront & product detail page",
-              "scenario": "Use when building high-conversion product pages where variant pickers, spacing, and mobile ergonomics make or break UX.",
+              "scenario": "Use on product detail pages where variant pickers, spacing, and mobile buttons decide conversion.",
               "prompt": "/ui-ux-pro-max Build an apparel product detail page in Vue 3 + Tailwind CSS. Warm neutral editorial palette, sticky mobile add-to-cart bar, accessible size/color radio groups, and skeleton states for image galleries.",
               "tip": "Run a separate python3 .windsurf/skills/ui-ux-pro-max/scripts/search.py query with --stack vue so Cascade also gets Vue-specific component guidance."
             },
             {
               "title": "3. Incremental component refresh using MASTER.md",
-              "scenario": "Use when modernizing an older Windsurf repo one page at a time without breaking shared styles.",
+              "scenario": "Use when updating an older repo one view at a time without breaking shared CSS.",
               "prompt": "/ui-ux-pro-max Read design-system/acme/MASTER.md and design-system/acme/pages/dashboard.md. Refactor the analytics header and KPI cards only, verifying both light and dark themes and keeping existing API hooks untouched.",
               "tip": "Scoping Cascade to one component group per turn keeps diffs reviewable and prevents unintended CSS side effects."
             }
           ],
-          "workflowTitle": "Windsurf & Cascade best practices",
-          "workflowLead": "Aligning .windsurf/skills/ with your existing Windsurf rules and design-system persistence gives Cascade clean guardrails across long coding sessions.",
+          "workflowTitle": "Windsurf rules and Cascade tips",
+          "workflowLead": "Keep workspace rules and visual tokens separate so Cascade does not get mixed signals across long sessions.",
           "workflowTips": [
             {
-              "title": "Separate Windsurf rules from project design tokens",
-              "body": "Keep Windsurf workspace rules focused on architecture, naming, and lint commands. Let .windsurf/skills/ui-ux-pro-max/ generate visual specs and persist them into design-system/<project-slug>/MASTER.md so instructions never contradict each other."
+              "title": "Keep styling tokens out of Windsurf rules",
+              "body": "Use Windsurf workspace rules for naming, architecture, and lint commands. Put visual specs in design-system/<project-slug>/MASTER.md."
             },
             {
-              "title": "Use --variance, --motion, and --density to tune output",
-              "body": "When generated recommendations feel too playful or too sparse, adjust --variance, --motion, and --density (1–10) with --design-system rather than adding vague adjectives to your Cascade prompt."
+              "title": "Tune with --variance, --motion, and --density",
+              "body": "If the output feels too loud or too sparse, pass --variance, --motion, and --density (1-10) with --design-system instead of adding vague adjectives."
             },
             {
-              "title": "Keep --stack queries separate from --design-system",
-              "body": "In CLI 2.15.0, --design-system takes priority over --stack when passed together. Run --stack react, --stack svelte, or --stack tailwind separately and supply both outputs to Cascade."
-            },
-            {
-              "title": "Restart Windsurf after installing or changing scope",
-              "body": "If Cascade does not list /ui-ux-pro-max right after running uipro init --ai windsurf, close and reopen the Windsurf window at the exact directory containing .windsurf/skills/ui-ux-pro-max/."
+              "title": "Restart Windsurf after installing",
+              "body": "If /ui-ux-pro-max is missing in Cascade right after uipro init --ai windsurf, reopen Windsurf at the exact folder holding .windsurf/skills/."
             }
           ],
           "faq": [
             {
               "q": "Why isn't /ui-ux-pro-max appearing in Windsurf Cascade?",
               "a": "Confirm you executed uipro init --ai windsurf inside the workspace root opened in Windsurf, check that .windsurf/skills/ui-ux-pro-max/SKILL.md exists, and restart Windsurf so Cascade refreshes its slash commands."
-            },
-            {
-              "q": "Does Windsurf require Node.js every time I run /ui-ux-pro-max?",
-              "a": "No. Node.js is only used by ui-ux-pro-max-cli during install or update. At runtime, the skill invokes the local Python 3 search script inside .windsurf/skills/ui-ux-pro-max/scripts/."
             },
             {
               "q": "How do I keep Cascade consistent across separate chats?",
@@ -1408,319 +1359,292 @@
               "q": "Can I use Windsurf and Cursor on the same repository?",
               "a": "Yes. Run both uipro init --ai windsurf and uipro init --ai cursor so each IDE gets its native skill directory (.windsurf/skills/ and .cursor/skills/), while both teams share one persisted design-system/<project-slug>/MASTER.md."
             }
-          ]
+          ],
+          "quickTitle": "Quick Windsurf Cascade setup via CLI 2.15.0",
+          "layoutTitle": "Windsurf .windsurf/skills/ layout & Cascade verification",
+          "layoutBody": "uipro init --ai windsurf creates .windsurf/skills/ui-ux-pro-max/SKILL.md, data/, scripts/search.py, and six sub-skills under .windsurf/skills/. Cascade reads slash skills from this folder without touching .windsurfrules.",
+          "persistTitle": "Windsurf editorial storefront tuning & Vue commands",
+          "faqTitle": "Windsurf Cascade & multi-IDE repository FAQ"
         },
         "copilot": {
           "h1": "Install UI UX Pro Max Skill in GitHub Copilot",
-          "lead": "How to install UI UX Pro Max Skill for GitHub Copilot in VS Code using uipro init --ai copilot, invoke /ui-ux-pro-max from Copilot Chat, and pair it with copilot-instructions.md.",
+          "lead": "Install UI UX Pro Max Skill for VS Code GitHub Copilot with uipro init --ai copilot. It creates .github/prompts/ui-ux-pro-max.prompt.md (mode: agent) plus local Python 3 search.",
           "metaTitle": "Install UI UX Pro Max Skill in GitHub Copilot (VS Code Guide)",
-          "metaDescription": "Set up UI UX Pro Max Skill for GitHub Copilot in VS Code via uipro init --ai copilot. Use /ui-ux-pro-max, configure Python 3 on Windows, and troubleshoot.",
+          "metaDescription": "Install UI UX Pro Max Skill in VS Code GitHub Copilot via uipro init --ai copilot. Verify .github/prompts/ui-ux-pro-max.prompt.md and /ui-ux-pro-max.",
           "triggerLabel": "/ui-ux-pro-max (VS Code Chat)",
-          "directoryLabel": "Generated by uipro init --ai copilot",
-          "quickSummary": "Run uipro init --ai copilot in your VS Code project root, reopen or reload VS Code, then type / in GitHub Copilot Chat and choose ui-ux-pro-max.",
-          "prereqBody": "GitHub Copilot runs inside VS Code and relies on your local Python 3 runtime for the skill search script. On Windows, install Python 3 from python.org with 'Add Python to PATH' checked (or verify py -3 --version in PowerShell) before restarting VS Code.",
-          "installNotes": "Run uipro init --ai copilot inside the workspace root so CLI 2.15.0 creates the Copilot skill and prompt assets at their expected relative paths. Use --global if you want user-wide installation, uipro update --ai copilot to check upstream releases, and uipro uninstall --ai copilot to remove skill files without touching design-system/<project-slug>/.",
-          "manualTitle": "Offline preparation & local verification for VS Code",
-          "manualBody": "In locked-down enterprise environments where VS Code workstations cannot access public npm registries, generate the Copilot assets in an empty temporary folder on a preparation machine using the pinned package.",
-          "manualCopyStep": "Transfer every file and hidden directory generated by uipro init --ai copilot into the destination repository at their exact original relative paths, including any generated command or prompt files, then reload VS Code.",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Replace <generated-skill-dir> with the exact folder created by uipro init --ai copilot in your workspace (on Windows PowerShell, use py -3 if python3 is not aliased). Confirming search.py runs verifies the local catalog before testing Copilot Chat.",
+          "directoryLabel": ".github/prompts/ui-ux-pro-max.prompt.md",
+          "quickSummary": "Run uipro init --ai copilot at your VS Code workspace root, reload the window, then type / in Copilot Chat and pick ui-ux-pro-max.",
+          "verifyCode": "python3 .github/prompts/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "On Windows PowerShell in VS Code, use py -3 if python3 is not on PATH. After search.py works, run Developer: Reload Window so Copilot Chat indexes ui-ux-pro-max.prompt.md.",
           "invocationTitle": "Using /ui-ux-pro-max in VS Code GitHub Copilot Chat",
-          "invocationLead": "In VS Code Copilot Chat, type / to inspect available slash prompts and pick ui-ux-pro-max. Pair it with Copilot Agent or Edit mode when you want multi-file React, Vue, or Tailwind updates.",
+          "invocationLead": "Type / in VS Code Copilot Chat and choose ui-ux-pro-max. Use Agent or Edit mode when updating multiple components at once.",
           "invocationCalloutTitle": "Selecting ui-ux-pro-max from the VS Code / menu",
-          "invocationCalloutBody": "Typing / in Copilot Chat reveals workspace prompts and skills generated by CLI 2.15.0. Choose ui-ux-pro-max and follow immediately with your product category, page type, and framework constraints.",
+          "invocationCalloutBody": "Typing / in Copilot Chat lists workspace prompt files generated by CLI 2.15.0. Pick ui-ux-pro-max and follow it with your product, page, and framework.",
           "prompts": [
             {
               "title": "1. Enterprise admin console in React + Tailwind",
-              "scenario": "Use in VS Code Copilot Agent mode when building data tables, filters, and role-based settings views.",
+              "scenario": "Use in Copilot Agent mode for data tables, filters, and settings views.",
               "prompt": "/ui-ux-pro-max Build an enterprise audit-log admin panel in React + Tailwind CSS. High legibility neutral palette, sticky table header, keyboard-navigable filter chips, WCAG AA contrast, and empty/loading states.",
               "tip": "Attach your existing theme or Tailwind config file in Copilot Chat so generated classes match your installed Tailwind version."
             },
             {
               "title": "2. Cross-platform Angular or Laravel enterprise UI",
-              "scenario": "Use when working outside Next.js—UI UX Pro Max Skill covers [[stacks]] stacks including Angular, Laravel, Flutter, and WPF/WinUI.",
+              "scenario": "Use outside Next.js; the catalog covers [[stacks]] stacks including Angular, Laravel, Flutter, and WPF/WinUI.",
               "prompt": "/ui-ux-pro-max Design a B2B customer onboarding wizard in Angular standalone components. Three clear steps, accessible validation summaries, calm indigo accent, and zero decorative animations.",
               "tip": "Run a dedicated search.py query with --stack angular (or --stack laravel) and share those guidelines alongside the design system output."
             },
             {
               "title": "3. Applying persisted MASTER.md across PRs",
-              "scenario": "Use on team repositories where multiple developers use Copilot in VS Code and need unified visual tokens.",
+              "scenario": "Use on team repos where multiple developers use Copilot in VS Code and need matching styles.",
               "prompt": "/ui-ux-pro-max Read design-system/acme/MASTER.md and design-system/acme/pages/billing.md, then update the subscription plan cards to match those exact color, typography, and spacing rules.",
               "tip": "Keep design-system/<project-slug>/MASTER.md committed in Git so every Copilot user on the team references the same spec."
             }
           ],
-          "workflowTitle": "VS Code Copilot workflow & copilot-instructions.md",
-          "workflowLead": "Combining GitHub Copilot's repository instruction support with UI UX Pro Max Skill keeps engineering standards and visual design rules cleanly separated.",
+          "workflowTitle": "VS Code Copilot and copilot-instructions.md",
+          "workflowLead": "Keep build and code rules in .github/copilot-instructions.md, and point it at MASTER.md for colors and typography.",
           "workflowTips": [
             {
-              "title": "Pair cleanly with .github/copilot-instructions.md",
-              "body": "Keep .github/copilot-instructions.md focused on build scripts, TypeScript strictness, and API boundaries. Point it to design-system/<project-slug>/MASTER.md for visual tokens rather than duplicating conflicting hex codes."
+              "title": "Split duties with .github/copilot-instructions.md",
+              "body": "Keep .github/copilot-instructions.md about scripts, TypeScript rules, and API boundaries. Point it to design-system/<project-slug>/MASTER.md instead of repeating hex codes."
             },
             {
-              "title": "Verify Python 3 inside VS Code's integrated terminal",
-              "body": "On Windows and macOS, VS Code's integrated terminal can inherit a different PATH than your standalone terminal. Run python3 --version (or py -3 --version on Windows) inside VS Code to catch PATH issues early."
+              "title": "Check Python 3 in VS Code's own terminal",
+              "body": "VS Code's integrated terminal sometimes inherits a different PATH than your regular terminal. Run python3 --version (or py -3 --version on Windows) right inside VS Code."
             },
             {
-              "title": "Run --stack queries separately from --design-system",
-              "body": "In CLI 2.15.0, passing both --design-system and --stack in one command applies only --design-system. Execute a second search.py call with --stack to pull framework rules for Copilot."
-            },
-            {
-              "title": "Reload VS Code after updating generated files",
-              "body": "After running uipro init --ai copilot or uipro update --ai copilot, run Developer: Reload Window in VS Code so Copilot Chat refreshes its / prompt list."
+              "title": "Reload VS Code after updates",
+              "body": "After uipro init --ai copilot or uipro update --ai copilot, run Developer: Reload Window so Copilot Chat refreshes its / menu."
             }
           ],
           "faq": [
             {
-              "q": "Why doesn't ui-ux-pro-max show up when I type / in Copilot Chat?",
-              "a": "Make sure you ran uipro init --ai copilot at the root of the folder open in VS Code (not a subdirectory), keep all generated hidden directories intact, and run Developer: Reload Window so VS Code re-indexes workspace prompts."
+              "q": "Why does Copilot create ui-ux-pro-max.prompt.md instead of SKILL.md?",
+              "a": "CLI 2.15.0 follows VS Code Copilot prompt-file conventions: .github/prompts/ui-ux-pro-max.prompt.md carries `mode: agent` frontmatter so Copilot Chat lists it under the / menu, while its CSV data and search.py live in .github/prompts/ui-ux-pro-max/."
             },
             {
-              "q": "How do I fix 'python3: command not found' in VS Code on Windows?",
-              "a": "Install Python 3 from python.org with 'Add Python to PATH' enabled, or verify py -3 --version in PowerShell. Restart VS Code completely after updating PATH so the integrated terminal inherits it."
+              "q": "Why isn't ui-ux-pro-max appearing when I type / in Copilot Chat?",
+              "a": "Verify .github/prompts/ui-ux-pro-max.prompt.md sits at the root folder currently open in VS Code (not a nested subfolder), keep the sibling .github/prompts/ui-ux-pro-max/ folder intact, and run Developer: Reload Window."
             },
             {
-              "q": "Can I use UI UX Pro Max Skill with GitHub Copilot behind a corporate firewall?",
-              "a": "Yes. Prepare the generated files on a networked machine with npm exec --yes --package=[[cliPackage]] -- uipro init --ai copilot, then transfer every generated file at its original relative path. The Python search runs locally."
-            },
-            {
-              "q": "Will uninstalling the Copilot skill delete my design-system/ folder?",
-              "a": "No. uipro uninstall --ai copilot removes only the installed skill files while preserving design-system/<project-slug>/MASTER.md and page override files."
+              "q": "How do I fix 'python3: command not found' inside VS Code on Windows?",
+              "a": "Install Python 3 from python.org with 'Add Python to PATH' enabled or confirm py -3 --version works in PowerShell, then fully restart VS Code so its integrated terminal picks up the updated PATH."
             }
-          ]
+          ],
+          "quickTitle": "Quick GitHub Copilot (VS Code) setup via CLI 2.15.0",
+          "layoutTitle": "Why Copilot uses .github/prompts/ui-ux-pro-max.prompt.md",
+          "layoutBody": "GitHub Copilot works differently from the other targets in CLI 2.15.0. Instead of SKILL.md, it creates .github/prompts/ui-ux-pro-max.prompt.md with `mode: agent` frontmatter, and puts data/ and scripts/search.py in the sibling folder .github/prompts/ui-ux-pro-max/.",
+          "persistTitle": "VS Code Copilot enterprise console & Angular commands",
+          "faqTitle": "VS Code Copilot .prompt.md & Windows PATH FAQ"
         },
         "kiro": {
           "h1": "Install UI UX Pro Max Skill in Kiro",
-          "lead": "Dedicated Kiro setup guide for CLI 2.15.0: initialize with uipro init --ai kiro, pick /ui-ux-pro-max in Kiro chat, and pair persisted MASTER.md tokens with spec-driven development.",
+          "lead": "Install UI UX Pro Max Skill in Kiro with uipro init --ai kiro. CLI 2.15.0 places it under .kiro/steering/ui-ux-pro-max/ alongside your Kiro steering docs.",
           "metaTitle": "Install UI UX Pro Max Skill in Kiro: Setup & Spec Workflow",
-          "metaDescription": "Install UI UX Pro Max Skill in Kiro with uipro init --ai kiro. Trigger /ui-ux-pro-max from chat, align with spec workflows, and verify local Python 3.",
+          "metaDescription": "Install UI UX Pro Max Skill in Kiro via uipro init --ai kiro. Set up .kiro/steering/ui-ux-pro-max/, invoke /ui-ux-pro-max, and coordinate with specs.",
           "triggerLabel": "/ui-ux-pro-max (select from / menu)",
-          "directoryLabel": "Generated by uipro init --ai kiro",
-          "quickSummary": "Run uipro init --ai kiro at your Kiro project root, reload Kiro if open, then type / in chat and select ui-ux-pro-max before implementing UI tasks.",
-          "prereqBody": "Kiro runs the skill's bundled search script locally via Python 3. You only need Node.js to execute ui-ux-pro-max-cli when installing or refreshing files; verify both node -v and python3 --version in your workspace terminal before starting.",
-          "installNotes": "Running uipro init --ai kiro in your repository root creates the project-local Kiro skill assets at their expected relative paths. Pass --global to make the skill available across personal workspaces, uipro update --ai kiro to check GitHub releases, and uipro uninstall --ai kiro to clean up skill files without touching design-system/<project-slug>/.",
-          "manualTitle": "Offline preparation & local Python check for Kiro",
-          "manualBody": "If your target Kiro machine lacks npm access behind a corporate proxy, generate the Kiro installation inside an empty temporary folder on a networked machine using the pinned package.",
-          "manualCopyStep": "Copy every file and hidden directory created by uipro init --ai kiro (including SKILL.md, data/, scripts/, and any generated command definitions) to the exact same relative paths in your Kiro workspace root, then reload Kiro.",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Replace <generated-skill-dir> with the folder created by uipro init --ai kiro in your workspace. A valid search output confirms Python 3 and the local CSV datasets work; next test / in Kiro chat to confirm command discovery.",
+          "directoryLabel": ".kiro/steering/ui-ux-pro-max/",
+          "quickSummary": "Run uipro init --ai kiro at your project root, reload Kiro if open, then type / in chat and pick ui-ux-pro-max.",
+          "verifyCode": "python3 .kiro/steering/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "If search.py prints results, Python 3 can read .kiro/steering/ui-ux-pro-max/data/. Reload the Kiro window next so it indexes the new steering folder.",
           "invocationTitle": "Selecting /ui-ux-pro-max in Kiro Chat",
-          "invocationLead": "In Kiro chat, type / to list available slash commands and choose ui-ux-pro-max. Pairing the skill with Kiro's spec-driven workflow lets you lock visual design decisions before breaking down implementation tasks.",
+          "invocationLead": "Type / in Kiro chat and select ui-ux-pro-max. Lock the visual rules before Kiro splits a feature into implementation tasks.",
           "invocationCalloutTitle": "Type / in Kiro chat and select ui-ux-pro-max",
-          "invocationCalloutBody": "CLI 2.15.0 registers ui-ux-pro-max in Kiro's slash command picker. Include product domain, screen surface, visual mood, and target framework right after selecting the command.",
+          "invocationCalloutBody": "CLI 2.15.0 registers ui-ux-pro-max in Kiro’s / menu. Add your product domain, screen, style, and framework right after selecting it.",
           "prompts": [
             {
               "title": "1. Lock visual tokens before writing Kiro implementation specs",
-              "scenario": "Ideal before Kiro generates requirements, design, and task lists for a new web app so every UI task inherits consistent design rules.",
+              "scenario": "Run before Kiro generates requirements, design, and task lists for a new web app.",
               "prompt": "/ui-ux-pro-max Generate and persist a design system for a B2B cloud-cost management SaaS (project slug: cloudcost) using --persist. Calm slate-and-indigo palette, high-legibility tabular metrics, WCAG AA contrast, and clear anti-patterns to avoid.",
               "tip": "Reference design-system/cloudcost/MASTER.md inside your Kiro design spec so subsequent implementation tasks follow the same tokens."
             },
             {
               "title": "2. Spec-aligned dashboard implementation with shadcn/ui",
-              "scenario": "Use when executing a UI task in Kiro where you want tight component ergonomics, responsive breakpoints, and zero decorative clutter.",
+              "scenario": "Use during a Kiro UI task when you want clean spacing, filters, and loading states.",
               "prompt": "/ui-ux-pro-max Implement the billing overview and usage breakdown screen in Next.js + shadcn/ui following design-system/cloudcost/MASTER.md. Include sticky filter controls, colorblind-safe chart series, and skeleton loaders.",
               "tip": "In CLI 2.15.0, run --stack shadcn in a separate search.py query because --design-system takes precedence when both flags are combined."
             },
             {
               "title": "3. Targeted page override for a marketing or onboarding route",
-              "scenario": "Use when adding a high-conversion landing or signup screen inside an existing Kiro repo without drifting from brand rules.",
+              "scenario": "Use when adding a landing or signup flow inside an existing Kiro repo.",
               "prompt": "/ui-ux-pro-max Read design-system/acme/MASTER.md and design-system/acme/pages/onboarding.md, then build the 3-step workspace onboarding wizard with accessible validation summaries and 44px+ touch targets.",
               "tip": "Explicitly name both MASTER.md and the page override file in your Kiro chat prompt so the assistant applies page-specific adjustments accurately."
             }
           ],
-          "workflowTitle": "Kiro spec-driven workflow & steering best practices",
-          "workflowLead": "Kiro shines when requirements, architecture, and visual design contracts each have a clear home instead of colliding inside one giant prompt.",
+          "workflowTitle": "Using it with Kiro specs and steering",
+          "workflowLead": "Keep requirements and test criteria in Kiro specs, and put color, font, and layout rules in MASTER.md.",
           "workflowTips": [
             {
-              "title": "Keep Kiro steering docs and MASTER.md complementary",
-              "body": "Use Kiro steering and spec files for business requirements, API contracts, and test criteria. Store color tokens, font pairings, and UX anti-patterns inside design-system/<project-slug>/MASTER.md and link to it from your UI specs."
+              "title": "Keep Kiro specs and MASTER.md separate",
+              "body": "Put requirements, API contracts, and tests in Kiro specs. Put colors, fonts, and ban lists in design-system/<project-slug>/MASTER.md and link to it from UI tasks."
             },
             {
-              "title": "Persist MASTER.md before executing multi-task plans",
-              "body": "When Kiro breaks a feature into 10+ tasks, persisting design-system/<project-slug>/MASTER.md upfront prevents later tasks from introducing mismatched grays, border radii, or spacing scales."
+              "title": "Persist MASTER.md before multi-task runs",
+              "body": "When Kiro splits work into 10+ tasks, writing MASTER.md first keeps later tasks from introducing stray grays or border radii."
             },
             {
-              "title": "Run --design-system and --stack as separate commands",
-              "body": "In CLI 2.15.0, combining --design-system and --stack ignores the stack filter. Generate the design system first, then run search.py with --stack nextjs, --stack react, or --stack vue separately."
-            },
-            {
-              "title": "Reload Kiro after first init or version upgrades",
-              "body": "If Kiro was already open when you ran uipro init --ai kiro or uipro update --ai kiro, reload the workspace window so Kiro refreshes its / command menu."
+              "title": "Reload Kiro after init or upgrades",
+              "body": "If Kiro was already open when you ran uipro init --ai kiro, reload the window so the / command list updates."
             }
           ],
           "faq": [
             {
-              "q": "Why doesn't ui-ux-pro-max appear when I type / in Kiro chat?",
-              "a": "Confirm you ran uipro init --ai kiro inside the exact workspace root open in Kiro (not a subfolder), keep all generated hidden directories intact, and reload or restart Kiro so it re-indexes workspace commands."
+              "q": "Why does uipro init --ai kiro install under .kiro/steering/ instead of .kiro/skills/?",
+              "a": "In CLI 2.15.0, Kiro’s platform template maps root `.kiro` to `steering/ui-ux-pro-max` as a Workflow so Kiro automatically discovers it alongside your existing project steering docs."
             },
             {
-              "q": "How do Kiro specs and design-system/<project-slug>/MASTER.md work together?",
-              "a": "Generate and review MASTER.md first with --persist, then cite its path in your Kiro design spec and UI prompts. Saving a file alone does not guarantee automatic loading in every thread, so referencing it explicitly keeps tasks aligned."
+              "q": "How do Kiro specs and design-system/<project-slug>/MASTER.md avoid duplicating rules?",
+              "a": "Keep product requirements, API schemas, and acceptance tests in Kiro specs, generate MASTER.md with --persist for color/type tokens, and cite MASTER.md by path inside your UI tasks."
             },
             {
-              "q": "Can I install the skill globally for all Kiro projects?",
-              "a": "Yes. Run uipro init --ai kiro --global for user-wide reuse across personal projects, or use project-local installation when teammates need a version-pinned snapshot in Git."
-            },
-            {
-              "q": "Will uipro uninstall --ai kiro remove my persisted design system files?",
-              "a": "No. Uninstalling removes only the Kiro skill installation files and leaves design-system/<project-slug>/MASTER.md and any page override files untouched."
+              "q": "Why isn't ui-ux-pro-max listed when I type / in Kiro chat?",
+              "a": "Confirm .kiro/steering/ui-ux-pro-max/SKILL.md sits at the workspace root currently opened in Kiro (not a child directory), then reload or restart Kiro so it re-indexes .kiro/steering/."
             }
-          ]
+          ],
+          "quickTitle": "Quick Kiro setup via CLI 2.15.0",
+          "layoutTitle": "Kiro .kiro/steering/ workflow layout & verification",
+          "layoutBody": "CLI 2.15.0 installs Kiro as a Workflow under .kiro/steering/ui-ux-pro-max/ (SKILL.md, data/, scripts/search.py) instead of a skills/ folder, plus six sub-skills in .kiro/steering/.",
+          "persistTitle": "Kiro spec-driven cloud SaaS & Tailwind commands",
+          "faqTitle": "Kiro .kiro/steering/ & Spec workflow FAQ"
         },
         "qoder": {
           "h1": "Install UI UX Pro Max Skill in Qoder",
-          "lead": "Dedicated Qoder setup guide for CLI 2.15.0: initialize with uipro init --ai qoder, trigger /ui-ux-pro-max in chat, verify local Python 3, and anchor multi-file frontend tasks on MASTER.md.",
+          "lead": "Install UI UX Pro Max Skill in Qoder with uipro init --ai qoder, verify .qoder/skills/ui-ux-pro-max/, and trigger /ui-ux-pro-max for multi-file frontend tasks.",
           "metaTitle": "Install UI UX Pro Max Skill in Qoder: Setup & /ui-ux-pro-max",
-          "metaDescription": "Install UI UX Pro Max Skill in Qoder via uipro init --ai qoder. Run /ui-ux-pro-max, verify Python 3 search, and keep multi-file UI tasks consistent.",
+          "metaDescription": "Install UI UX Pro Max Skill in Qoder via uipro init --ai qoder. Verify .qoder/skills/ui-ux-pro-max/, run /ui-ux-pro-max, and anchor multi-file UI tasks.",
           "triggerLabel": "/ui-ux-pro-max <prompt>",
-          "directoryLabel": "Generated by uipro init --ai qoder",
-          "quickSummary": "Run uipro init --ai qoder from your repository root (or add --global across workspaces), reload Qoder if open, then prefix UI tasks with /ui-ux-pro-max.",
-          "prereqBody": "Qoder invokes the bundled Python 3 search script locally whenever you run /ui-ux-pro-max. Node.js is only needed for installing or updating templates through ui-ux-pro-max-cli; check node -v and python3 --version in Qoder's terminal first.",
-          "installNotes": "Project-local uipro init --ai qoder generates the Qoder skill files inside your active repository so every teammate shares the same [[styles]] UI styles and [[palettes]] palettes. Add --global for personal cross-repo use, uipro update --ai qoder to check upstream releases, and uipro uninstall --ai qoder to remove skill assets while keeping design-system/<project-slug>/ intact.",
-          "manualTitle": "Offline copy & local Python verification for Qoder",
-          "manualBody": "When working on an isolated machine or corporate network without npm registry access, generate the Qoder assets in an empty temporary folder on a preparation computer with the pinned package.",
-          "manualCopyStep": "Transfer every generated file and hidden folder created by uipro init --ai qoder into your destination repository at the identical relative paths (including SKILL.md, data/, scripts/, and any generated command files), then restart Qoder.",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Replace <generated-skill-dir> with the directory generated by uipro init --ai qoder in your repo. Valid results confirm Python 3 and the local CSV datasets work; then open the repository root in Qoder to verify /ui-ux-pro-max.",
+          "directoryLabel": ".qoder/skills/ui-ux-pro-max/",
+          "quickSummary": "Run uipro init --ai qoder at your repo root (or add --global), reload Qoder if open, then prefix UI tasks with /ui-ux-pro-max.",
+          "verifyCode": "python3 .qoder/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "Run search.py locally to check .qoder/skills/ui-ux-pro-max/data/ before starting a large Qoder task. Then open the repo root containing .qoder/ and reload Qoder.",
           "invocationTitle": "Invoking /ui-ux-pro-max in Qoder",
-          "invocationLead": "Qoder invokes the skill via the /ui-ux-pro-max slash command. Providing clear product type, target page, visual direction, and stack constraints in the opening prompt keeps long multi-file runs focused.",
+          "invocationLead": "Call the skill in Qoder with /ui-ux-pro-max. Put the product type, page, style, and stack in the opening prompt so long multi-file runs stay on track.",
           "invocationCalloutTitle": "Start UI tasks in Qoder with /ui-ux-pro-max",
-          "invocationCalloutBody": "Prefix your Qoder frontend request with /ui-ux-pro-max so the assistant loads the design intelligence workflow before scanning and editing repository components.",
+          "invocationCalloutBody": "Start Qoder UI requests with /ui-ux-pro-max so it runs the local design lookup before editing repository components.",
           "prompts": [
             {
               "title": "1. Greenfield marketing & docs site in Next.js + Tailwind",
-              "scenario": "Use in Qoder when scaffolding a multi-page frontend and you want consistent layout density, typography, and contrast before files are created.",
+              "scenario": "Use when scaffolding a multi-page frontend in Qoder and you want layout density and contrast set first.",
               "prompt": "/ui-ux-pro-max Build a developer-tool landing page and quickstart docs shell in Next.js + Tailwind CSS. Crisp neutral surfaces, high-contrast code blocks, bento capability grid, WCAG AA contrast in light and dark modes, zero decorative emojis.",
               "tip": "Ask Qoder to persist design-system/<project-slug>/MASTER.md first so all pages generated during the task inherit one visual contract."
             },
             {
               "title": "2. Large-codebase Vue / React dashboard modernization",
-              "scenario": "Use when Qoder analyzes an existing repo and refactors complex data views without breaking state management or styling tokens.",
+              "scenario": "Use when Qoder refactors data views in an existing repo without breaking current state or theme variables.",
               "prompt": "/ui-ux-pro-max Inspect our existing theme tokens and component library first, then design a high-density order analytics dashboard in Vue 3 + Tailwind CSS with sticky filters, tabular numerals, colorblind-safe charts, and skeleton loading.",
               "tip": "Run a separate --stack vue (or --stack react) search.py query and supply both outputs to Qoder since --design-system overrides --stack in CLI 2.15.0."
             },
             {
               "title": "3. Multi-module UI iteration anchored on MASTER.md",
-              "scenario": "Use during multi-step Qoder sessions touching several routes so every module adheres to the same approved design tokens.",
+              "scenario": "Use in multi-step Qoder sessions touching several routes so every page follows the same tokens.",
               "prompt": "/ui-ux-pro-max Read design-system/acme/MASTER.md and design-system/acme/pages/pricing.md before modifying code. Update the pricing table and FAQ drawer strictly to those tokens, then verify both light and dark modes and run lint.",
               "tip": "Scope each pass to a small group of related components and explicitly cite MASTER.md and page override files."
             }
           ],
-          "workflowTitle": "Qoder workflow tips for large repos & long tasks",
-          "workflowLead": "Qoder's strength in repo-wide analysis and multi-file execution works best when visual decisions are persisted on disk and reviewed before bulk edits.",
+          "workflowTitle": "Qoder tips for large repos",
+          "workflowLead": "When Qoder touches dozens of files in one go, write and review MASTER.md on disk before approving bulk edits.",
           "workflowTips": [
             {
-              "title": "Review persisted MASTER.md before bulk refactoring",
-              "body": "Run --persist to write design-system/<project-slug>/MASTER.md and verify color contrast, typography pairings, and anti-patterns before letting Qoder modify dozens of frontend files in one run."
+              "title": "Check MASTER.md before bulk edits",
+              "body": "Generate design-system/<project-slug>/MASTER.md with --persist and review the colors, fonts, and ban list before Qoder modifies dozens of files."
             },
             {
-              "title": "Inspect existing CSS variables before retheming",
-              "body": "On established codebases, ask Qoder to check framework versions and existing semantic tokens first, then refactor small component groups and verify every supported theme."
+              "title": "Check existing CSS variables first",
+              "body": "On live repos, have Qoder inspect your framework version and existing tokens first, then refactor one component group at a time."
             },
             {
-              "title": "Split --design-system and --stack queries cleanly",
-              "body": "In CLI 2.15.0, --design-system takes precedence over --stack if combined. Execute --design-system for visual direction, then run search.py with --stack nextjs, --stack vue, or --stack shadcn separately."
-            },
-            {
-              "title": "Reopen the workspace root after init or upgrade",
-              "body": "Make sure Qoder is opened at the exact directory where you ran uipro init --ai qoder (not a nested subfolder) and reload Qoder so /ui-ux-pro-max registers properly."
+              "title": "Open Qoder at the exact repo root",
+              "body": "Make sure Qoder is open at the directory where you ran uipro init --ai qoder (not a subfolder) and reload it after installing."
             }
           ],
           "faq": [
             {
-              "q": "Why isn't /ui-ux-pro-max working in Qoder after running uipro init --ai qoder?",
-              "a": "Verify three things: (1) Qoder is opened at the same repository root where you ran uipro init --ai qoder; (2) all generated hidden directories remain intact; (3) you reloaded or restarted Qoder after installation and confirmed python3 --version works."
+              "q": "What exact files does uipro init --ai qoder create in my repository?",
+              "a": "CLI 2.15.0 writes .qoder/skills/ui-ux-pro-max/SKILL.md, bundled CSV datasets under data/, scripts/search.py, and six sibling sub-skill folders inside .qoder/skills/."
             },
             {
-              "q": "Does Qoder need Node.js installed at runtime to use the skill?",
-              "a": "No. Node.js is only needed to install or update templates via ui-ux-pro-max-cli. At runtime, the skill queries the local CSV catalogs using Python 3."
+              "q": "Why doesn't /ui-ux-pro-max trigger in Qoder right after installation?",
+              "a": "Ensure Qoder is opened at the exact repository root containing .qoder/skills/ui-ux-pro-max/SKILL.md (not a nested package folder), reload Qoder, and confirm python3 works in Qoder’s terminal."
             },
             {
-              "q": "How do I keep multi-step Qoder frontend tasks visually consistent?",
-              "a": "Persist your design system into design-system/<project-slug>/MASTER.md (and --page <name> for page-specific overrides), then explicitly instruct Qoder to read those files at the start of each UI task."
-            },
-            {
-              "q": "Will updating or uninstalling the Qoder skill delete design-system/ files?",
-              "a": "No. uipro update --ai qoder and uipro uninstall --ai qoder only manage the skill installation files; design-system/<project-slug>/MASTER.md and page override files are preserved."
+              "q": "How do I stop multi-file Qoder tasks from drifting across routes?",
+              "a": "Generate and review design-system/<project-slug>/MASTER.md first, scope each pass to a small module group, and explicitly instruct Qoder to read MASTER.md and the route’s pages/<name>.md file."
             }
-          ]
+          ],
+          "quickTitle": "Quick Qoder setup via CLI 2.15.0",
+          "layoutTitle": "Qoder .qoder/skills/ layout & bundled sub-skills",
+          "layoutBody": "uipro init --ai qoder creates .qoder/skills/ui-ux-pro-max/ (SKILL.md, data/, scripts/search.py) and six companion sub-skills (banner-design, brand, design, design-system, slides, ui-styling) under .qoder/skills/.",
+          "persistTitle": "Qoder large-repo analytics & Nuxt.js stack commands",
+          "faqTitle": "Qoder .qoder/skills/ & multi-file refactor FAQ"
         },
         "claude-code": {
           "h1": "Install UI UX Pro Max Skill in Claude Code",
-          "lead": "Official-baseline setup guide for Claude Code (CLI 2.15.0): uipro init --ai claude, .claude/skills/ui-ux-pro-max/ vs ~/.claude/skills/, automatic activation, and CLAUDE.md coordination.",
+          "lead": "Install UI UX Pro Max Skill in Claude Code with uipro init --ai claude, compare .claude/skills/ vs ~/.claude/skills/, and pair it with CLAUDE.md.",
           "metaTitle": "Install UI UX Pro Max Skill in Claude Code: Setup & CLAUDE.md",
           "metaDescription": "Install UI UX Pro Max Skill in Claude Code with uipro init --ai claude. Verify .claude/skills/ui-ux-pro-max/, configure --global, and pair with CLAUDE.md.",
           "triggerLabel": "Auto-activated (natural language)",
           "directoryLabel": ".claude/skills/ui-ux-pro-max/",
-          "quickSummary": "Run uipro init --ai claude in your repository root (or add --global to install under ~/.claude/skills/), start a fresh Claude Code session, and describe your UI task naturally.",
-          "prereqBody": "Claude Code runs the skill's search script through Python 3 when handling UI/UX tasks. Node.js is only required to install or update templates via ui-ux-pro-max-cli; manual copies work with Python 3 alone.",
-          "installNotes": "Project-local installation writes to .claude/skills/ui-ux-pro-max/ inside your repo, while uipro init --ai claude --global writes under ~/.claude/skills/ for personal reuse across repositories. Remember that npm install -g installs the CLI binary, whereas --global installs the skill itself—they are separate operations.",
-          "manualTitle": "Copy a generated Claude Code skill & run self-check",
-          "manualBody": "When your target machine has Python 3 and Claude Code but no npm access, generate a clean Claude Code skill inside an empty temp folder on a preparation computer using the pinned package.",
-          "manualCopyStep": "Copy the full .claude/skills/ui-ux-pro-max/ directory (including SKILL.md, data/, and scripts/) to the identical relative path in your destination repository, including hidden directories. Back up any existing installation first.",
+          "quickSummary": "Run uipro init --ai claude at your repo root (or add --global for ~/.claude/skills/), start a new Claude Code session, and describe your UI task normally.",
           "verifyCode": "python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "A successful search confirms Python 3 and the bundled datasets work locally. Then open the project in Claude Code and explicitly ask it to use UI UX Pro Max if you want to confirm skill loading.",
+          "verifyNote": "If search.py returns guidelines, Python 3 and the local CSV files work. Start a fresh Claude Code session from the repo root, because running sessions do not hot-load newly added skills.",
           "invocationTitle": "Automatic activation & prompt patterns in Claude Code",
-          "invocationLead": "Unlike slash-triggered editors, Claude Code automatically detects UI/UX requests and activates .claude/skills/ui-ux-pro-max/ when your prompt clearly describes a frontend surface, product domain, and visual goal.",
-          "invocationCalloutTitle": "No slash prefix needed—just be specific",
-          "invocationCalloutBody": "Chat naturally in Claude Code without a / or $ prefix. If a short prompt doesn't trigger the skill, explicitly mention 'use UI UX Pro Max' and name your product domain, target page, and framework.",
+          "invocationLead": "Claude Code does not need a slash prefix. Describe the screen, product domain, and visual constraints plainly and it activates .claude/skills/ui-ux-pro-max/ on its own.",
+          "invocationCalloutTitle": "No / or $ prefix needed",
+          "invocationCalloutBody": "Just describe the UI task. If a short prompt misses the skill, add \"use UI UX Pro Max\" and state the product, page, and framework.",
           "prompts": [
             {
-              "title": "1. End-to-end SaaS landing page with design-system plan",
-              "scenario": "Use at the start of a greenfield frontend task so Claude Code establishes typography, palette, and section hierarchy before creating files.",
+              "title": "1. New SaaS landing page with a saved design plan",
+              "scenario": "Use at the start of a new frontend so Claude Code locks in typography, palette, and section order before creating files.",
               "prompt": "Build a landing page for a developer API monitoring SaaS in Next.js + Tailwind CSS. Include hero, live status preview, feature bento grid, pricing, and WCAG AA contrast in both light and dark modes.",
               "tip": "Ask Claude Code to print the design system summary first and persist it with --persist -p \"<project>\" before generating components."
             },
             {
               "title": "2. Full-stack dashboard + explicit shadcn/ui stack search",
-              "scenario": "Use when building complex interactive UIs where both visual reasoning and component-level accessibility rules matter.",
+              "scenario": "Use for dense dashboards where both layout decisions and component accessibility matter.",
               "prompt": "Use UI UX Pro Max to design and implement a B2B treasury analytics dashboard in Next.js + shadcn/ui. Dense KPI header, filterable transactions table with tabular numerals, colorblind-safe charts, and skeleton loading states.",
               "tip": "Remind Claude Code to run --design-system and --stack shadcn as two separate search.py queries so stack guidelines are not skipped."
             },
             {
               "title": "3. Retheming an existing app via MASTER.md + page overrides",
-              "scenario": "Use when refining specific routes in a live repo without introducing inconsistent tokens across pages.",
+              "scenario": "Use when updating specific routes in a live repo without breaking existing tokens.",
               "prompt": "Read design-system/acme/MASTER.md and design-system/acme/pages/pricing.md. Update only the pricing tiers and FAQ accordion to follow those tokens, then verify contrast and run pnpm run lint.",
               "tip": "Review small component groups per turn and inspect both light and dark modes after each change."
             }
           ],
-          "workflowTitle": "Claude Code workflow & CLAUDE.md architecture",
-          "workflowLead": "Keeping CLAUDE.md, .claude/skills/ui-ux-pro-max/, and design-system/<project-slug>/MASTER.md cleanly separated makes long Claude Code sessions far more predictable.",
+          "workflowTitle": "Working with CLAUDE.md",
+          "workflowLead": "Split build rules and design tokens cleanly between CLAUDE.md and MASTER.md so neither file gets bloated.",
           "workflowTips": [
             {
-              "title": "Divide responsibilities between CLAUDE.md and MASTER.md",
-              "body": "Put build commands, repo conventions, and architecture notes in CLAUDE.md. Keep visual palettes, font pairings, and page overrides inside design-system/<project-slug>/MASTER.md and reference its path from CLAUDE.md."
+              "title": "Keep visual tokens out of CLAUDE.md",
+              "body": "Put build commands, repo conventions, and architecture notes in CLAUDE.md. Put palettes, font pairings, and page overrides in design-system/<project-slug>/MASTER.md and point CLAUDE.md to it."
             },
             {
-              "title": "Start a new Claude Code session after installation",
-              "body": "If Claude Code was already running when you executed uipro init --ai claude, exit and restart the session from the repository root so it discovers .claude/skills/ui-ux-pro-max/."
+              "title": "Restart Claude Code after installing",
+              "body": "If Claude Code was already open when you ran uipro init --ai claude, exit and start a new session from the repo root so it picks up .claude/skills/ui-ux-pro-max/."
             },
             {
-              "title": "Run --design-system and --stack in two commands",
-              "body": "In CLI 2.15.0, the --design-system branch takes precedence over --stack. Run python3 .claude/skills/ui-ux-pro-max/scripts/search.py with --design-system first, then run a separate --stack query (such as --stack nextjs or --stack shadcn)."
-            },
-            {
-              "title": "Choose project-local vs ~/.claude/skills/ intentionally",
-              "body": "Use --global (~/.claude/skills/) for solo speed across every repo, or commit project-local .claude/skills/ui-ux-pro-max/ when teammates need reproducible outputs on shared branches."
+              "title": "Pick local vs ~/.claude/skills/ on purpose",
+              "body": "Use --global (~/.claude/skills/) for personal speed across repos. Commit project-local .claude/skills/ui-ux-pro-max/ when a team needs the same revision on shared branches."
             }
           ],
           "faq": [
             {
-              "q": "Why isn't Claude Code activating UI UX Pro Max automatically?",
-              "a": "Check three common causes: (1) Claude Code was already open before you ran uipro init --ai claude—restart the session; (2) you launched Claude Code from a subdirectory instead of the repo root containing .claude/skills/ui-ux-pro-max/; (3) your prompt was too vague—explicitly ask Claude Code to use UI UX Pro Max and state the product and page type."
-            },
-            {
               "q": "What is the difference between npm install -g and uipro init --ai claude --global?",
-              "a": "npm install -g ui-ux-pro-max-cli installs the uipro CLI binary on your machine. uipro init --ai claude --global installs the skill files into ~/.claude/skills/ so Claude Code can access them across repositories."
+              "a": "npm install -g ui-ux-pro-max-cli@2.15.0 installs the uipro binary on PATH; uipro init --ai claude --global writes the skill files into ~/.claude/skills/ui-ux-pro-max/ for personal cross-repo reuse."
             },
             {
-              "q": "How do I use UI UX Pro Max with CLAUDE.md without conflicts?",
-              "a": "Avoid hardcoding conflicting colors or fonts inside CLAUDE.md. Instead, add a short instruction in CLAUDE.md pointing Claude Code to design-system/<project-slug>/MASTER.md (and relevant pages/<page>.md overrides) whenever working on UI tasks."
+              "q": "Why must I start a new Claude Code session after running uipro init --ai claude?",
+              "a": "Claude Code scans .claude/skills/ and ~/.claude/skills/ when a session starts. Restarting from the repository root ensures the newly generated SKILL.md is discovered immediately."
             },
             {
-              "q": "Can I pin a specific upstream version or downgrade safely?",
-              "a": "Yes. Run npm view ui-ux-pro-max-cli versions --json to pick an exact npm package version, install that version, back up any local edits, and rerun uipro init --ai claude --force."
+              "q": "How do I pin or roll back to a specific CLI version for Claude Code?",
+              "a": "Inspect available versions with npm view ui-ux-pro-max-cli versions --json, install the exact version you want, back up any custom edits in .claude/skills/, and run uipro init --ai claude --force."
             }
-          ]
+          ],
+          "quickTitle": "Quick Claude Code setup via CLI 2.15.0",
+          "layoutTitle": "Claude Code .claude/skills/ layout & built-in Quick Reference",
+          "layoutBody": "CLI 2.15.0 writes .claude/skills/ui-ux-pro-max/SKILL.md with the built-in Quick Reference section enabled, plus data/, scripts/search.py, and six sub-skills under .claude/skills/. For a fuller comparison of plain prompts, CLAUDE.md, and skills, see the Claude Code workflow guide linked below.",
+          "persistTitle": "Claude Code API SaaS dark mode & shadcn/ui commands",
+          "faqTitle": "Claude Code .claude/skills/ & activation FAQ"
         }
       }
     }
@@ -2009,7 +1933,8 @@
     "close": "Close",
     "mode": {
       "light": "Light",
-      "dark": "Dark"
+      "dark": "Dark",
+      "all": "All Modes"
     },
     "colors": "Colors:",
     "loadMore": "Load More",
@@ -2025,7 +1950,56 @@
       "Open Source",
       "Claude Code Compatible",
       "Unofficial multilingual translation"
-    ]
+    ],
+    "colorRoles": {
+      "primary": "Primary",
+      "secondary": "Secondary",
+      "cta": "CTA"
+    },
+    "categories": {
+      "all": "All",
+      "saas": "SaaS",
+      "aiChatbot": "AI / Chatbot",
+      "ecommerce": "E-commerce",
+      "fintechCrypto": "Fintech / Crypto",
+      "healthcare": "Healthcare",
+      "creative": "Creative",
+      "education": "Education",
+      "realEstate": "Real Estate",
+      "gaming": "Gaming",
+      "foodRestaurant": "Food & Restaurant",
+      "fitness": "Fitness",
+      "travel": "Travel",
+      "nftWeb3": "NFT / Web3",
+      "beautySpa": "Beauty & Spa",
+      "developerTools": "Developer Tools",
+      "entertainment": "Entertainment",
+      "legal": "Legal",
+      "events": "Events",
+      "petServices": "Pet Services",
+      "other": "Other"
+    },
+    "usageGuide": {
+      "title": "How to use these 39 references",
+      "lead": "Each card opens an external demo hosted by the upstream project. Demo titles and prompts stay in their original English so you can match them directly.",
+      "items": [
+        {
+          "title": "Filter by industry and mode first",
+          "body": "Pick your product category and light or dark mode. Comparing real pages shows how much whitespace and accent color actually works."
+        },
+        {
+          "title": "Check the palette and starting prompt",
+          "body": "Hover the three dots for Primary, Secondary, and CTA hex codes. Click Show Prompt to inspect how the original prompt was phrased."
+        },
+        {
+          "title": "Write your own MASTER.md",
+          "body": "Don't copy demo HTML verbatim. Once you know the direction, run --design-system --persist to save a local token file for your repo."
+        }
+      ],
+      "dsgLink": "Design System Generator docs",
+      "cliLink": "Install CLI 2.15.0",
+      "tutorialsLink": "5-step tutorial"
+    }
   },
   "feedback": {
     "title": "Was this page helpful?",
@@ -2102,7 +2076,43 @@
     "metaTitle": "Step-by-Step UI Tutorials & Walkthroughs",
     "metaDescription": "Hands-on tutorials for shipping real UIs with UI UX Pro Max Skill: build a 5-step SaaS landing page, choose palettes, iterate prompts, and verify UX.",
     "stepsOverviewTitle": "Included walkthrough steps",
-    "viewSeries": "Open full series"
+    "viewSeries": "Open full series",
+    "hub": {
+      "eyebrow": "Step-by-step builds",
+      "intro": "Build a real page from scratch: pick the style and colors first, write the first prompt, fix one detail at a time, and check the result in a browser.",
+      "totalReadTime": "About {n} min total",
+      "startStepOne": "Start Step 01",
+      "outcomesTitle": "What you do across the 5 steps",
+      "outcomes": [
+        "Pick the style, palette, and fonts before generating any HTML",
+        "Write a concrete first Hero prompt instead of vague adjectives",
+        "Fix one broken detail per turn without asking for a full rewrite",
+        "Use real numbers and readable charts instead of filler cards",
+        "Check contrast, 375px width, and keyboard focus before shipping"
+      ],
+      "prepTitle": "Before you start",
+      "prepSubtitle": "These walkthroughs assume the local skill runs on your machine and you check each pass in a real browser.",
+      "cards": [
+        {
+          "kind": "install",
+          "title": "1. Set up CLI 2.15.0 and Python 3",
+          "body": "Install the skill for your editor (Claude Code, Cursor, Codex, Antigravity, Windsurf, Copilot, Kiro, or Qoder) before Step 01.",
+          "cta": "Installation guide"
+        },
+        {
+          "kind": "method",
+          "title": "2. Keep the 6-step prompt checklist open",
+          "body": "Use the prompt checklist when you adapt these steps to your own pages.",
+          "cta": "Prompt checklist"
+        },
+        {
+          "kind": "examples",
+          "title": "3. Skim the 39 external demos",
+          "body": "Filter by industry and light or dark mode to get a feel for spacing and accent restraint.",
+          "cta": "Browse examples"
+        }
+      ]
+    }
   },
   "provenance": {
     "identity": "An unofficial multilingual translation site for UI UX Pro Max Skill. We translate and organize documentation; the original authors maintain the skill, CLI and datasets. We are not affiliated with or endorsed by the original project.",

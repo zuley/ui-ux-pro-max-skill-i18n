@@ -1,63 +1,84 @@
 ---
 title: "Checklist prompt thiết kế AI UI và hệ thống Design Token hoàn chỉnh"
-seoTitle: "AI UI Design Prompt: Checklist & Hệ thống Token hoàn chỉnh"
-summary: "Quy trình 6 bước viết prompt thiết kế UI cho AI, kết nối ràng buộc Anti-AI Slop, chọn phong cách, Design Tokens, độ tương phản dark/light và bố cục landing page."
+seoTitle: "AI UI Design Prompt: Checklist & Hệ thống Token"
+summary: "6 quyết định cần chốt trước khi nhờ AI viết UI: danh sách cấm, giới hạn phong cách, Design Tokens, tương phản sáng/tối, cặp font và thứ tự section."
 date: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-27
 tags: [prompt, design-system, design-tokens, tailwind]
 relatedSlugs: [avoiding-ai-slop, claude-code-ui-ux-skills-guide, design-tokens-before-components]
 faq:
-  - q: "Mỗi prompt thiết kế UI cho AI nên có tối thiểu những thông tin nào?"
-    a: "Cần 4 yếu tố: lĩnh vực sản phẩm, loại màn hình mục tiêu, giới hạn phong cách kèm danh sách cấm, và bộ semantic token cho nền, chữ và viền."
-  - q: "Tại sao cần định nghĩa Design Tokens trước khi sinh component?"
-    a: "Định nghĩa biến CSS trước giúp AI không tự viết mã màu rời rạc và mâu thuẫn giữa các component."
+  - q: "Một prompt viết UI cho AI nên có tối thiểu 4 thông tin nào?"
+    a: "Lĩnh vực sản phẩm, loại màn hình (landing page, dashboard, thanh toán), phong cách kèm danh sách cấm, và bộ biến màu cho nền, chữ, viền."
+  - q: "Tại sao cần viết Design Tokens trước khi sinh component?"
+    a: "Chốt biến CSS trước giúp mô hình không tự rải hàng chục mã màu hex và tông xám mâu thuẫn nhau trong component."
+  - q: "Làm sao sửa giao diện AI tạo ra mà không làm vỡ bố cục?"
+    a: "Mỗi lượt chỉ sửa một thứ (khoảng cách, độ tương phản hoặc cỡ chữ) thay vì bảo mô hình thiết kế lại cả trang."
 author: team
 contentKind: editorial
-reviewedAt: 2026-12-25
+reviewedAt: 2026-12-27
 ---
 
-Phần lớn giao diện AI thiếu sắc nét đều bắt nguồn từ một prompt quá chung chung như `"làm giao diện hiện đại, sạch đẹp"`. Trang tổng hợp này kết nối toàn bộ 6 giai đoạn thiết kế UI thực chiến trên trang thành một checklist duy nhất cho Claude Code, Cursor, Windsurf và Codex.
+Đa số giao diện AI trông rập khuôn đều hỏng ngay từ câu đầu tiên. Chỉ gõ `"làm giao diện hiện đại, sạch đẹp"` là bạn giao hết bố cục, font chữ, tương phản và bảng màu cho mô hình đoán, và kết quả thường vẫn là gradient tím kèm `Inter`.
 
-## 6 giai đoạn trong hệ thống prompt AI UI
+Bài này gom 6 hướng dẫn UI trên trang thành một checklist dùng chung cho Claude Code, Cursor, Windsurf và Codex.
 
-1. **Loại bỏ mẫu mặc định trước** — Thay tính từ mơ hồ bằng tham chiếu cụ thể và danh sách cấm. Xem [Anti-AI Slop Prompt: 7 kỹ thuật](/vi/blog/avoiding-ai-slop/).
-2. **Chọn một phong cách có ranh giới rõ ràng** — Ưu tiên Flat 2.0 cho màn hình nhiều dữ liệu; giới hạn glassmorphism và bổ sung `@supports`. Xem [Glassmorphism vs Neumorphism vs Flat UI](/vi/blog/glassmorphism-neumorphism-flat/).
-3. **Chốt semantic design tokens trước component** — Khai báo biến nền, bề mặt, viền và màu nhấn trước khi dựng thẻ hay nút. Xem [Token trước component](/vi/blog/design-tokens-before-components/).
-4. **Kiểm soát tương phản riêng cho Light & Dark mode** — Tránh chữ xám nhạt ở light mode và nền đen bệt ở dark mode. Xem [Dịch xám-trên-trắng](/vi/blog/the-gray-on-white-epidemic/) và [Thiết kế Dark Mode UI](/vi/blog/dark-mode-thats-actually-dark/).
-5. **Phân vai cặp font chữ** — Vượt qua font `Inter` mặc định và kiểm tra đầy đủ dấu tiếng Việt (`latin-ext`). Xem [Ngoài Inter: cách chọn cặp font](/vi/blog/font-pairing-beyond-inter/).
-6. **Sắp xếp section landing page theo mạch tạo niềm tin** — Xem [Thứ tự section là lập luận về lòng tin](/vi/blog/landing-page-section-order/).
+## 6 việc cần chốt trước khi sinh giao diện
 
-## Mẫu prompt đặc tả UI tổng hợp sao chép nhanh
+Đi theo đúng thứ tự này; mỗi mục đều có bài viết chi tiết kèm mẫu prompt:
+
+1. **Viết danh sách cấm trước.** Thay chữ `"hiện đại"` bằng một trang tham chiếu thật, lưới khoảng cách và những thứ tuyệt đối không dùng. Xem [Anti-AI Slop Prompt: 7 kỹ thuật](/vi/blog/avoiding-ai-slop/).
+2. **Chọn một phong cách và khoanh vùng rõ.** Màn hình nhiều dữ liệu cứ lấy Flat 2.0 làm mặc định; nếu dùng glassmorphism hay neumorphism, chỉ áp cho vài vùng cụ thể và thêm `@supports`. Xem [Glassmorphism vs Neumorphism vs Flat UI](/vi/blog/glassmorphism-neumorphism-flat/).
+3. **Khai báo token trước component.** Viết biến CSS cho nền, bề mặt, viền 1px, chữ chính/phụ và màu nhấn trước khi tạo thẻ hay nút. Xem [Token trước component](/vi/blog/design-tokens-before-components/).
+4. **Kiểm tra Light và Dark mode riêng biệt.** Tránh chữ xám mờ trên nền trắng ở light mode và màu nhấn đục trên nền đen kịt ở dark mode. Xem [Dịch xám-trên-trắng](/vi/blog/the-gray-on-white-epidemic/) và [Thiết kế Dark Mode UI](/vi/blog/dark-mode-thats-actually-dark/).
+5. **Chia rõ vai trò từng font chữ.** Đừng mặc định dùng `Inter` cho mọi chỗ; tách font tiêu đề, nội dung và chữ số, đồng thời kiểm tra dấu tiếng Việt (`latin-ext`). Xem [Ngoài Inter: cách chọn cặp font](/vi/blog/font-pairing-beyond-inter/).
+6. **Xếp section landing page theo câu hỏi của người đọc.** Sắp Hero, bằng chứng, quy trình, ví dụ và CTA theo mạch tạo niềm tin. Xem [Thứ tự section là lập luận về lòng tin](/vi/blog/landing-page-section-order/).
+
+## Khung prompt khởi đầu sao chép nhanh
+
+Bắt đầu từ mẫu dưới đây rồi thay các phần trong ngoặc vuông theo dự án của bạn (hoặc tra gợi ý từ [Trình tạo Design System](/vi/docs/design-system-generator/)):
 
 <CodeBlock
-  title="Mẫu prompt đặc tả UI đầy đủ"
+  title="Mẫu prompt đặc tả UI khởi đầu"
   language="text"
   code={`Product & Surface:
 - Product: [B2B developer analytics platform]
 - Surface: [Marketing landing page + interactive metrics preview]
-- Stack: [Next.js + Tailwind CSS v4 + semantic HTML]
+- Stack: [Next.js + Tailwind CSS v4 + accessible semantic HTML]
 
 Visual Style & Prohibitions:
-- Style: Flat 2.0 with 1px hairline borders; glassmorphism only on sticky header
-- Forbidden: Inter/Roboto defaults, purple-indigo gradients, 3-up icon feature cards
+- Style: Flat 2.0 with subtle 1px hairline borders; glassmorphism limited to sticky header only
+- Forbidden: Inter/Roboto defaults, purple-indigo hero gradients, 3-up icon feature rows, heavy drop shadows
 
-Tokens (define CSS custom properties FIRST):
-- Light canvas: #F8FAFC | surface: #FFFFFF | text: #0F172A | muted: #475569
-- Dark canvas: #0F172A | surface: #182235 | elevated: #22304A | text: #E5ECF6
-- Accent: #2563EB (light) / #60A5FA (dark) — primary CTA only`}
+Tokens (define in CSS custom properties FIRST):
+- Light canvas: #F8FAFC | surface: #FFFFFF | primary text: #0F172A | muted text: #475569
+- Dark canvas: #0F172A | surface: #182235 | elevated: #22304A | primary text: #E5ECF6
+- Accent: #2563EB (light) / #60A5FA (dark) — primary CTA and active states only
+- Fonts: Space Grotesk (headings) + DM Sans (body) + JetBrains Mono (code/tabular numbers)
+
+Section Sequence & Verification:
+- Order: Specific value hero -> concrete proof -> 3-step workflow -> real data preview -> focused CTA
+- Verify >=4.5:1 contrast for body copy, >=44px mobile tap targets, and prefers-reduced-motion support`}
 />
+
+## 6 mục kiểm tra trên trình duyệt trước khi gộp mã
+
+Mở trang trên trình duyệt thật và rà nhanh 6 điểm sau trước khi phát hành:
 
 <Checklist
   storageKey="blog-ai-ui-master-checklist-vi"
-  title="6 bước kiểm tra trình duyệt trước khi phát hành"
+  title="Kiểm tra trên trình duyệt trước khi đăng"
   items={[
-    { id: 'tokens', label: 'Không còn mã màu cứng rải rác — mọi bề mặt và chữ dùng semantic tokens' },
-    { id: 'contrast', label: 'Cả light và dark mode đều đạt tương phản WCAG AA (>=4.5:1 cho chữ nội dung)' },
-    { id: 'hierarchy', label: 'Mỗi màn hình chỉ có một điểm nhấn thị giác chính rõ ràng' },
-    { id: 'type', label: 'Phân tách rõ font tiêu đề, nội dung và chữ số monospace; dấu tiếng Việt hiển thị chuẩn' },
-    { id: 'mobile', label: 'Kiểm tra ở chiều rộng 375px không tràn ngang, nút chạm >=44px' },
-    { id: 'motion', label: 'Hỗ trợ focus bàn phím và tôn trọng prefers-reduced-motion' }
+    { id: 'tokens', label: 'Không còn mã màu cứng rải rác; nền, chữ và viền đều dùng biến ngữ nghĩa' },
+    { id: 'contrast', label: 'Cả light và dark mode đạt WCAG AA (>=4.5:1 cho chữ thường, >=3:1 cho chữ lớn và nút)' },
+    { id: 'hierarchy', label: 'Mỗi màn hình có một điểm nhấn chính rõ ràng, bỏ thẻ trang trí thừa' },
+    { id: 'type', label: 'Font tiêu đề, nội dung và số monospace rõ nét, dấu tiếng Việt không lỗi' },
+    { id: 'mobile', label: 'Không tràn ngang ở chiều rộng 375px và nút bấm tối thiểu 44px' },
+    { id: 'motion', label: 'Focus bàn phím rõ ràng và hiệu ứng tôn trọng prefers-reduced-motion' }
   ]}
 />
 
-Tiếp tục thực hành với [UI UX Skill cho Claude Code](/vi/blog/claude-code-ui-ux-skills-guide/), [Hướng dẫn dựng landing page SaaS 5 bước](/vi/tutorials/build-a-saas-landing/) và [thư viện 39+ ví dụ thực tế](/vi/examples/).
+## Bước tiếp theo
+
+- **Đang dùng Claude Code?** Đọc [UI UX Skill cho Claude Code](/vi/blog/claude-code-ui-ux-skills-guide/) hoặc mở [Hướng dẫn cài đặt CLI](/vi/docs/cli-reference/).
+- **Muốn tự tay làm trọn một trang?** Làm theo [Hướng dẫn dựng landing page SaaS 5 bước](/vi/tutorials/build-a-saas-landing/).
+- **Cần tham khảo giao diện theo ngành?** Xem [39 mẫu demo bên ngoài](/vi/examples/) và [Mẫu prompt sử dụng](/vi/docs/examples/).

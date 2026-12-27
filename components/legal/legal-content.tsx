@@ -106,40 +106,48 @@ const copy: Record<LegalLocale, Record<LegalPage, PageCopy>> = {
       ]
     },
     contact: {
-      "title": "Contact",
-      "description": "For translation or website errors, use the site feedback link below. For skill or CLI defects, use the upstream project link. This site does not provide official product support.",
-      "updated": "2026-11-03",
-      "sections": [
+      title: 'Contact',
+      description: 'Where to report translation fixes, broken links, privacy questions, or upstream CLI bugs.',
+      updated: '2026-12-27',
+      sections: [
         {
-          "title": "Unofficial multilingual translation",
-          "body": [
-            "An unofficial multilingual translation site for UI UX Pro Max Skill. We translate and organize documentation; the original authors maintain the skill, CLI and datasets. We are not affiliated with or endorsed by the original project.",
-            "For translation or website errors, use the site feedback link below. For skill or CLI defects, use the upstream project link. This site does not provide official product support."
+          title: 'Choose the right feedback channel',
+          body: [
+            'Translation typos, broken links, layout bugs, or missing localization on ui-ux-pro-max-skill.com belong on the independent translation repository issue tracker linked below.',
+            'Bugs in the uipro CLI, Python search script, CSV design catalogs, or assistant templates belong on the upstream Next Level Builder repository, because this site does not maintain the upstream package.'
+          ]
+        },
+        {
+          title: 'What to include when reporting a website issue',
+          body: [
+            'Include the full page URL, language version (en, zh, vi, ja, or hi), the quoted sentence or screenshot, and the suggested correction so maintainers can verify and patch it quickly.'
+          ]
+        },
+        {
+          title: 'Privacy, copyright, and advertising inquiries',
+          body: [
+            `For privacy questions, rights attribution corrections, or ad-serving reports, email ${supportEmail}. Responses are handled on a best-effort schedule by volunteer maintainers; this site does not offer official product support.`
           ]
         }
       ]
     },
     about: {
-      "title": "About This Site",
-      "description": "An unofficial multilingual translation site for UI UX Pro Max Skill. We translate and organize documentation; the original authors maintain the skill, CLI and datasets. We are not affiliated with or endorsed by the original project.",
-      "updated": "2026-11-03",
-      "sections": [
+      title: 'About This Site',
+      description: 'An unofficial multilingual translation site for UI UX Pro Max Skill. We translate and organize documentation; the original authors maintain the skill, CLI and datasets. We are not affiliated with or endorsed by the original project.',
+      updated: '2026-12-27',
+      sections: [
         {
-          "title": "Independent translation maintainers",
-          "body": [
-            "An unofficial multilingual translation site for UI UX Pro Max Skill. We translate and organize documentation; the original authors maintain the skill, CLI and datasets. We are not affiliated with or endorsed by the original project."
+          title: 'Independent translation maintainers',
+          body: [
+            'An unofficial multilingual translation site for UI UX Pro Max Skill. We translate and organize documentation; the original authors maintain the skill, CLI and datasets. We are not affiliated with or endorsed by the original project.',
+            'Documentation pages, assistant setup guides, and catalog counts are verified against the published ui-ux-pro-max-cli@2.15.0 release rather than unreleased development branches.'
           ]
         },
         {
-          "title": "Unofficial multilingual translation",
-          "body": [
-            "We distinguish upstream references from site learning material. Where the original publication source cannot be verified, the page says so. AI tools may assist translation and consistency checks; this is not a claim of review or endorsement by the original authors."
-          ]
-        },
-        {
-          "title": "About This Site",
-          "body": [
-            "For translation or website errors, use the site feedback link below. For skill or CLI defects, use the upstream project link. This site does not provide official product support."
+          title: 'Editorial provenance & transparency',
+          body: [
+            'Every article and documentation page distinguishes upstream CLI references from independent learning notes. Where the original publication source of an archived learning note cannot be verified, the page marks it explicitly instead of claiming official translation status.',
+            'AI tools may assist translation and cross-locale consistency checks; final publication on this site is never a claim of review or endorsement by the original authors.'
           ]
         }
       ]
@@ -218,40 +226,48 @@ const copy: Record<LegalLocale, Record<LegalPage, PageCopy>> = {
       ]
     },
     contact: {
-      "title": "संपर्क",
-      "description": "अनुवाद या वेबसाइट की त्रुटि के लिए नीचे साइट फ़ीडबैक लिंक इस्तेमाल करें। Skill या CLI की समस्या मूल परियोजना को भेजें। यह साइट आधिकारिक उत्पाद समर्थन नहीं देती।",
-      "updated": "2026-11-03",
-      "sections": [
+      title: 'संपर्क और समस्या रिपोर्टिंग',
+      description: 'अनुवाद सुधार, टूटे लिंक, गोपनीयता प्रश्नों या मूल CLI बग के लिए सही चैनल चुनें।',
+      updated: '2026-12-27',
+      sections: [
         {
-          "title": "अनौपचारिक बहुभाषी अनुवाद",
-          "body": [
-            "यह UI UX Pro Max Skill की अनौपचारिक बहुभाषी अनुवाद साइट है। हम दस्तावेज़ों का अनुवाद और संकलन करते हैं; skill, CLI और datasets मूल लेखक संभालते हैं। साइट मूल परियोजना से संबद्ध या आधिकारिक रूप से समर्थित नहीं है।",
-            "अनुवाद या वेबसाइट की त्रुटि के लिए नीचे साइट फ़ीडबैक लिंक इस्तेमाल करें। Skill या CLI की समस्या मूल परियोजना को भेजें। यह साइट आधिकारिक उत्पाद समर्थन नहीं देती।"
+          title: 'सही फ़ीडबैक चैनल चुनें',
+          body: [
+            'ui-ux-pro-max-skill.com पर अनुवाद त्रुटियों, टूटे लिंक, लेआउट बग या स्थानीयकरण सुधार के लिए नीचे दिए गए स्वतंत्र अनुवाद रिपॉजिटरी के GitHub Issues का उपयोग करें।',
+            'uipro CLI, Python सर्च स्क्रिप्ट, CSV डिज़ाइन कैटलॉग या असिस्टेंट टेम्पलेट से जुड़ी समस्याओं के लिए मूल Next Level Builder रिपॉजिटरी में रिपोर्ट करें, क्योंकि यह साइट मूल पैकेज का रखरखाव नहीं करती।'
+          ]
+        },
+        {
+          title: 'वेबसाइट त्रुटि रिपोर्ट करते समय क्या शामिल करें',
+          body: [
+            'कृपया पूरा पेज URL, भाषा संस्करण (en, zh, vi, ja या hi), त्रुटिपूर्ण वाक्य या स्क्रीनशॉट तथा सुझाया गया सुधार शामिल करें ताकि सुधार जल्दी सत्यापित हो सके।'
+          ]
+        },
+        {
+          title: 'गोपनीयता, कॉपीराइट और विज्ञापन प्रश्न',
+          body: [
+            `गोपनीयता अनुरोधों, स्रोत श्रेय सुधार या विज्ञापन संबंधी प्रश्नों के लिए ${supportEmail} पर ईमेल करें। उत्तर स्वयंसेवी अनुरक्षकों द्वारा यथासंभव समय पर दिए जाते हैं; यह साइट आधिकारिक उत्पाद समर्थन नहीं देती।`
           ]
         }
       ]
     },
     about: {
-      "title": "इस site के बारे में",
-      "description": "यह UI UX Pro Max Skill की अनौपचारिक बहुभाषी अनुवाद साइट है। हम दस्तावेज़ों का अनुवाद और संकलन करते हैं; skill, CLI और datasets मूल लेखक संभालते हैं। साइट मूल परियोजना से संबद्ध या आधिकारिक रूप से समर्थित नहीं है।",
-      "updated": "2026-11-03",
-      "sections": [
+      title: 'इस site के बारे में',
+      description: 'यह UI UX Pro Max Skill की अनौपचारिक बहुभाषी अनुवाद साइट है। हम दस्तावेज़ों का अनुवाद और संकलन करते हैं; skill, CLI और datasets मूल लेखक संभालते हैं। साइट मूल परियोजना से संबद्ध या आधिकारिक रूप से समर्थित नहीं है।',
+      updated: '2026-12-27',
+      sections: [
         {
-          "title": "स्वतंत्र अनुवाद अनुरक्षक",
-          "body": [
-            "यह UI UX Pro Max Skill की अनौपचारिक बहुभाषी अनुवाद साइट है। हम दस्तावेज़ों का अनुवाद और संकलन करते हैं; skill, CLI और datasets मूल लेखक संभालते हैं। साइट मूल परियोजना से संबद्ध या आधिकारिक रूप से समर्थित नहीं है।"
+          title: 'स्वतंत्र अनुवाद अनुरक्षक',
+          body: [
+            'यह UI UX Pro Max Skill की अनौपचारिक बहुभाषी अनुवाद साइट है। हम दस्तावेज़ों का अनुवाद और संकलन करते हैं; skill, CLI और datasets मूल लेखक संभालते हैं। साइट मूल परियोजना से संबद्ध या आधिकारिक रूप से समर्थित नहीं है।',
+            'दस्तावेज़, असिस्टेंट सेटअप गाइड और कैटलॉग संख्याएँ अप्रकाशित शाखाओं के बजाय प्रकाशित ui-ux-pro-max-cli@2.15.0 रिलीज़ से सत्यापित की जाती हैं।'
           ]
         },
         {
-          "title": "अनौपचारिक बहुभाषी अनुवाद",
-          "body": [
-            "हम मूल संदर्भ और साइट की अध्ययन सामग्री अलग रखते हैं। मूल प्रकाशन स्रोत सत्यापित न हो तो पेज पर बताया जाता है। AI अनुवाद और संगति जाँच में सहायता कर सकता है; यह मूल लेखक की समीक्षा या स्वीकृति का दावा नहीं है।"
-          ]
-        },
-        {
-          "title": "इस site के बारे में",
-          "body": [
-            "अनुवाद या वेबसाइट की त्रुटि के लिए नीचे साइट फ़ीडबैक लिंक इस्तेमाल करें। Skill या CLI की समस्या मूल परियोजना को भेजें। यह साइट आधिकारिक उत्पाद समर्थन नहीं देती।"
+          title: 'स्रोत पारदर्शिता और संपादकीय नीति',
+          body: [
+            'हम मूल संदर्भ और स्वतंत्र अध्ययन सामग्री को स्पष्ट रूप से अलग रखते हैं। जहाँ किसी संग्रहित लेख का मूल प्रकाशन स्रोत सत्यापित नहीं हो सकता, वहाँ पेज इसे स्पष्ट रूप से दर्शाता है।',
+            'AI उपकरण अनुवाद और भाषा संगति जाँच में सहायता कर सकते हैं; यह मूल लेखकों की समीक्षा या स्वीकृति का दावा नहीं है।'
           ]
         }
       ]
@@ -328,40 +344,48 @@ const copy: Record<LegalLocale, Record<LegalPage, PageCopy>> = {
       ]
     },
     contact: {
-      "title": "联系",
-      "description": "翻译或网页错误请使用下方本站反馈入口；技能或 CLI 缺陷请使用上游项目入口。本站不提供官方产品支持。",
-      "updated": "2026-11-03",
-      "sections": [
+      title: '联系与问题反馈',
+      description: '翻译纠错、网页故障、隐私联系或上游 CLI 缺陷，按下面对应入口提交。',
+      updated: '2026-12-27',
+      sections: [
         {
-          "title": "非官方多语言翻译",
-          "body": [
-            "本站是 UI UX Pro Max Skill 的非官方多语言翻译站，负责翻译与整理文档。技能、CLI 和数据集由原作者维护；本站与原项目无隶属关系，也不代表官方。",
-            "翻译或网页错误请使用下方本站反馈入口；技能或 CLI 缺陷请使用上游项目入口。本站不提供官方产品支持。"
+          title: '如何选择正确的反馈入口',
+          body: [
+            '涉及 ui-ux-pro-max-skill.com 的译文错误、错别字、死链、暗黑模式显示异常或本地化缺失，请提交到下方独立翻译站仓库的 GitHub Issues。',
+            '涉及 uipro CLI 安装、Python 检索脚本、CSV 知识库数据或上游助手模板的缺陷，请直接前往原项目 Next Level Builder 仓库反馈；本站不维护上游软件包。'
+          ]
+        },
+        {
+          title: '提交网页或翻译问题时请附带的信息',
+          body: [
+            '请提供完整页面 URL、语言版本（en / zh / vi / ja / hi）、原文片段或截图以及期望的修改建议，便于维护者快速定位并复核。'
+          ]
+        },
+        {
+          title: '隐私、署名与广告相关联系',
+          body: [
+            `如有隐私合规咨询、出处署名更正或广告展示问题，请发送邮件至 ${supportEmail}。本站由社区维护者按业余时间响应，不提供原项目的官方产品技术支持。`
           ]
         }
       ]
     },
     about: {
-      "title": "关于本站",
-      "description": "本站是 UI UX Pro Max Skill 的非官方多语言翻译站，负责翻译与整理文档。技能、CLI 和数据集由原作者维护；本站与原项目无隶属关系，也不代表官方。",
-      "updated": "2026-11-03",
-      "sections": [
+      title: '关于本站',
+      description: '本站是 UI UX Pro Max Skill 的非官方多语言翻译站，负责翻译与整理文档。技能、CLI 和数据集由原作者维护；本站与原项目无隶属关系，也不代表官方。',
+      updated: '2026-12-27',
+      sections: [
         {
-          "title": "独立翻译维护者",
-          "body": [
-            "本站是 UI UX Pro Max Skill 的非官方多语言翻译站，负责翻译与整理文档。技能、CLI 和数据集由原作者维护；本站与原项目无隶属关系，也不代表官方。"
+          title: '独立翻译维护者与版本基线',
+          body: [
+            '本站是 UI UX Pro Max Skill 的非官方多语言翻译站，负责翻译与整理文档。技能、CLI 和数据集由原作者维护；本站与原项目无隶属关系，也不代表官方。',
+            '站内文档、各 AI 助手接入指南以及目录统计数字均按已公开发布的 ui-ux-pro-max-cli@2.15.0 发布包逐项核对，不提前照搬未发布分支的特性。'
           ]
         },
         {
-          "title": "非官方多语言翻译",
-          "body": [
-            "本站区分上游参考资料与本站学习材料；原始发表来源无法核实时，会在页面说明。AI 工具可辅助翻译与一致性检查，这不代表原作者审核或背书。"
-          ]
-        },
-        {
-          "title": "关于本站",
-          "body": [
-            "翻译或网页错误请使用下方本站反馈入口；技能或 CLI 缺陷请使用上游项目入口。本站不提供官方产品支持。"
+          title: '内容来源标注与校对机制',
+          body: [
+            '本站严格区分上游文档参考与独立整理的学习笔记；对原始发表来源无法核实的归档学习材料，会在页面显式标明，不冒充官方译文。',
+            'AI 工具仅用于辅助翻译和五语言一致性检查，这不构成原作者对本站内容的审核、认可或背书。'
           ]
         }
       ]
@@ -440,40 +464,48 @@ const copy: Record<LegalLocale, Record<LegalPage, PageCopy>> = {
       ]
     },
     contact: {
-      "title": "Liên hệ",
-      "description": "Lỗi bản dịch hoặc trang web: dùng liên kết phản hồi của trang bên dưới. Lỗi skill hoặc CLI: dùng liên kết dự án gốc. Trang này không cung cấp hỗ trợ sản phẩm chính thức.",
-      "updated": "2026-11-03",
-      "sections": [
+      title: 'Liên hệ & Phân luồng phản hồi',
+      description: 'Chọn đúng kênh báo lỗi cho bản dịch, liên kết hỏng, yêu cầu quyền riêng tư hoặc lỗi CLI gốc.',
+      updated: '2026-12-27',
+      sections: [
         {
-          "title": "Bản dịch đa ngôn ngữ không chính thức",
-          "body": [
-            "Đây là trang dịch đa ngôn ngữ không chính thức về UI UX Pro Max Skill. Trang dịch và sắp xếp tài liệu; tác giả gốc duy trì skill, CLI và dữ liệu. Trang không trực thuộc hay được dự án gốc bảo trợ.",
-            "Lỗi bản dịch hoặc trang web: dùng liên kết phản hồi của trang bên dưới. Lỗi skill hoặc CLI: dùng liên kết dự án gốc. Trang này không cung cấp hỗ trợ sản phẩm chính thức."
+          title: 'Chọn đúng kênh gửi phản hồi',
+          body: [
+            'Lỗi dịch thuật, liên kết hỏng, lỗi hiển thị hoặc thiếu bản địa hoá trên ui-ux-pro-max-skill.com vui lòng mở issue tại kho mã nguồn bản dịch độc lập bên dưới.',
+            'Lỗi liên quan đến uipro CLI, tập lệnh tìm kiếm Python, bộ dữ liệu CSV hoặc mẫu trợ lý thuộc phạm vi kho mã nguồn gốc của Next Level Builder; trang này không duy trì gói phát hành gốc.'
+          ]
+        },
+        {
+          title: 'Thông tin nên đính kèm khi báo lỗi trang web',
+          body: [
+            'Hãy cung cấp URL trang đầy đủ, phiên bản ngôn ngữ (en, zh, vi, ja hoặc hi), đoạn văn bản hoặc ảnh chụp màn hình và gợi ý chỉnh sửa để người duy trì xác minh nhanh hơn.'
+          ]
+        },
+        {
+          title: 'Yêu cầu về quyền riêng tư, bản quyền và quảng cáo',
+          body: [
+            `Với câu hỏi về quyền riêng tư, đính chính nguồn trích dẫn hoặc báo cáo quảng cáo, vui lòng gửi email đến ${supportEmail}. Phản hồi được xử lý theo khả năng của nhóm tình nguyện và trang không cung cấp hỗ trợ sản phẩm chính thức.`
           ]
         }
       ]
     },
     about: {
-      "title": "Về trang này",
-      "description": "Đây là trang dịch đa ngôn ngữ không chính thức về UI UX Pro Max Skill. Trang dịch và sắp xếp tài liệu; tác giả gốc duy trì skill, CLI và dữ liệu. Trang không trực thuộc hay được dự án gốc bảo trợ.",
-      "updated": "2026-11-03",
-      "sections": [
+      title: 'Về trang này',
+      description: 'Đây là trang dịch đa ngôn ngữ không chính thức về UI UX Pro Max Skill. Trang dịch và sắp xếp tài liệu; tác giả gốc duy trì skill, CLI và dữ liệu. Trang không trực thuộc hay được dự án gốc bảo trợ.',
+      updated: '2026-12-27',
+      sections: [
         {
-          "title": "Nhóm duy trì bản dịch độc lập",
-          "body": [
-            "Đây là trang dịch đa ngôn ngữ không chính thức về UI UX Pro Max Skill. Trang dịch và sắp xếp tài liệu; tác giả gốc duy trì skill, CLI và dữ liệu. Trang không trực thuộc hay được dự án gốc bảo trợ."
+          title: 'Nhóm duy trì bản dịch & mốc phiên bản',
+          body: [
+            'Đây là trang dịch đa ngôn ngữ không chính thức về UI UX Pro Max Skill. Trang dịch và sắp xếp tài liệu; tác giả gốc duy trì skill, CLI và dữ liệu. Trang không trực thuộc hay được dự án gốc bảo trợ.',
+            'Tài liệu, hướng dẫn cài đặt theo từng trợ lý AI và số liệu danh mục được đối chiếu trực tiếp với bản phát hành ui-ux-pro-max-cli@2.15.0 thay vì các nhánh chưa phát hành.'
           ]
         },
         {
-          "title": "Bản dịch đa ngôn ngữ không chính thức",
-          "body": [
-            "Trang phân biệt tài liệu gốc và nội dung học tập. Nếu chưa xác minh được nguồn xuất bản ban đầu, trang sẽ ghi rõ. AI có thể hỗ trợ dịch và kiểm tra nhất quán; điều đó không có nghĩa tác giả gốc đã duyệt hay bảo trợ."
-          ]
-        },
-        {
-          "title": "Về trang này",
-          "body": [
-            "Lỗi bản dịch hoặc trang web: dùng liên kết phản hồi của trang bên dưới. Lỗi skill hoặc CLI: dùng liên kết dự án gốc. Trang này không cung cấp hỗ trợ sản phẩm chính thức."
+          title: 'Minh bạch nguồn nội dung',
+          body: [
+            'Trang phân biệt rõ tài liệu đối chiếu từ bản gốc và ghi chú học tập biên tập độc lập. Nếu bài học tập lưu trữ chưa xác minh được nguồn xuất bản ban đầu, trang sẽ ghi rõ thay vì nhận là bản dịch chính thức.',
+            'Công cụ AI có thể hỗ trợ dịch và kiểm tra tính nhất quán giữa 5 ngôn ngữ; điều đó không có nghĩa tác giả gốc đã duyệt hay bảo trợ nội dung.'
           ]
         }
       ]
@@ -552,40 +584,48 @@ const copy: Record<LegalLocale, Record<LegalPage, PageCopy>> = {
       ]
     },
     contact: {
-      "title": "お問い合わせ",
-      "description": "翻訳・サイトの誤りは下の当サイト窓口へ、スキル・CLI の不具合は上流プロジェクトへご報告ください。当サイトは公式サポートを提供しません。",
-      "updated": "2026-11-03",
-      "sections": [
+      title: 'お問い合わせ・報告窓口の使い分け',
+      description: '翻訳修正、リンク切れ、プライバシー関連、上流 CLI の不具合ごとに適切な窓口をご案内します。',
+      updated: '2026-12-27',
+      sections: [
         {
-          "title": "非公式多言語翻訳",
-          "body": [
-            "当サイトは UI UX Pro Max Skill の非公式多言語翻訳サイトです。文書の翻訳・整理を行い、スキル、CLI、データセットは原作者が管理します。原プロジェクトとは無関係で、公式の承認を受けていません。",
-            "翻訳・サイトの誤りは下の当サイト窓口へ、スキル・CLI の不具合は上流プロジェクトへご報告ください。当サイトは公式サポートを提供しません。"
+          title: '適切な報告先の選び方',
+          body: [
+            'ui-ux-pro-max-skill.com 上の誤訳、リンク切れ、表示崩れ、多言語対応の抜け漏れは、下記の独立翻訳サイト用 GitHub Issues へご報告ください。',
+            'uipro CLI 本体、Python 検索スクリプト、CSV カタログ、各 AI アシスタント向けテンプレートの不具合は、上流の Next Level Builder リポジトリへご報告ください（当サイトでは上流パッケージを保守していません）。'
+          ]
+        },
+        {
+          title: 'サイト不具合を報告する際にご記載いただきたい情報',
+          body: [
+            '対象ページの完全な URL、言語版（en / zh / vi / ja / hi）、該当箇所の引用またはスクリーンショット、修正案を添えていただくと検証・反映がスムーズです。'
+          ]
+        },
+        {
+          title: 'プライバシー・権利表記・広告に関するお問い合わせ',
+          body: [
+            `プライバシー関連のご質問、出典表記の訂正、広告表示に関するご連絡は ${supportEmail} までお送りください。対応はボランティア管理者によるベストエフォートであり、公式の製品サポートは提供していません。`
           ]
         }
       ]
     },
     about: {
-      "title": "このサイトについて",
-      "description": "当サイトは UI UX Pro Max Skill の非公式多言語翻訳サイトです。文書の翻訳・整理を行い、スキル、CLI、データセットは原作者が管理します。原プロジェクトとは無関係で、公式の承認を受けていません。",
-      "updated": "2026-11-03",
-      "sections": [
+      title: 'このサイトについて',
+      description: '当サイトは UI UX Pro Max Skill の非公式多言語翻訳サイトです。文書の翻訳・整理を行い、スキル、CLI、データセットは原作者が管理します。原プロジェクトとは無関係で、公式の承認を受けていません。',
+      updated: '2026-12-27',
+      sections: [
         {
-          "title": "独立した翻訳管理者",
-          "body": [
-            "当サイトは UI UX Pro Max Skill の非公式多言語翻訳サイトです。文書の翻訳・整理を行い、スキル、CLI、データセットは原作者が管理します。原プロジェクトとは無関係で、公式の承認を受けていません。"
+          title: '独立した翻訳管理者と検証ベースライン',
+          body: [
+            '当サイトは UI UX Pro Max Skill の非公式多言語翻訳サイトです。文書の翻訳・整理を行い、スキル、CLI、データセットは原作者が管理します。原プロジェクトとは無関係で、公式の承認を受けていません。',
+            'ドキュメント、AI アシスタント別の導入ガイド、カタログ件数は未公開ブランチではなく公開済みパッケージ ui-ux-pro-max-cli@2.15.0 に基づいて検証しています。'
           ]
         },
         {
-          "title": "非公式多言語翻訳",
-          "body": [
-            "上流の参考資料と当サイトの学習資料を区別します。初出が確認できない場合はページに明記します。AI が翻訳や整合性確認を補助することがありますが、原作者のレビューや承認を意味しません。"
-          ]
-        },
-        {
-          "title": "このサイトについて",
-          "body": [
-            "翻訳・サイトの誤りは下の当サイト窓口へ、スキル・CLI の不具合は上流プロジェクトへご報告ください。当サイトは公式サポートを提供しません。"
+          title: '出典の透明性と編集方針',
+          body: [
+            '上流リファレンスと当サイト独自の学習ノートを明確に区別しています。初出が確認できないアーカイブ学習記事はその旨をページに明記し、公式翻訳としては扱いません。',
+            '翻訳や 5 言語間の整合性確認には AI ツールを補助利用する場合がありますが、原作者によるレビューや承認を意味するものではありません。'
           ]
         }
       ]

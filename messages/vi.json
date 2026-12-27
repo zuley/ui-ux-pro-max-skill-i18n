@@ -1064,55 +1064,38 @@
     },
     "guides": {
       "ui": {
-        "quickBoxEyebrow": "Tóm tắt thiết lập 10 giây",
-        "quickBoxTitle": "Lệnh cài đặt, cú pháp gọi và thư mục đích",
         "cliTargetLabel": "Mục tiêu CLI",
-        "triggerFieldLabel": "Cú pháp kích hoạt",
-        "directoryFieldLabel": "Thư mục skill",
-        "tocQuickInstall": "Cài nhanh",
-        "tocPrereq": "Yêu cầu môi trường",
-        "tocCliSetup": "Cài toàn cục, cập nhật & gỡ bỏ",
-        "tocManualVerify": "Sao chép ngoại tuyến & tự kiểm tra",
-        "tocInvocation": "Cách gọi & Prompt mẫu",
-        "tocWorkflow": "Quy trình & đồng bộ rule",
-        "tocFaq": "FAQ xử lý lỗi",
-        "tocOtherAssistants": "Trợ lý AI khác",
-        "prereqTitle": "Kiểm tra điều kiện & môi trường chạy",
-        "prereqCodeTitle": "Kiểm tra Node.js (cho CLI) và Python 3 (cho script tìm kiếm)",
-        "cliSetupTitle": "Cài toàn cục, cập nhật và gỡ cài đặt",
-        "cliProjectCodeTitle": "Cài CLI cục bộ cho dự án",
-        "cliLifecycleCodeTitle": "Lệnh cài --global, cập nhật và gỡ bỏ",
-        "manualPrepCodeTitle": "Tạo tệp trên máy chuẩn bị (ghim đúng phiên bản gói)",
-        "manualVerifyCodeTitle": "Kiểm tra bộ tìm kiếm Python cục bộ",
-        "promptBlockLabel": "Prompt sao chép ngay",
-        "persistWorkflowTitle": "Lưu MASTER.md theo dự án và chạy truy vấn --stack riêng",
-        "persistCodeTitle": "Lệnh lưu hệ thống thiết kế & truy vấn tech stack",
-        "faqTitle": "Xử lý lỗi & câu hỏi thường gặp",
-        "otherAssistantsTitle": "Hướng dẫn cho các trợ lý AI khác",
-        "otherAssistantsLead": "Chuyển đổi IDE hoặc thiết lập kho mã nguồn cho nhóm dùng nhiều công cụ bằng đúng tham số --ai tương ứng.",
-        "relatedLinksTitle": "Tài liệu và bài viết liên quan",
-        "allAssistantsCta": "Toàn bộ 20 mục tiêu CLI",
-        "dsgCta": "Bộ tạo hệ thống thiết kế",
-        "examplesCta": "Xem 39+ demo trực quan",
-        "antiSlopCta": "Prompt tránh giao diện AI đại trà",
-        "claudeBlogCta": "Chuyên sâu kỹ năng Claude Code"
+        "triggerFieldLabel": "Cú pháp gọi",
+        "directoryFieldLabel": "Tệp / thư mục chính",
+        "globalPathLabel": "Toàn cục (--global)",
+        "tocQuickInstall": "Cài đặt",
+        "tocLayoutVerify": "Tệp & Kiểm tra",
+        "tocInvocation": "Mẫu prompt",
+        "tocWorkflow": "Mẹo dùng",
+        "tocFaq": "FAQ",
+        "cliProjectCodeTitle": "Cài đặt bằng CLI 2.15.0",
+        "verifyCodeTitle": "Kiểm tra Python 3 cục bộ",
+        "promptBlockLabel": "Prompt",
+        "cliReferenceNotePrefix": "Cần hướng dẫn sao chép ngoại tuyến, cài Python trên Windows, cập nhật/gỡ bỏ hoặc đủ 20 trợ lý? Xem",
+        "cliReferenceLinkLabel": "hướng dẫn cài đặt CLI đầy đủ",
+        "cliReferenceNoteSuffix": ".",
+        "relatedLinksTitle": "Bước tiếp theo",
+        "dsgCta": "Trình tạo Design System",
+        "examplesCta": "Xem 39+ demo trực tiếp",
+        "antiSlopCta": "Mẹo viết prompt Anti-AI Slop",
+        "claudeBlogCta": "So sánh quy trình Claude Code"
       },
       "items": {
         "cursor": {
           "h1": "Cài đặt UI UX Pro Max Skill trong Cursor",
-          "lead": "Hướng dẫn đầy đủ cho Cursor trên CLI 2.15.0: dùng uipro init --ai cursor tạo .cursor/skills/ui-ux-pro-max/, gọi /ui-ux-pro-max và phối hợp cùng .cursor/rules/.",
+          "lead": "Cài vào .cursor/skills/ui-ux-pro-max/ bằng uipro init --ai cursor, gọi /ui-ux-pro-max và tách rõ với .cursor/rules/.",
           "metaTitle": "Cài UI UX Pro Max Skill cho Cursor: Đường dẫn & Lệnh /",
           "metaDescription": "Cài UI UX Pro Max Skill trong Cursor bằng uipro init --ai cursor. Kiểm tra .cursor/skills/ui-ux-pro-max/, dùng /ui-ux-pro-max và sửa lỗi nhận diện.",
           "triggerLabel": "/ui-ux-pro-max <prompt>",
           "directoryLabel": ".cursor/skills/ui-ux-pro-max/",
           "quickSummary": "Chạy CLI đã ghim phiên bản tại thư mục gốc kho mã để tạo .cursor/skills/ui-ux-pro-max/, tải lại cửa sổ Cursor nếu đang mở rồi gọi /ui-ux-pro-max trong Chat hoặc Agent.",
-          "prereqBody": "Cursor chạy script tìm kiếm đi kèm bằng Python 3 mỗi khi sinh hệ thống thiết kế. Node.js chỉ cần khi cài hoặc cập nhật bằng ui-ux-pro-max-cli; sau khi tệp đã nằm trong .cursor/skills/ui-ux-pro-max/, chỉ cần Python 3.",
-          "installNotes": "Cài cục bộ theo dự án giúp cả nhóm dùng chung đúng [[styles]] phong cách và [[palettes]] bảng màu; thêm --global nếu muốn dùng trên mọi workspace cá nhân. Trong CLI 2.15.0, uipro update kiểm tra bản phát hành GitHub và nhắc chạy uipro init --ai cursor --force khi nâng cấp; gỡ cài đặt sẽ giữ nguyên thư mục design-system/<project-slug>/.",
-          "manualTitle": "Sao chép ngoại tuyến & tự kiểm tra Python cho Cursor",
-          "manualBody": "Khi mạng nội bộ chặn npm hoặc kho mã không cho cài gói toàn cục, hãy tạo skill Cursor trong một thư mục tạm trống trên máy có mạng rồi sao chép sang.",
-          "manualCopyStep": "Sao chép toàn bộ .cursor/skills/ui-ux-pro-max/ (gồm SKILL.md, data/, scripts/) vào đúng đường dẫn tương đối ở thư mục gốc dự án đích, nhớ giữ các thư mục ẩn. Sao lưu chỉnh sửa cục bộ trước khi ghi đè.",
           "verifyCode": "python3 .cursor/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Kết quả tìm kiếm hợp lệ xác nhận Python 3 cùng thư mục data/ và scripts/ hoạt động tốt, nhưng chưa tự động chứng minh Cursor đã nạp lệnh gạch chéo — hãy mở đúng thư mục gốc trong Cursor và thử /ui-ux-pro-max.",
+          "verifyNote": "Kết quả trả về xác nhận Python 3 đọc được .cursor/skills/ui-ux-pro-max/data/. Sau đó mở đúng thư mục gốc trong Cursor và thử /ui-ux-pro-max.",
           "invocationTitle": "Gọi /ui-ux-pro-max trong Cursor Chat & Agent",
           "invocationLead": "Cursor kích hoạt skill tường minh qua lệnh gạch chéo /ui-ux-pro-max. Nêu rõ ngành sản phẩm, loại màn hình, gợi ý phong cách và tech stack ngay lượt đầu để bộ suy luận lọc phản mẫu chính xác.",
           "invocationCalloutTitle": "Luôn dùng tiền tố gạch chéo trong Cursor",
@@ -1138,7 +1121,7 @@
             }
           ],
           "workflowTitle": "Mẹo quy trình Cursor & phối hợp .cursor/rules/",
-          "workflowLead": "Nhiều dự án Cursor đã có sẵn .cursor/rules/ hoặc .cursorrules cũ. Tách rõ quy tắc kỹ thuật khỏi token giao diện giúp các chỉ dẫn không xung đột nhau.",
+          "workflowLead": "Nhiều repo Cursor đã có .cursor/rules/ hoặc .cursorrules cũ. Tách quy tắc mã nguồn và token giao diện ra hai nơi để khỏi đè nhau.",
           "workflowTips": [
             {
               "title": "Giữ .cursor/rules/ tập trung vào kiến trúc mã",
@@ -1147,10 +1130,6 @@
             {
               "title": "Chủ động đính kèm @MASTER.md trong Composer",
               "body": "Lưu design-system/<project-slug>/MASTER.md ra đĩa không đảm bảo mọi cuộc hội thoại mới tự đọc. Hãy nhắc rõ @design-system/<project-slug>/MASTER.md (và tệp ghi đè trang dưới pages/) khi bắt đầu tác vụ UI."
-            },
-            {
-              "title": "Tách riêng lệnh --design-system và --stack",
-              "body": "Trong CLI 2.15.0, nhánh --design-system ưu tiên hơn --stack. Chạy sinh hệ thống thiết kế trước, sau đó chạy riêng python3 .cursor/skills/ui-ux-pro-max/scripts/search.py với --stack nextjs hoặc --stack shadcn."
             },
             {
               "title": "Tải lại cửa sổ sau khi cài lần đầu hoặc nâng cấp lớn",
@@ -1169,28 +1148,24 @@
             {
               "q": "Có nên commit .cursor/skills/ui-ux-pro-max/ lên Git không?",
               "a": "Nên commit nếu nhóm muốn mọi máy dùng chung đúng một bản skill mà không cần tự chạy npm install -g. Nếu từng thành viên tự cài qua --global, hãy đưa vào .gitignore nhưng vẫn commit design-system/<project-slug>/MASTER.md."
-            },
-            {
-              "q": "uipro update --ai cursor có ghi đè tệp MASTER.md của dự án không?",
-              "a": "Không. uipro update và uipro uninstall chỉ tác động tới thư mục skill .cursor/skills/ui-ux-pro-max/, giữ nguyên design-system/<project-slug>/MASTER.md và các tệp ghi đè trang."
             }
-          ]
+          ],
+          "quickTitle": "Cài nhanh cho Cursor với CLI 2.15.0",
+          "layoutTitle": "Cấu trúc .cursor/skills/ và tự kiểm tra search.py",
+          "layoutBody": "uipro init --ai cursor tạo SKILL.md (kèm metadata name: ui-ux-pro-max), bộ dữ liệu CSV, scripts/search.py và 6 skill phụ (banner-design, brand, design, design-system, slides, ui-styling) trong .cursor/skills/.",
+          "persistTitle": "Lệnh tạo design system Next.js & trang giá cho Cursor",
+          "faqTitle": "FAQ cấu hình Cursor & .cursor/rules/"
         },
         "codex": {
           "h1": "Cài đặt UI UX Pro Max Skill cho Codex CLI",
-          "lead": "Hướng dẫn chính xác cho OpenAI Codex CLI (CLI 2.15.0): cài bằng uipro init --ai codex vào .agents/skills/ui-ux-pro-max/, dùng tiền tố $ui-ux-pro-max và phối hợp AGENTS.md.",
+          "lead": "Cài vào .agents/skills/ui-ux-pro-max/ bằng uipro init --ai codex, gọi bằng $ui-ux-pro-max (không dùng /) và nối vào AGENTS.md.",
           "metaTitle": "UI UX Pro Max Skill cho Codex CLI: Cài đặt & $ui-ux-pro-max",
           "metaDescription": "Thiết lập UI UX Pro Max Skill cho Codex CLI với uipro init --ai codex, kiểm tra .agents/skills/ui-ux-pro-max/ và gọi bằng $ui-ux-pro-max.",
           "triggerLabel": "$ui-ux-pro-max <prompt>",
           "directoryLabel": ".agents/skills/ui-ux-pro-max/",
           "quickSummary": "Khởi tạo .agents/skills/ui-ux-pro-max/ tại thư mục gốc kho mã bằng uipro init --ai codex, xác nhận python3 hoạt động trong cùng shell rồi kích hoạt bằng $ui-ux-pro-max.",
-          "prereqBody": "Codex CLI chạy trực tiếp trong terminal nên chính shell khởi chạy codex phải tìm thấy python3 trên PATH. Node.js chỉ cần để cài đặt hoặc làm mới mẫu qua ui-ux-pro-max-cli.",
-          "installNotes": "Cài đặt cục bộ ghi vào .agents/skills/ui-ux-pro-max/ của kho Git hiện tại; thêm --global để chia sẻ giữa nhiều dự án trên cùng máy. Lưu ý Codex và Antigravity dùng chung đường dẫn .agents/skills/, hãy kiểm tra chỉnh sửa cục bộ trước khi dùng --force.",
-          "manualTitle": "Chuyển tệp ngoại tuyến & tự kiểm tra shell cho Codex CLI",
-          "manualBody": "Nếu máy chủ build hoặc máy SSH từ xa chỉ có Python 3 mà không truy cập được npm, hãy tạo gói skill ở máy cục bộ với phiên bản cố định rồi đồng bộ thư mục ẩn .agents sang.",
-          "manualCopyStep": "Chuyển toàn bộ .agents/skills/ui-ux-pro-max/ (gồm SKILL.md, data/, scripts/) tới đúng đường dẫn tương đối tại thư mục gốc kho đích, đảm bảo bao gồm tệp/thư mục ẩn khi nén hoặc rsync.",
           "verifyCode": "python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Chạy kiểm tra này trong đúng cấu hình shell bạn dùng mở Codex CLI. Nếu lệnh chạy được ở đây nhưng lỗi trong Codex, hãy kiểm tra lại PATH hoặc virtualenv.",
+          "verifyNote": "Chạy lệnh trong đúng shell profile khởi chạy codex. Nếu terminal thường chạy được nhưng trong Codex báo lỗi, hãy kiểm tra PATH hoặc quyền sandbox.",
           "invocationTitle": "Gọi $ui-ux-pro-max trong Codex CLI (Không dùng dấu /!)",
           "invocationLead": "Lỗi phổ biến nhất trên Codex CLI là gõ /ui-ux-pro-max như ở Cursor hay Windsurf. Codex CLI yêu cầu tiền tố dấu đô la tường minh: $ui-ux-pro-max.",
           "invocationCalloutTitle": "Luôn dùng tiền tố $ trong Codex CLI",
@@ -1216,7 +1191,7 @@
             }
           ],
           "workflowTitle": "Mẹo quy trình Codex CLI & phối hợp AGENTS.md",
-          "workflowLead": "Quy trình ưu tiên dòng lệnh phát huy tối đa sức mạnh khi cơ chế nạp skill, quyền shell và hướng dẫn kho mã đều gọn gàng và dễ kiểm chứng.",
+          "workflowLead": "Đừng nhồi mã màu vào AGENTS.md; chỉ cần một dòng trỏ sang MASTER.md là đủ.",
           "workflowTips": [
             {
               "title": "Trỏ tới MASTER.md từ AGENTS.md",
@@ -1225,10 +1200,6 @@
             {
               "title": "Dùng chung .agents/skills/ với Antigravity",
               "body": "Ở CLI 2.15.0, cả Codex CLI và Antigravity đều cài vào .agents/skills/ui-ux-pro-max/. Nhóm dùng cả hai công cụ chỉ cần một thư mục sạch, chỉ khác cú pháp gọi $ui-ux-pro-max so với /ui-ux-pro-max."
-            },
-            {
-              "title": "Chạy truy vấn --stack tách biệt ngay trên terminal",
-              "body": "Vì --design-system ưu tiên hơn --stack trong CLI 2.15.0, hãy chạy thêm lệnh python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"tables forms\" --stack nextjs rồi gửi cả hai kết quả cho Codex."
             },
             {
               "title": "Kiểm tra sandbox và PATH của Python trước tác vụ dài",
@@ -1247,28 +1218,24 @@
             {
               "q": "Tôi đã cài cho Antigravity rồi, có cần cài lại cho Codex không?",
               "a": "Cả hai đều dùng chung .agents/skills/ui-ux-pro-max/ ở CLI 2.15.0. Nếu thư mục đã đủ tệp từ cùng phiên bản CLI, bạn chỉ cần kiểm tra search.py rồi thử $ui-ux-pro-max; nhớ sao lưu trước khi dùng --force."
-            },
-            {
-              "q": "Codex có dùng skill ngoại tuyến trên máy không có Internet được không?",
-              "a": "Có, khi chạy tìm kiếm cục bộ. CLI 2.15.0 cài từ mẫu tích hợp sẵn và search.py chạy hoàn toàn bằng Python 3 nội bộ; chỉ cần mạng khi tải gói npm hoặc kiểm tra bản phát hành mới."
             }
-          ]
+          ],
+          "quickTitle": "Cài nhanh cho Codex CLI với CLI 2.15.0",
+          "layoutTitle": "Cấu trúc .agents/skills/ & phụ lục Quick Reference của Codex",
+          "layoutBody": "Khác với Cursor hay Windsurf, CLI 2.15.0 biên dịch sẵn phần Quick Reference vào .agents/skills/ui-ux-pro-max/SKILL.md cho Codex. Khi tự phát hiện thư mục .agents/, uipro ưu tiên mục tiêu codex trước antigravity.",
+          "persistTitle": "Lệnh terminal Codex CLI & stack React",
+          "faqTitle": "FAQ Codex CLI $ui-ux-pro-max & .agents/"
         },
         "antigravity": {
           "h1": "Cài đặt UI UX Pro Max Skill trong Antigravity",
-          "lead": "Hướng dẫn chuyên biệt cho Antigravity (CLI 2.15.0): cài bằng uipro init --ai antigravity vào .agents/skills/ui-ux-pro-max/, kích hoạt /ui-ux-pro-max và đồng bộ MASTER.md qua nhiều tác vụ.",
+          "lead": "Cài vào .agents/skills/ui-ux-pro-max/ bằng uipro init --ai antigravity, gọi /ui-ux-pro-max và lưu ý khi dùng Git worktree.",
           "metaTitle": "Cài UI UX Pro Max Skill cho Antigravity: Hướng dẫn .agents/skills",
           "metaDescription": "Cách cài UI UX Pro Max Skill trong Antigravity bằng uipro init --ai antigravity. Kiểm tra .agents/skills/ui-ux-pro-max/, gọi /ui-ux-pro-max và sửa lỗi.",
           "triggerLabel": "/ui-ux-pro-max <prompt>",
           "directoryLabel": ".agents/skills/ui-ux-pro-max/",
           "quickSummary": "Chạy uipro init --ai antigravity tại thư mục gốc workspace (hoặc thêm --global), kiểm tra .agents/skills/ui-ux-pro-max/ rồi gọi /ui-ux-pro-max trong Antigravity.",
-          "prereqBody": "Antigravity đọc SKILL.md và gọi script Python 3 tích hợp cục bộ khi xử lý yêu cầu UI. Hãy kiểm tra node -v cho ui-ux-pro-max-cli và python3 --version để đảm bảo bộ tìm kiếm hoạt động trơn tru.",
-          "installNotes": "Chọn cài cục bộ uipro init --ai antigravity khi cần ghim tiêu chuẩn giao diện theo kho mã nhóm, hoặc thêm --global để dùng xuyên suốt các workspace và worktree cá nhân. Khi nâng cấp, chạy uipro update --ai antigravity rồi chạy uipro init --ai antigravity --force sau khi kiểm tra chỉnh sửa riêng.",
-          "manualTitle": "Sao chép thủ công & kiểm tra cho workspace Antigravity",
-          "manualBody": "Với workspace Antigravity cách ly không có quyền truy cập npm, hãy tạo .agents/skills/ui-ux-pro-max/ trong thư mục tạm trên máy có npm rồi sao chép trọn bộ sang.",
-          "manualCopyStep": "Sao chép đầy đủ .agents/skills/ui-ux-pro-max/ (gồm SKILL.md, data/, scripts/) vào thư mục gốc của workspace Antigravity, giữ nguyên thư mục ẩn.",
           "verifyCode": "python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Kết quả xếp hạng quy tắc tiếp cận chứng tỏ Python 3 và bộ CSV hoạt động tốt. Sau đó mở lại hoặc làm mới phiên Antigravity để quét thư mục .agents/skills/ mới.",
+          "verifyNote": "Kết quả hợp lệ xác nhận dữ liệu cục bộ hoạt động. Làm mới workspace Antigravity (và kiểm tra thư mục ẩn nếu vừa tạo Git worktree mới) để nạp /ui-ux-pro-max.",
           "invocationTitle": "Gọi /ui-ux-pro-max trong Antigravity",
           "invocationLead": "Trong Antigravity, hãy dùng lệnh gạch chéo /ui-ux-pro-max để gọi skill một cách tường minh. Cung cấp rõ loại sản phẩm, màn hình đích, tông thẩm mỹ và framework ngay lượt đầu.",
           "invocationCalloutTitle": "Chung thư mục .agents/skills/ với Codex nhưng khác tiền tố",
@@ -1294,7 +1261,7 @@
             }
           ],
           "workflowTitle": "Mẹo quy trình & quản lý workspace Antigravity",
-          "workflowLead": "Antigravity rất mạnh ở việc lập kế hoạch nhiều bước và chỉnh sửa đa tệp; khóa hợp đồng thiết kế ngay từ đầu giúp tránh trôi phong cách sau nhiều vòng lặp.",
+          "workflowLead": "Antigravity thường sửa hàng chục tệp trong một lượt. Lưu và duyệt MASTER.md trước sẽ đỡ phải sửa lại cả loạt.",
           "workflowTips": [
             {
               "title": "Cân nhắc cài cục bộ hay --global",
@@ -1303,10 +1270,6 @@
             {
               "title": "Neo kế hoạch nhiều bước vào MASTER.md",
               "body": "Trước khi để Antigravity tạo hơn 10 component, hãy dùng --persist sinh design-system/<project-slug>/MASTER.md rồi kiểm tra độ tương phản, cặp font và danh sách phản mẫu."
-            },
-            {
-              "title": "Tách riêng lượt --design-system và --stack",
-              "body": "Ở CLI 2.15.0, --design-system sẽ ghi đè --stack nếu truyền cùng lúc. Hãy chạy --design-system trước rồi chạy riêng --stack nextjs hoặc --stack vue."
             },
             {
               "title": "Kiểm tra lại thư mục gốc khi đổi worktree hoặc nhánh",
@@ -1325,28 +1288,24 @@
             {
               "q": "Tại sao Antigravity và Codex cùng dùng .agents/skills/ui-ux-pro-max/?",
               "a": "CLI 2.15.0 ánh xạ cả hai nền tảng về chuẩn thư mục .agents/skills/. Bạn không cần cài hai bản trùng nhau, chỉ nhớ dùng /ui-ux-pro-max trong Antigravity và $ui-ux-pro-max trong Codex."
-            },
-            {
-              "q": "Gỡ cài đặt skill có làm mất tệp token thiết kế không?",
-              "a": "Không. uipro uninstall --ai antigravity (kể cả --global) chỉ xóa tệp skill và giữ nguyên design-system/<project-slug>/MASTER.md cùng các tệp ghi đè trang."
             }
-          ]
+          ],
+          "quickTitle": "Cài nhanh cho Antigravity với CLI 2.15.0",
+          "layoutTitle": "Ánh xạ .agents/skills/ của Antigravity & tương thích .agent/",
+          "layoutBody": "CLI 2.15.0 ánh xạ --ai antigravity vào mẫu agent dùng chung, ghi SKILL.md và scripts/search.py tại .agents/skills/ui-ux-pro-max/. Các workspace cũ dùng .agent/ vẫn được phát hiện, nhưng bản cài mới chuẩn hoá ở .agents/skills/.",
+          "persistTitle": "Lệnh cổng y tế Antigravity & stack shadcn/ui",
+          "faqTitle": "FAQ Antigravity & Git worktree"
         },
         "windsurf": {
           "h1": "Cài đặt UI UX Pro Max Skill trong Windsurf",
-          "lead": "Hướng dẫn đầy đủ cho Windsurf & Cascade (CLI 2.15.0): cài bằng uipro init --ai windsurf vào .windsurf/skills/ui-ux-pro-max/, gọi /ui-ux-pro-max và tối ưu chỉnh sửa đa tệp.",
+          "lead": "Cài vào .windsurf/skills/ui-ux-pro-max/ bằng uipro init --ai windsurf và gọi /ui-ux-pro-max trong Cascade.",
           "metaTitle": "Cài UI UX Pro Max Skill cho Windsurf: Thiết lập & Cascade",
           "metaDescription": "Cài UI UX Pro Max Skill trong Windsurf qua uipro init --ai windsurf. Cấu hình .windsurf/skills/ui-ux-pro-max/, gọi /ui-ux-pro-max trong Cascade và sửa lỗi.",
           "triggerLabel": "/ui-ux-pro-max <prompt>",
           "directoryLabel": ".windsurf/skills/ui-ux-pro-max/",
           "quickSummary": "Chạy uipro init --ai windsurf tại thư mục gốc dự án để tạo .windsurf/skills/ui-ux-pro-max/, khởi động lại Windsurf nếu đang mở rồi gọi /ui-ux-pro-max trong Cascade.",
-          "prereqBody": "Windsurf chạy script tìm kiếm Python 3 cục bộ mỗi lần skill được kích hoạt. Kiểm tra cả node -v (cho ui-ux-pro-max-cli) và python3 --version trước khi bắt đầu phiên Cascade.",
-          "installNotes": "Lệnh uipro init --ai windsurf tạo tài nguyên skill cục bộ tại .windsurf/skills/ui-ux-pro-max/. Thêm --global để dùng xuyên nhiều dự án Windsurf. Dùng uipro update --ai windsurf kiểm tra bản mới và uipro init --ai windsurf --force để làm mới mẫu sau khi sao lưu chỉnh sửa riêng.",
-          "manualTitle": "Cài thủ công & kiểm tra Python cho Windsurf",
-          "manualBody": "Trong môi trường hạn chế không chạy được npm tại workspace đích, hãy tạo .windsurf/skills/ui-ux-pro-max/ trên máy chuẩn bị bằng đúng phiên bản gói rồi sao chép sang.",
-          "manualCopyStep": "Chuyển toàn bộ .windsurf/skills/ui-ux-pro-max/ (SKILL.md, data/, scripts/) vào đúng đường dẫn tương đối tại gốc dự án và đảm bảo giữ các thư mục ẩn.",
           "verifyCode": "python3 .windsurf/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Kết quả tìm kiếm hợp lệ xác nhận Python 3 và tập CSV hoạt động ổn định. Tiếp theo, mở đúng thư mục gốc trong Windsurf và thử /ui-ux-pro-max trong Cascade.",
+          "verifyNote": "Lệnh trả về hướng dẫn xác nhận danh mục cục bộ sẵn sàng. Mở đúng thư mục chứa .windsurf/skills/ trong Windsurf rồi gọi /ui-ux-pro-max trong Cascade.",
           "invocationTitle": "Gọi /ui-ux-pro-max trong Windsurf Cascade",
           "invocationLead": "Windsurf Cascade mạnh ở chỉnh sửa đồng bộ nhiều tệp. Gắn /ui-ux-pro-max ở đầu yêu cầu UI để Cascade tra cứu [[styles]] phong cách, [[palettes]] bảng màu và [[ux]] nguyên tắc UX trước khi sửa component.",
           "invocationCalloutTitle": "Quy trình Cascade 2 bước giúp tránh hồi quy giao diện diện rộng",
@@ -1372,7 +1331,7 @@
             }
           ],
           "workflowTitle": "Thực hành tốt với Windsurf & Cascade",
-          "workflowLead": "Phân tách rõ giữa .windsurf/skills/, quy tắc Windsurf và tệp MASTER.md giúp Cascade giữ phong độ thiết kế ổn định xuyên suốt phiên dài.",
+          "workflowLead": "Giữ quy tắc workspace riêng với token thiết kế để Cascade không bị rối lệnh trong phiên dài.",
           "workflowTips": [
             {
               "title": "Tách quy tắc Windsurf khỏi token thiết kế",
@@ -1381,10 +1340,6 @@
             {
               "title": "Tinh chỉnh bằng --variance, --motion và --density",
               "body": "Nếu gợi ý quá rườm rà hoặc quá thưa, hãy điều chỉnh --variance, --motion và --density (1–10) cùng --design-system thay vì thêm tính từ mơ hồ vào prompt Cascade."
-            },
-            {
-              "title": "Chạy --stack tách khỏi --design-system",
-              "body": "Trong CLI 2.15.0, --design-system ưu tiên hơn --stack khi truyền cùng một lệnh. Chạy riêng --stack react, --stack svelte hoặc --stack tailwind rồi cung cấp cả hai đầu ra cho Cascade."
             },
             {
               "title": "Khởi động lại Windsurf sau khi cài hoặc đổi phạm vi",
@@ -1397,10 +1352,6 @@
               "a": "Xác nhận bạn chạy uipro init --ai windsurf ngay thư mục gốc đang mở trong Windsurf, kiểm tra tệp .windsurf/skills/ui-ux-pro-max/SKILL.md và khởi động lại Windsurf để Cascade tải lại lệnh gạch chéo."
             },
             {
-              "q": "Mỗi lần gọi /ui-ux-pro-max trong Cascade có cần Node.js không?",
-              "a": "Không. Node.js chỉ dùng khi cài đặt hoặc cập nhật qua ui-ux-pro-max-cli; lúc vận hành skill chạy script Python 3 trong .windsurf/skills/ui-ux-pro-max/scripts/."
-            },
-            {
               "q": "Làm sao giữ Cascade đồng nhất qua nhiều cuộc trò chuyện khác nhau?",
               "a": "Lưu hệ thống thiết kế bằng --persist vào design-system/<project-slug>/MASTER.md (và --page <tên> cho trang đặc thù), sau đó yêu cầu Cascade đọc chúng ngay đầu mỗi tác vụ UI."
             },
@@ -1408,23 +1359,23 @@
               "q": "Có thể dùng cả Windsurf và Cursor trong cùng một kho mã không?",
               "a": "Có. Chạy cả uipro init --ai windsurf và uipro init --ai cursor để mỗi IDE có thư mục skill riêng (.windsurf/skills/ và .cursor/skills/), trong khi cả nhóm dùng chung một design-system/<project-slug>/MASTER.md."
             }
-          ]
+          ],
+          "quickTitle": "Cài nhanh cho Windsurf Cascade với CLI 2.15.0",
+          "layoutTitle": "Cấu trúc .windsurf/skills/ & kiểm tra Cascade",
+          "layoutBody": "uipro init --ai windsurf tạo .windsurf/skills/ui-ux-pro-max/SKILL.md cùng data/, scripts/search.py và 6 skill phụ trong .windsurf/skills/. Cascade đọc lệnh gạch chéo từ đây mà không xung đột với .windsurfrules.",
+          "persistTitle": "Lệnh tinh chỉnh storefront Windsurf & Vue",
+          "faqTitle": "FAQ Windsurf Cascade & kho đa IDE"
         },
         "copilot": {
           "h1": "Cài đặt UI UX Pro Max Skill trong GitHub Copilot",
-          "lead": "Hướng dẫn cài đặt UI UX Pro Max Skill cho GitHub Copilot trong VS Code bằng uipro init --ai copilot, chọn /ui-ux-pro-max từ Copilot Chat và kết hợp copilot-instructions.md.",
+          "lead": "Trong VS Code, uipro init --ai copilot tạo .github/prompts/ui-ux-pro-max.prompt.md (mode: agent) để gọi bằng / trong Copilot Chat.",
           "metaTitle": "Cài UI UX Pro Max Skill cho GitHub Copilot (VS Code)",
-          "metaDescription": "Thiết lập UI UX Pro Max Skill cho GitHub Copilot trong VS Code bằng uipro init --ai copilot, dùng /ui-ux-pro-max và sửa lỗi Python 3 trên Windows.",
+          "metaDescription": "Cài UI UX Pro Max Skill cho GitHub Copilot trong VS Code bằng uipro init --ai copilot. Kiểm tra .github/prompts/ui-ux-pro-max.prompt.md và /ui-ux-pro-max.",
           "triggerLabel": "/ui-ux-pro-max (VS Code Chat)",
-          "directoryLabel": "Tạo tự động bởi uipro init --ai copilot",
+          "directoryLabel": ".github/prompts/ui-ux-pro-max.prompt.md",
           "quickSummary": "Chạy uipro init --ai copilot tại gốc dự án VS Code, tải lại cửa sổ VS Code rồi gõ / trong GitHub Copilot Chat và chọn ui-ux-pro-max.",
-          "prereqBody": "GitHub Copilot trong VS Code dựa vào Python 3 nội bộ để chạy script tìm kiếm của skill. Trên Windows, cài Python 3 từ python.org và tích chọn 'Add Python to PATH' (hoặc kiểm tra py -3 --version trong PowerShell) rồi mở lại VS Code.",
-          "installNotes": "Chạy uipro init --ai copilot ở thư mục gốc workspace để CLI 2.15.0 sinh đủ tệp skill và prompt cho Copilot theo đúng đường dẫn tương đối. Thêm --global để dùng ở cấp người dùng, uipro update --ai copilot để kiểm tra bản mới và uipro uninstall --ai copilot để gỡ mà vẫn giữ design-system/<project-slug>/.",
-          "manualTitle": "Chuẩn bị ngoại tuyến & kiểm tra cục bộ cho VS Code",
-          "manualBody": "Trong môi trường doanh nghiệp nơi máy trạm VS Code không kết nối được npm công cộng, hãy tạo bộ tệp Copilot trong một thư mục tạm trống trên máy chuẩn bị có mạng với gói đã ghim phiên bản.",
-          "manualCopyStep": "Chuyển toàn bộ tệp và thư mục ẩn được sinh bởi uipro init --ai copilot (bao gồm cả tệp lệnh hoặc prompt nếu có) sang kho đích tại đúng đường dẫn tương đối ban đầu rồi tải lại VS Code.",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Thay <generated-skill-dir> bằng đúng thư mục do uipro init --ai copilot tạo trong dự án của bạn (trên PowerShell Windows có thể dùng py -3 nếu chưa có bí danh python3). Chạy thử thành công rồi mới kiểm tra trên Copilot Chat.",
+          "verifyCode": "python3 .github/prompts/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "Trên Windows PowerShell trong VS Code, thay python3 bằng py -3 nếu cần. Sau khi kiểm tra xong, chạy Developer: Reload Window để Copilot Chat nhận ui-ux-pro-max.prompt.md.",
           "invocationTitle": "Gọi /ui-ux-pro-max trong VS Code GitHub Copilot Chat",
           "invocationLead": "Trong VS Code Copilot Chat, gõ / để xem danh sách prompt có sẵn và chọn ui-ux-pro-max. Kết hợp với chế độ Agent hoặc Edit khi cần cập nhật nhiều tệp giao diện cùng lúc.",
           "invocationCalloutTitle": "Chọn ui-ux-pro-max từ menu / của VS Code",
@@ -1450,7 +1401,7 @@
             }
           ],
           "workflowTitle": "Quy trình VS Code Copilot & copilot-instructions.md",
-          "workflowLead": "Kết hợp tệp hướng dẫn kho mã của GitHub Copilot với UI UX Pro Max Skill giúp chuẩn kỹ thuật và quy chuẩn thị giác tách bạch rõ ràng.",
+          "workflowLead": "Để quy tắc build và TypeScript trong .github/copilot-instructions.md, còn màu sắc và font chữ trỏ về MASTER.md.",
           "workflowTips": [
             {
               "title": "Phối hợp gọn gàng với .github/copilot-instructions.md",
@@ -1461,48 +1412,40 @@
               "body": "Trên Windows và macOS, terminal tích hợp của VS Code đôi khi có PATH khác terminal ngoài. Hãy chạy python3 --version (hoặc py -3 --version trên Windows) ngay bên trong VS Code."
             },
             {
-              "title": "Chạy --stack tách biệt với --design-system",
-              "body": "Ở CLI 2.15.0, nếu truyền cả hai trong một lệnh thì chỉ --design-system có hiệu lực. Hãy chạy thêm lệnh search.py --stack riêng cho Copilot."
-            },
-            {
               "title": "Tải lại VS Code sau khi cập nhật tệp",
               "body": "Sau mỗi lần chạy uipro init --ai copilot hoặc uipro update --ai copilot, chạy Developer: Reload Window để Copilot Chat làm mới danh sách lệnh /."
             }
           ],
           "faq": [
             {
+              "q": "Vì sao Copilot tạo tệp ui-ux-pro-max.prompt.md thay vì SKILL.md?",
+              "a": "CLI 2.15.0 tuân theo quy ước tệp prompt của VS Code Copilot: .github/prompts/ui-ux-pro-max.prompt.md mang frontmatter `mode: agent` để hiện trong menu /, còn dữ liệu CSV và search.py đặt ở .github/prompts/ui-ux-pro-max/."
+            },
+            {
               "q": "Tại sao gõ / trong Copilot Chat mà không thấy ui-ux-pro-max?",
-              "a": "Đảm bảo bạn chạy uipro init --ai copilot tại đúng thư mục gốc đang mở trong VS Code (không phải thư mục con), giữ nguyên thư mục ẩn được tạo và chạy Developer: Reload Window để VS Code quét lại."
+              "a": "Đảm bảo .github/prompts/ui-ux-pro-max.prompt.md nằm ngay thư mục gốc đang mở trong VS Code (không phải thư mục con), giữ nguyên thư mục .github/prompts/ui-ux-pro-max/ đi kèm và chạy Developer: Reload Window."
             },
             {
-              "q": "Cách sửa lỗi 'python3: command not found' trong VS Code trên Windows?",
-              "a": "Cài Python 3 từ python.org với tùy chọn 'Add Python to PATH', hoặc kiểm tra py -3 --version trong PowerShell, sau đó đóng mở lại hoàn toàn VS Code để terminal nhận PATH mới."
-            },
-            {
-              "q": "Có dùng được UI UX Pro Max Skill với GitHub Copilot sau tường lửa doanh nghiệp không?",
-              "a": "Được. Tạo bộ tệp trên máy có mạng bằng npm exec --yes --package=[[cliPackage]] -- uipro init --ai copilot rồi chép toàn bộ sang đúng đường dẫn tương đối; script Python chạy hoàn toàn cục bộ."
-            },
-            {
-              "q": "Gỡ skill Copilot có xóa thư mục design-system/ không?",
-              "a": "Không. uipro uninstall --ai copilot chỉ gỡ tệp cài đặt skill và giữ an toàn design-system/<project-slug>/MASTER.md cùng các tệp ghi đè trang."
+              "q": "Sửa lỗi 'python3: command not found' trong VS Code trên Windows thế nào?",
+              "a": "Cài Python 3 từ python.org và tích chọn 'Add Python to PATH', hoặc kiểm tra py -3 --version trong PowerShell rồi khởi động lại hoàn toàn VS Code."
             }
-          ]
+          ],
+          "quickTitle": "Cài nhanh cho GitHub Copilot (VS Code) với CLI 2.15.0",
+          "layoutTitle": "Cấu trúc riêng của Copilot: .github/prompts/ui-ux-pro-max.prompt.md",
+          "layoutBody": "Trong CLI 2.15.0, GitHub Copilot không dùng SKILL.md mà tạo tệp prompt workflow .github/prompts/ui-ux-pro-max.prompt.md với frontmatter `mode: agent`, đồng thời đặt data/ và scripts/search.py trong thư mục liền kề .github/prompts/ui-ux-pro-max/.",
+          "persistTitle": "Lệnh trang quản trị Copilot & Angular",
+          "faqTitle": "FAQ Copilot .prompt.md & PATH Windows"
         },
         "kiro": {
           "h1": "Cài đặt UI UX Pro Max Skill trong Kiro",
-          "lead": "Hướng dẫn chuyên biệt cho Kiro (CLI 2.15.0): cài bằng uipro init --ai kiro, chọn /ui-ux-pro-max trong khung chat và kết hợp MASTER.md với quy trình phát triển theo spec.",
+          "lead": "uipro init --ai kiro cài thẳng vào .kiro/steering/ui-ux-pro-max/ để chạy cùng Kiro Spec và MASTER.md.",
           "metaTitle": "Cài UI UX Pro Max Skill cho Kiro: Cài đặt & Quy trình Spec",
-          "metaDescription": "Cài UI UX Pro Max Skill trong Kiro bằng uipro init --ai kiro, chọn /ui-ux-pro-max từ chat, kết hợp spec và kiểm tra Python 3 cục bộ.",
+          "metaDescription": "Cài UI UX Pro Max Skill trong Kiro bằng uipro init --ai kiro. Thiết lập .kiro/steering/ui-ux-pro-max/, gọi /ui-ux-pro-max và phối hợp Spec.",
           "triggerLabel": "/ui-ux-pro-max (chọn từ menu /)",
-          "directoryLabel": "Tạo tự động bởi uipro init --ai kiro",
+          "directoryLabel": ".kiro/steering/ui-ux-pro-max/",
           "quickSummary": "Chạy uipro init --ai kiro tại gốc dự án Kiro, tải lại cửa sổ nếu đang mở, rồi gõ / trong chat và chọn ui-ux-pro-max trước khi triển khai UI.",
-          "prereqBody": "Kiro chạy script tìm kiếm tích hợp bằng Python 3 cục bộ. Bạn chỉ cần Node.js để chạy ui-ux-pro-max-cli khi cài hoặc cập nhật; hãy kiểm tra node -v và python3 --version trong terminal trước khi bắt đầu.",
-          "installNotes": "Chạy uipro init --ai kiro tại thư mục gốc kho mã để tạo tài nguyên skill cục bộ cho Kiro theo đúng đường dẫn tương đối. Thêm --global cho phạm vi người dùng, uipro update --ai kiro để kiểm tra bản mới và uipro uninstall --ai kiro để gỡ mà vẫn giữ design-system/<project-slug>/.",
-          "manualTitle": "Chuẩn bị ngoại tuyến & kiểm tra Python cục bộ cho Kiro",
-          "manualBody": "Nếu máy dùng Kiro không truy cập được npm qua proxy doanh nghiệp, hãy tạo bản cài Kiro trong một thư mục tạm trống trên máy có mạng bằng phiên bản gói cố định.",
-          "manualCopyStep": "Sao chép toàn bộ tệp và thư mục ẩn do uipro init --ai kiro sinh ra (gồm SKILL.md, data/, scripts/ và mọi tệp lệnh nếu có) tới đúng đường dẫn tương đối tại gốc workspace Kiro rồi tải lại Kiro.",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Thay <generated-skill-dir> bằng thư mục thực tế do uipro init --ai kiro tạo trong dự án. Đầu ra hợp lệ chứng minh Python 3 và bộ CSV hoạt động tốt; sau đó gõ / trong Kiro chat để xác nhận lệnh hiển thị.",
+          "verifyCode": "python3 .kiro/steering/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "Đầu ra hợp lệ chứng minh Python 3 đọc được .kiro/steering/ui-ux-pro-max/data/. Tải lại cửa sổ Kiro sau khi cài để Kiro lập chỉ mục thư mục steering mới.",
           "invocationTitle": "Chọn /ui-ux-pro-max trong Kiro Chat",
           "invocationLead": "Trong Kiro chat, gõ / để xem danh sách lệnh gạch chéo và chọn ui-ux-pro-max. Kết hợp với quy trình spec-driven của Kiro giúp chốt chuẩn thị giác trước khi tách danh sách tác vụ.",
           "invocationCalloutTitle": "Gõ / trong Kiro chat rồi chọn ui-ux-pro-max",
@@ -1528,7 +1471,7 @@
             }
           ],
           "workflowTitle": "Mẹo kết hợp quy trình Spec & Steering của Kiro",
-          "workflowLead": "Kiro hiệu quả nhất khi yêu cầu nghiệp vụ, kiến trúc và hợp đồng thiết kế giao diện có vai trò rạch ròi thay vì dồn hết vào một prompt.",
+          "workflowLead": "Spec của Kiro giữ yêu cầu nghiệp vụ và kiểm thử; MASTER.md giữ màu sắc, font và bố cục.",
           "workflowTips": [
             {
               "title": "Phân tách tài liệu steering Kiro và MASTER.md",
@@ -1539,48 +1482,40 @@
               "body": "Khi Kiro chia tính năng thành hơn 10 task, việc lưu sẵn design-system/<project-slug>/MASTER.md ngăn các task về sau tạo ra màu xám, bo góc hoặc khoảng cách lệch chuẩn."
             },
             {
-              "title": "Chạy riêng lệnh --design-system và --stack",
-              "body": "Trong CLI 2.15.0, truyền chung cả hai sẽ bỏ qua bộ lọc --stack. Hãy sinh hệ thống thiết kế trước rồi chạy riêng search.py --stack nextjs, --stack react hoặc --stack vue."
-            },
-            {
               "title": "Tải lại Kiro sau lần cài đầu hoặc khi nâng cấp",
               "body": "Nếu bạn chạy uipro init --ai kiro hoặc uipro update --ai kiro khi Kiro đang mở, hãy tải lại cửa sổ workspace để làm mới menu lệnh /."
             }
           ],
           "faq": [
             {
-              "q": "Vì sao gõ / trong Kiro chat không thấy ui-ux-pro-max?",
-              "a": "Đảm bảo bạn chạy uipro init --ai kiro ngay thư mục gốc đang mở trong Kiro (không phải thư mục con), giữ nguyên toàn bộ thư mục ẩn được tạo và tải lại hoặc khởi động lại Kiro."
+              "q": "Tại sao uipro init --ai kiro cài vào .kiro/steering/ thay vì .kiro/skills/?",
+              "a": "Trong CLI 2.15.0, mẫu Kiro được định nghĩa dạng Workflow và ánh xạ vào .kiro/steering/ui-ux-pro-max/ để Kiro tự nhận diện cùng các tài liệu steering sẵn có."
             },
             {
-              "q": "Spec của Kiro và design-system/<project-slug>/MASTER.md phối hợp thế nào?",
-              "a": "Tạo và duyệt MASTER.md trước bằng --persist, rồi dẫn đường dẫn của nó trong spec thiết kế và prompt UI của Kiro; chỉ lưu tệp ra đĩa không tự đảm bảo mọi luồng chat đều đọc."
+              "q": "Làm sao tách bạch tài liệu Spec của Kiro với MASTER.md?",
+              "a": "Đặt yêu cầu nghiệp vụ, API và tiêu chí kiểm thử trong Spec Kiro; dùng --persist xuất MASTER.md cho token màu và chữ rồi dẫn đường dẫn MASTER.md trong tác vụ UI."
             },
             {
-              "q": "Có thể cài skill ở phạm vi toàn cục cho mọi dự án Kiro không?",
-              "a": "Có. Chạy uipro init --ai kiro --global cho dự án cá nhân, hoặc cài cục bộ theo kho khi cả nhóm cần ghim đúng một phiên bản trong Git."
-            },
-            {
-              "q": "uipro uninstall --ai kiro có xóa tệp design-system đã lưu không?",
-              "a": "Không. Lệnh gỡ bỏ chỉ xóa tệp cài đặt skill của Kiro và giữ nguyên design-system/<project-slug>/MASTER.md cùng các tệp ghi đè trang."
+              "q": "Vì sao gõ / trong Kiro chat chưa thấy ui-ux-pro-max?",
+              "a": "Kiểm tra .kiro/steering/ui-ux-pro-max/SKILL.md nằm tại thư mục gốc đang mở trong Kiro (không nằm trong thư mục con), sau đó tải lại cửa sổ Kiro."
             }
-          ]
+          ],
+          "quickTitle": "Cài nhanh cho Kiro với CLI 2.15.0",
+          "layoutTitle": "Cấu trúc workflow .kiro/steering/ & kiểm tra Kiro",
+          "layoutBody": "Thay vì thư mục skills/, CLI 2.15.0 cài trực tiếp workflow Kiro vào .kiro/steering/ui-ux-pro-max/ (SKILL.md, data/, scripts/search.py) cùng 6 skill phụ trong .kiro/steering/, khớp tự nhiên với hệ thống steering của Kiro.",
+          "persistTitle": "Lệnh SaaS quản lý chi phí Kiro & Tailwind",
+          "faqTitle": "FAQ Kiro .kiro/steering/ & quy trình Spec"
         },
         "qoder": {
           "h1": "Cài đặt UI UX Pro Max Skill trong Qoder",
-          "lead": "Hướng dẫn chuyên biệt cho Qoder (CLI 2.15.0): cài bằng uipro init --ai qoder, kích hoạt /ui-ux-pro-max, kiểm tra Python 3 và giữ giao diện nhất quán trên tác vụ đa tệp.",
+          "lead": "Cài vào .qoder/skills/ui-ux-pro-max/ bằng uipro init --ai qoder và gọi /ui-ux-pro-max khi sửa nhiều tệp giao diện.",
           "metaTitle": "Cài UI UX Pro Max Skill cho Qoder: Thiết lập & /ui-ux-pro-max",
-          "metaDescription": "Cài UI UX Pro Max Skill trong Qoder bằng uipro init --ai qoder, dùng /ui-ux-pro-max, kiểm tra Python 3 và đồng bộ tác vụ UI đa tệp.",
+          "metaDescription": "Cài UI UX Pro Max Skill trong Qoder bằng uipro init --ai qoder. Kiểm tra .qoder/skills/ui-ux-pro-max/ và giữ nhất quán tác vụ frontend nhiều tệp.",
           "triggerLabel": "/ui-ux-pro-max <prompt>",
-          "directoryLabel": "Tạo tự động bởi uipro init --ai qoder",
+          "directoryLabel": ".qoder/skills/ui-ux-pro-max/",
           "quickSummary": "Chạy uipro init --ai qoder tại thư mục gốc kho mã (hoặc thêm --global), tải lại Qoder nếu đang mở rồi bắt đầu yêu cầu UI bằng /ui-ux-pro-max.",
-          "prereqBody": "Qoder chạy script tìm kiếm Python 3 cục bộ mỗi khi bạn gọi /ui-ux-pro-max. Node.js chỉ cần để cài hoặc cập nhật mẫu qua ui-ux-pro-max-cli; hãy kiểm tra node -v và python3 --version trong terminal Qoder trước.",
-          "installNotes": "Chạy uipro init --ai qoder ở gốc kho mã tạo tài nguyên skill Qoder cục bộ giúp nhóm dùng chung [[styles]] phong cách và [[palettes]] bảng màu; thêm --global nếu muốn dùng cá nhân nhiều kho. Dùng uipro update --ai qoder để cập nhật và uipro uninstall --ai qoder để gỡ mà không chạm tới design-system/<project-slug>/.",
-          "manualTitle": "Sao chép ngoại tuyến & kiểm tra Python cho Qoder",
-          "manualBody": "Khi làm việc trên máy cách ly hoặc mạng nội bộ không truy cập được npm, hãy tạo bộ tệp Qoder trong thư mục tạm trống trên máy chuẩn bị có mạng với gói đã ghim phiên bản.",
-          "manualCopyStep": "Chuyển toàn bộ tệp và thư mục ẩn do uipro init --ai qoder tạo ra (gồm SKILL.md, data/, scripts/ và tệp lệnh nếu có) vào kho đích đúng đường dẫn tương đối rồi mở lại Qoder.",
-          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Thay <generated-skill-dir> bằng đúng thư mục do uipro init --ai qoder sinh ra. Kết quả hợp lệ xác nhận Python 3 và dữ liệu CSV cục bộ hoạt động tốt; tiếp theo mở gốc kho mã trong Qoder để thử /ui-ux-pro-max.",
+          "verifyCode": "python3 .qoder/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "Chạy search.py thành công xác nhận dữ liệu trong .qoder/skills/ui-ux-pro-max/data/ sẵn sàng trước khi giao tác vụ nhiều tệp cho Qoder.",
           "invocationTitle": "Gọi /ui-ux-pro-max trong Qoder",
           "invocationLead": "Qoder kích hoạt skill qua lệnh gạch chéo /ui-ux-pro-max. Mô tả rõ loại sản phẩm, màn hình đích, tông thiết kế và framework ngay prompt mở đầu giúp các tác vụ đa tệp dài giữ đúng hướng.",
           "invocationCalloutTitle": "Mở đầu yêu cầu UI trong Qoder bằng /ui-ux-pro-max",
@@ -1606,7 +1541,7 @@
             }
           ],
           "workflowTitle": "Mẹo dùng Qoder cho kho mã lớn & tác vụ dài",
-          "workflowLead": "Thế mạnh phân tích toàn kho và chỉnh sửa nhiều tệp của Qoder phát huy tốt nhất khi quyết định thị giác được lưu đĩa và duyệt trước lúc sửa hàng loạt.",
+          "workflowLead": "Khi Qoder sửa nhiều tệp một lúc, hãy lưu và xem qua MASTER.md trước khi duyệt chỉnh sửa diện rộng.",
           "workflowTips": [
             {
               "title": "Duyệt MASTER.md trước khi tái cấu trúc diện rộng",
@@ -1617,48 +1552,40 @@
               "body": "Trên kho mã đã vận hành, yêu cầu Qoder rà soát phiên bản framework và token ngữ nghĩa hiện có trước, rồi sửa theo từng nhóm component nhỏ và kiểm tra từng chế độ màu."
             },
             {
-              "title": "Tách rõ truy vấn --design-system và --stack",
-              "body": "Ở CLI 2.15.0, --design-system ưu tiên hơn --stack nếu gộp chung. Chạy --design-system trước rồi chạy riêng --stack nextjs, --stack vue hoặc --stack shadcn."
-            },
-            {
               "title": "Mở Qoder đúng thư mục gốc và tải lại sau khi cài",
               "body": "Đảm bảo bạn mở Qoder tại đúng thư mục đã chạy uipro init --ai qoder (không phải thư mục con) và tải lại Qoder để lệnh /ui-ux-pro-max được nhận diện."
             }
           ],
           "faq": [
             {
-              "q": "Tại sao /ui-ux-pro-max chưa hoạt động trong Qoder sau khi chạy uipro init --ai qoder?",
-              "a": "Kiểm tra ba điểm: (1) Qoder có đang mở đúng thư mục gốc nơi bạn chạy lệnh không; (2) mọi thư mục ẩn được tạo còn nguyên vẹn không; (3) bạn đã tải lại/khởi động lại Qoder và kiểm tra python3 --version chưa."
+              "q": "uipro init --ai qoder tạo chính xác những thư mục nào trong repo?",
+              "a": "CLI 2.15.0 tạo .qoder/skills/ui-ux-pro-max/SKILL.md, bộ dữ liệu CSV trong data/, scripts/search.py và 6 thư mục skill phụ liền kề trong .qoder/skills/."
             },
             {
-              "q": "Qoder có cần Node.js mỗi lần chạy skill không?",
-              "a": "Không. Node.js chỉ dùng khi cài hoặc cập nhật mẫu bằng ui-ux-pro-max-cli; khi sử dụng thực tế, skill tra cứu CSV nội bộ bằng Python 3."
+              "q": "Vì sao /ui-ux-pro-max chưa chạy trong Qoder ngay sau khi cài?",
+              "a": "Mở Qoder tại đúng thư mục gốc chứa .qoder/skills/ui-ux-pro-max/SKILL.md (không phải thư mục gói con), tải lại Qoder và kiểm tra python3 trong terminal Qoder."
             },
             {
-              "q": "Làm sao giữ phong cách đồng nhất trong các tác vụ frontend nhiều bước của Qoder?",
-              "a": "Lưu hệ thống thiết kế bằng --persist vào design-system/<project-slug>/MASTER.md (và --page <tên> cho trang riêng), rồi yêu cầu rõ Qoder đọc chúng ngay đầu mỗi tác vụ UI."
-            },
-            {
-              "q": "Cập nhật hoặc gỡ skill Qoder có xóa thư mục design-system/ không?",
-              "a": "Không. uipro update --ai qoder và uipro uninstall --ai qoder chỉ tác động tới tệp skill; design-system/<project-slug>/MASTER.md và tệp ghi đè trang được giữ nguyên."
+              "q": "Làm sao giữ phong cách đồng nhất khi Qoder sửa nhiều route?",
+              "a": "Tạo và duyệt design-system/<project-slug>/MASTER.md trước, giới hạn mỗi lượt trong một nhóm module nhỏ và nêu rõ đường dẫn MASTER.md cùng pages/<name>.md."
             }
-          ]
+          ],
+          "quickTitle": "Cài nhanh cho Qoder với CLI 2.15.0",
+          "layoutTitle": "Cấu trúc .qoder/skills/ & 6 skill phụ đi kèm",
+          "layoutBody": "uipro init --ai qoder tạo .qoder/skills/ui-ux-pro-max/ (SKILL.md, data/, scripts/search.py) cùng 6 thư mục skill phụ (banner-design, brand, design, design-system, slides, ui-styling) bên trong .qoder/skills/.",
+          "persistTitle": "Lệnh phân tích đơn hàng Qoder & Nuxt.js",
+          "faqTitle": "FAQ Qoder .qoder/skills/ & tái cấu trúc nhiều tệp"
         },
         "claude-code": {
           "h1": "Cài đặt UI UX Pro Max Skill trong Claude Code",
-          "lead": "Hướng dẫn chuẩn CLI 2.15.0 cho Claude Code: uipro init --ai claude, so sánh .claude/skills/ui-ux-pro-max/ với ~/.claude/skills/, tự kích hoạt và kết hợp CLAUDE.md.",
+          "lead": "Cài vào .claude/skills/ui-ux-pro-max/ (hoặc ~/.claude/skills/) bằng uipro init --ai claude, tự kích hoạt theo ngữ cảnh và tách rõ với CLAUDE.md.",
           "metaTitle": "Cài UI UX Pro Max Skill cho Claude Code & CLAUDE.md",
           "metaDescription": "Cài UI UX Pro Max Skill trong Claude Code qua uipro init --ai claude. Kiểm tra .claude/skills/ui-ux-pro-max/, dùng --global và phối hợp CLAUDE.md.",
           "triggerLabel": "Tự động kích hoạt (ngôn ngữ tự nhiên)",
           "directoryLabel": ".claude/skills/ui-ux-pro-max/",
           "quickSummary": "Chạy uipro init --ai claude ở thư mục gốc kho mã (hoặc thêm --global vào ~/.claude/skills/), mở phiên Claude Code mới rồi mô tả yêu cầu UI một cách tự nhiên.",
-          "prereqBody": "Claude Code gọi script tìm kiếm của skill bằng Python 3 khi xử lý yêu cầu UI/UX. Node.js chỉ cần khi cài hoặc cập nhật mẫu bằng ui-ux-pro-max-cli; cách sao chép thủ công chỉ cần Python 3.",
-          "installNotes": "Cài cục bộ ghi vào .claude/skills/ui-ux-pro-max/ trong kho dự án, còn uipro init --ai claude --global ghi vào ~/.claude/skills/ để dùng chung trên nhiều kho cá nhân. Lưu ý npm install -g cài CLI, còn --global cài skill — đây là hai bước độc lập.",
-          "manualTitle": "Sao chép skill Claude Code đã tạo & tự kiểm tra",
-          "manualBody": "Nếu máy đích có sẵn Python 3 và Claude Code nhưng không dùng được npm, hãy tạo bản cài sạch trong thư mục tạm trống trên máy chuẩn bị bằng phiên bản gói cố định.",
-          "manualCopyStep": "Sao chép toàn bộ .claude/skills/ui-ux-pro-max/ (SKILL.md, data/, scripts/) tới đúng đường dẫn tương đối tại gốc kho đích, bao gồm cả thư mục ẩn. Sao lưu bản cũ trước khi thay thế.",
           "verifyCode": "python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
-          "verifyNote": "Kết quả hợp lệ chứng minh Python 3 và tập dữ liệu hoạt động tốt ở máy cục bộ. Sau đó mở dự án bằng Claude Code và có thể yêu cầu rõ dùng UI UX Pro Max để xác nhận skill đã nạp.",
+          "verifyNote": "Kết quả tìm kiếm hợp lệ chứng tỏ Python 3 và bộ dữ liệu đã sẵn sàng. Hãy mở phiên Claude Code hoàn toàn mới tại thư mục gốc vì phiên đang chạy không tự nạp skill mới.",
           "invocationTitle": "Tự động kích hoạt & mẫu prompt cho Claude Code",
           "invocationLead": "Khác với các IDE cần lệnh gạch chéo, Claude Code tự nhận diện yêu cầu UI/UX và kích hoạt .claude/skills/ui-ux-pro-max/ khi prompt nêu rõ sản phẩm, màn hình và mục tiêu thị giác.",
           "invocationCalloutTitle": "Không cần dấu / hay $ — chỉ cần mô tả cụ thể",
@@ -1684,7 +1611,7 @@
             }
           ],
           "workflowTitle": "Quy trình Claude Code & phân lớp CLAUDE.md",
-          "workflowLead": "Phân định rõ vai trò giữa CLAUDE.md, .claude/skills/ui-ux-pro-max/ và design-system/<project-slug>/MASTER.md giúp các phiên Claude Code dài ổn định hơn nhiều.",
+          "workflowLead": "CLAUDE.md giữ quy ước mã nguồn, MASTER.md giữ màu và font—mỗi tệp một việc sẽ dễ kiểm soát hơn.",
           "workflowTips": [
             {
               "title": "Tách trách nhiệm giữa CLAUDE.md và MASTER.md",
@@ -1695,32 +1622,29 @@
               "body": "Nếu Claude Code đang chạy khi bạn thực thi uipro init --ai claude, hãy thoát và khởi chạy lại từ thư mục gốc kho mã để nó nhận diện .claude/skills/ui-ux-pro-max/."
             },
             {
-              "title": "Chạy --design-system và --stack bằng hai lệnh riêng",
-              "body": "Ở CLI 2.15.0, nhánh --design-system ưu tiên hơn --stack. Hãy chạy --design-system trước rồi chạy thêm một lệnh --stack nextjs hoặc --stack shadcn riêng."
-            },
-            {
               "title": "Chọn chủ đích giữa cài dự án và ~/.claude/skills/",
               "body": "Dùng --global (~/.claude/skills/) để tiện cá nhân trên mọi kho mã, hoặc commit .claude/skills/ui-ux-pro-max/ khi cả nhóm cần kết quả đồng nhất trên nhánh chung."
             }
           ],
           "faq": [
             {
-              "q": "Vì sao Claude Code không tự kích hoạt UI UX Pro Max?",
-              "a": "Ba nguyên nhân phổ biến: (1) bạn mở Claude Code trước khi chạy uipro init --ai claude — hãy khởi động lại phiên; (2) mở Claude Code ở thư mục con thay vì gốc dự án chứa .claude/skills/ui-ux-pro-max/; (3) prompt quá chung chung — hãy nhắc rõ dùng UI UX Pro Max kèm loại sản phẩm và màn hình."
-            },
-            {
               "q": "npm install -g khác gì với uipro init --ai claude --global?",
-              "a": "npm install -g ui-ux-pro-max-cli cài tệp thực thi CLI uipro lên máy; còn uipro init --ai claude --global cài tệp skill vào ~/.claude/skills/ để Claude Code dùng trên mọi kho dự án."
+              "a": "npm install -g ui-ux-pro-max-cli@2.15.0 cài công cụ dòng lệnh uipro; còn uipro init --ai claude --global cài tệp skill vào ~/.claude/skills/ui-ux-pro-max/ để dùng xuyên suốt nhiều repo."
             },
             {
-              "q": "Làm sao kết hợp UI UX Pro Max với CLAUDE.md mà không xung đột?",
-              "a": "Không mã hóa cứng màu sắc hay font mâu thuẫn trong CLAUDE.md. Thay vào đó, chỉ thêm một chỉ dẫn ngắn yêu cầu Claude Code đọc design-system/<project-slug>/MASTER.md (và pages/<page>.md liên quan) khi làm việc với giao diện."
+              "q": "Vì sao cần mở phiên Claude Code mới sau khi chạy uipro init --ai claude?",
+              "a": "Claude Code quét .claude/skills/ và ~/.claude/skills/ khi bắt đầu phiên. Thoát và khởi chạy lại từ thư mục gốc giúp SKILL.md mới được nhận ngay lập tức."
             },
             {
-              "q": "Có thể ghim hoặc hạ phiên bản an toàn nếu bản mới không như ý không?",
-              "a": "Có. Chạy npm view ui-ux-pro-max-cli versions --json để chọn đúng phiên bản npm, cài đúng phiên bản đó, sao lưu chỉnh sửa cục bộ rồi chạy lại uipro init --ai claude --force."
+              "q": "Làm sao ghim phiên bản hoặc hạ cấp CLI an toàn cho Claude Code?",
+              "a": "Xem danh sách phiên bản bằng npm view ui-ux-pro-max-cli versions --json, cài đúng bản mong muốn, sao lưu chỉnh sửa trong .claude/skills/ rồi chạy uipro init --ai claude --force."
             }
-          ]
+          ],
+          "quickTitle": "Cài nhanh cho Claude Code với CLI 2.15.0",
+          "layoutTitle": "Cấu trúc .claude/skills/ & phụ lục Quick Reference tích hợp",
+          "layoutBody": "CLI 2.15.0 ghi .claude/skills/ui-ux-pro-max/SKILL.md có kèm phụ lục Quick Reference, cùng data/, scripts/search.py và 6 skill phụ trong .claude/skills/. Muốn xem phân tích so sánh prompt thuần, CLAUDE.md và skill cục bộ? Xem bài viết chuyên sâu bên dưới.",
+          "persistTitle": "Lệnh SaaS giám sát API dark mode & shadcn/ui cho Claude Code",
+          "faqTitle": "FAQ Claude Code .claude/skills/ & cơ chế kích hoạt"
         }
       }
     }
@@ -2009,7 +1933,8 @@
     "close": "Đóng",
     "mode": {
       "light": "Sáng",
-      "dark": "Tối"
+      "dark": "Tối",
+      "all": "Tất cả chế độ"
     },
     "colors": "Màu sắc:",
     "loadMore": "Tải thêm",
@@ -2025,7 +1950,56 @@
       "Mã nguồn mở",
       "Tương thích Claude Code",
       "Bản dịch đa ngôn ngữ không chính thức"
-    ]
+    ],
+    "colorRoles": {
+      "primary": "Chính",
+      "secondary": "Phụ",
+      "cta": "Nút CTA"
+    },
+    "categories": {
+      "all": "Tất cả",
+      "saas": "SaaS",
+      "aiChatbot": "AI / Chatbot",
+      "ecommerce": "Thương mại điện tử",
+      "fintechCrypto": "Tài chính / Crypto",
+      "healthcare": "Y tế & Sức khoẻ",
+      "creative": "Sáng tạo",
+      "education": "Giáo dục",
+      "realEstate": "Bất động sản",
+      "gaming": "Trò chơi",
+      "foodRestaurant": "Ẩm thực & Nhà hàng",
+      "fitness": "Thể hình",
+      "travel": "Du lịch",
+      "nftWeb3": "NFT / Web3",
+      "beautySpa": "Làm đẹp & Spa",
+      "developerTools": "Công cụ lập trình",
+      "entertainment": "Giải trí",
+      "legal": "Pháp lý",
+      "events": "Sự kiện",
+      "petServices": "Dịch vụ thú cưng",
+      "other": "Khác"
+    },
+    "usageGuide": {
+      "title": "Cách dùng 39 mẫu tham khảo này",
+      "lead": "Mỗi thẻ mở bản demo do dự án gốc lưu trữ. Tên demo và prompt giữ nguyên tiếng Anh gốc để dễ đối chiếu.",
+      "items": [
+        {
+          "title": "Lọc theo ngành và sáng/tối trước",
+          "body": "Xem vài trang cùng lĩnh vực để hình dung khoảng trắng và mức dùng màu nhấn trước khi viết prompt."
+        },
+        {
+          "title": "Xem 3 mã màu và prompt gốc",
+          "body": "Di chuột vào ba chấm màu để lấy mã hex Chính, Phụ, CTA; bấm Hiện prompt để xem cách viết lệnh ban đầu."
+        },
+        {
+          "title": "Tạo MASTER.md cho repo của bạn",
+          "body": "Đừng chép nguyên HTML từ demo. Khi đã chốt hướng nhìn, chạy --design-system --persist để lưu bộ token riêng."
+        }
+      ],
+      "dsgLink": "Tài liệu Design System Generator",
+      "cliLink": "Cài CLI 2.15.0",
+      "tutorialsLink": "Hướng dẫn 5 bước"
+    }
   },
   "feedback": {
     "title": "Trang này có hữu ích không?",
@@ -2102,7 +2076,43 @@
     "metaTitle": "Hướng dẫn thực hành từng bước dựng UI thực tế",
     "metaDescription": "Hướng dẫn thực hành với UI UX Pro Max Skill: dựng landing page SaaS trong 5 bước, chọn bảng màu, lặp prompt hiệu quả và kiểm tra trước khi xuất bản.",
     "stepsOverviewTitle": "Các bước thực hành trong series",
-    "viewSeries": "Mở toàn bộ series"
+    "viewSeries": "Mở toàn bộ series",
+    "hub": {
+      "eyebrow": "Hướng dẫn từng bước",
+      "intro": "Tự dựng một trang hoàn chỉnh từ đầu: chọn phong cách và màu trước, viết prompt đầu tiên, sửa từng chỗ một, rồi mở trình duyệt kiểm tra.",
+      "totalReadTime": "Tổng khoảng {n} phút",
+      "startStepOne": "Vào Bước 01",
+      "outcomesTitle": "Bạn sẽ làm gì qua 5 bước",
+      "outcomes": [
+        "Chốt phong cách, bảng màu và font trước khi sinh mã",
+        "Viết prompt Hero rõ ràng thay vì dùng tính từ chung chung",
+        "Sửa đúng một lỗi mỗi lượt thay vì yêu cầu làm lại cả trang",
+        "Dùng số liệu thật và biểu đồ rõ ràng thay vì thẻ giả",
+        "Kiểm tra độ tương phản, màn hình 375px và focus bàn phím trước khi đăng"
+      ],
+      "prepTitle": "Chuẩn bị trước khi làm",
+      "prepSubtitle": "Các bước giả định skill cục bộ đã chạy được trên máy bạn và bạn tự xem lại kết quả trên trình duyệt thật.",
+      "cards": [
+        {
+          "kind": "install",
+          "title": "1. Cài CLI 2.15.0 và Python 3",
+          "body": "Khởi tạo skill cho trình soạn thảo của bạn (Claude Code, Cursor, Codex, Antigravity, Windsurf, Copilot, Kiro hoặc Qoder).",
+          "cta": "Xem cách cài"
+        },
+        {
+          "kind": "method",
+          "title": "2. Mở sẵn checklist prompt 6 bước",
+          "body": "Dùng checklist khi bạn muốn áp dụng lại quy trình này cho dự án của mình.",
+          "cta": "Mở checklist prompt"
+        },
+        {
+          "kind": "examples",
+          "title": "3. Lướt qua 39 bản demo bên ngoài",
+          "body": "Lọc theo ngành và chế độ sáng/tối để ước lượng khoảng trắng và cách dùng màu nhấn.",
+          "cta": "Xem ví dụ"
+        }
+      ]
+    }
   },
   "provenance": {
     "identity": "Đây là trang dịch đa ngôn ngữ không chính thức về UI UX Pro Max Skill. Trang dịch và sắp xếp tài liệu; tác giả gốc duy trì skill, CLI và dữ liệu. Trang không trực thuộc hay được dự án gốc bảo trợ.",

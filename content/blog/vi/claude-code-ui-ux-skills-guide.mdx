@@ -1,96 +1,127 @@
 ---
 title: "UI UX skills cho Claude Code: cài đặt, quy trình và mẫu prompt"
 seoTitle: "UI UX Skill cho Claude Code: Cài đặt, Quy trình & Prompt"
-summary: "Hướng dẫn trang bị UI/UX design skill cho Claude Code: so sánh prompt thuần, CLAUDE.md và thư mục skill cục bộ, cài đặt CLI 2.15.0 và vận hành design system nhất quán."
+summary: "So sánh prompt rời rạc, CLAUDE.md và thư mục skill cục bộ trong Claude Code, kèm quy trình cài đặt CLI 2.15.0 và tạo MASTER.md."
 date: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-27
 tags: [claude-skills, design-system, prompt, workflow]
 relatedSlugs: [avoiding-ai-slop, ai-ui-design-system-prompt-checklist, design-tokens-before-components]
 faq:
   - q: "CLAUDE.md khác gì với thư mục UI/UX skill cục bộ trong Claude Code?"
-    a: "CLAUDE.md lưu các quy tắc ngắn luôn được nạp mỗi lượt, còn skill trong .claude/skills/ đóng gói dữ liệu thiết kế và script tìm kiếm để Claude Code chỉ nạp khi xử lý giao diện."
-  - q: "Nên cài UI UX Pro Max skill theo từng dự án hay toàn cục?"
-    a: "Dùng uipro init --ai claude theo dự án khi làm việc nhóm để đảm bảo kết quả nhất quán, hoặc thêm --global để cài vào ~/.claude/skills/ cho thử nghiệm cá nhân."
-  - q: "Vì sao sau khi cài Claude Code vẫn sinh giao diện rập khuôn?"
-    a: "Kiểm tra Python 3 đã cài đặt, thư mục .claude/skills/ui-ux-pro-max/ tồn tại, khởi động lại Claude Code và nêu rõ tên tệp design-system/<project-slug>/MASTER.md trong prompt."
+    a: "CLAUDE.md nạp ở mọi lượt trò chuyện nên hợp với các quy ước ngắn. Skill dưới .claude/skills/ chứa dữ liệu thiết kế và script tìm kiếm để Claude Code chỉ gọi khi bạn làm giao diện."
+  - q: "Tại sao nên lưu design-system/<project-slug>/MASTER.md trước khi viết component?"
+    a: "Chốt bảng màu, cặp font và danh sách cấm vào MASTER.md giúp các phiên sau bám cùng một tệp thay vì mỗi trang một kiểu."
+  - q: "Vì sao cài xong rồi Claude Code vẫn tạo giao diện rập khuôn?"
+    a: "Kiểm tra python3 có chạy không, .claude/skills/ui-ux-pro-max/ có nằm ở thư mục gốc không, đã mở phiên Claude Code mới chưa, và có nhắc tên MASTER.md trong prompt chưa."
 author: team
 contentKind: editorial
-reviewedAt: 2026-12-25
+reviewedAt: 2026-12-27
 ---
 
-Claude Code rất mạnh về cấu trúc component và TypeScript, nhưng nếu thiếu ràng buộc thị giác cụ thể, giao diện tạo ra dễ rơi vào khuôn mẫu SaaS quen thuộc. Thêm một **UI UX skill** chuyên biệt giúp trợ lý bám theo hệ thống thiết kế có cấu trúc thay vì đoán màu và bố cục bằng cảm tính.
+Nếu không đặt giới hạn thị giác, Claude Code rất hay quay về cùng một kiểu SaaS mặc định: font `Inter`, nền gradient tím xanh và ba cột thẻ có icon. Thêm một UI/UX skill cục bộ giúp nó tra bảng màu, kiểu chữ và luật UX cụ thể thay vì đoán mò từ vài tính từ chung chung.
 
-Bài viết độc lập này tổng hợp cách kết hợp `CLAUDE.md` với skill cục bộ dựa trên bản phát hành gốc `ui-ux-pro-max-cli@2.15.0`.
+Bài này so sánh ba cách điều khiển UI trong Claude Code và đi qua quy trình dựa trên `ui-ux-pro-max-cli@2.15.0`. Nếu bạn chỉ cần lệnh cài nhanh và kiểm tra thư mục, xem thẳng [Hướng dẫn cài Claude Code](/vi/docs/guides/claude-code/).
 
-## So sánh ba cách định hướng UI trong Claude Code
+## Ba cách điều hướng UI trong Claude Code
 
-| Cách tiếp cận | Vị trí lưu | Phù hợp nhất cho | Giới hạn chính |
+Nhiều nhóm hay gộp chung ba cách này, dù mỗi cách hợp một việc khác nhau:
+
+| Cách làm | Nằm ở đâu | Hợp với việc gì | Điểm giới hạn |
 | :--- | :--- | :--- | :--- |
-| **Prompt rời rạc** | Tin nhắn đơn lẻ | Thử nghiệm nhanh một lần | Phong cách dễ lệch giữa các phiên; hay quên kiểm tra độ tương phản |
-| **Tệp `CLAUDE.md`** | Thư mục gốc repo | Quy ước ngắn (lint, màu thương hiệu, cấu trúc thư mục) | Luôn chiếm ngữ cảnh; không thể nhồi hàng chục phong cách & luật ngành |
-| **UI/UX Agent Skill cục bộ** | `.claude/skills/ui-ux-pro-max/` | Tra cứu phong cách, bảng màu, cặp font, luật UX và suy luận theo ngành | Cần Python 3 cục bộ; kết quả vẫn cần kiểm tra thực tế trên trình duyệt |
+| **Prompt rời rạc** | Một tin nhắn | Dựng thử nhanh | Qua phiên mới là lệch màu; dễ quên kiểm tra tương phản và mobile |
+| **Tệp `CLAUDE.md`** | Thư mục gốc repo | Quy ước ngắn (lệnh build, lint, vài mã màu thương hiệu) | Nạp mọi lượt nên không nhét được hàng chục phong cách và luật UX |
+| **UI/UX skill cục bộ** | `.claude/skills/ui-ux-pro-max/` | Tra cứu phong cách, bảng màu, font, luật UX theo nhu cầu | Cần Python 3 cục bộ; vẫn phải tự mở trình duyệt kiểm tra |
 
-## Bước 1: Cài đặt skill gốc cho Claude Code (CLI 2.15.0)
+Cách chia gọn nhất: `CLAUDE.md` giữ quy tắc kỹ thuật, skill gợi ý phương án thiết kế, còn bộ màu và font bạn chốt cuối cùng lưu vào `MASTER.md`.
+
+## Bước 1: Cài skill gốc (CLI 2.15.0)
+
+Kiểm tra Python 3 (cho script tìm kiếm cục bộ) và Node.js (chỉ cần lúc cài hoặc cập nhật CLI), rồi cài đúng phiên bản và khởi tạo:
 
 <CodeBlock
   title="Cài theo dự án hoặc toàn cục (CLI 2.15.0)"
   language="bash"
-  code={`python3 --version
+  code={`# 1. Kiểm tra Python 3
+python3 --version
+
+# 2. Cài CLI gốc toàn cục
 npm install -g ui-ux-pro-max-cli@2.15.0
+
+# 3. Khởi tạo ở thư mục gốc repo (.claude/skills/ui-ux-pro-max/)
 cd /path/to/your/project
 uipro init --ai claude
 
-# Tuỳ chọn cài toàn cục vào ~/.claude/skills/
+# Tuỳ chọn: cài toàn cục vào ~/.claude/skills/
 uipro init --ai claude --global`}
 />
 
-Xem hướng dẫn chi tiết cho Cursor, Windsurf, Codex và Antigravity tại [Hướng dẫn cài đặt](/vi/docs/cli-reference/).
+Cách chép ngoại tuyến, lưu ý `py -3` trên Windows hoặc hướng dẫn cho Cursor, Windsurf, Codex và Antigravity nằm trong [Hướng dẫn cài đặt CLI](/vi/docs/cli-reference/).
 
-## Bước 2: Tạo đặc tả design system trước khi viết component
+## Bước 2: Lưu design system trước khi viết component
 
-1. **Tạo và lưu tệp quy chuẩn dự án** (`design-system/<project-slug>/MASTER.md`):
+Cài xong thư mục rồi, đừng bảo Claude Code dựng cả ứng dụng trong một lượt. Chia thành ba bước ngắn sẽ đỡ phải sửa lại:
+
+1. **Tạo và lưu design system** để màu sắc, cặp font và danh sách cấm nằm trong một tệp rõ ràng:
 
 <CodeBlock
-  title="Tạo design system có lưu trữ"
+  title="Tạo tệp design system cục bộ"
   language="bash"
   code={`python3 .claude/skills/ui-ux-pro-max/scripts/search.py \\
   "b2b fintech analytics dashboard dark mode" \\
   --design-system -p "acme-analytics" --persist`}
 />
 
-2. **Tra cứu hướng dẫn theo tech stack tách biệt** (trong CLI 2.15.0, `--design-system` ưu tiên hơn `--stack`, nên cần chạy riêng):
+Lệnh này tạo `design-system/acme-analytics/MASTER.md` tại thư mục hiện tại. Nếu tệp đã có sẵn, CLI không ghi đè trừ khi bạn thêm `--force`.
+
+2. **Chạy riêng một lệnh tìm kiếm theo tech stack**:
 
 <CodeBlock
-  title="Tra cứu riêng cho shadcn/ui hoặc Next.js"
+  title="Tìm kiếm riêng cho stack (CLI 2.15.0)"
   language="bash"
   code={`python3 .claude/skills/ui-ux-pro-max/scripts/search.py \\
   "forms accessibility tables" --stack shadcn`}
 />
 
-3. **Yêu cầu Claude Code đọc trực tiếp tệp `MASTER.md`** trước khi tạo UI:
+<Callout tone="info" title="Lưu ý về tham số của CLI 2.15.0">
+  Trong CLI 2.15.0, nếu gộp `--design-system` và `--stack` trong cùng một lệnh thì `--design-system` sẽ ghi đè `--stack`. Hãy chạy hai lệnh riêng rồi gửi cả hai kết quả cùng `design-system/<project-slug>/MASTER.md` cho Claude Code.
+</Callout>
+
+3. **Nhắc Claude Code đọc `MASTER.md` trước khi sửa mã**:
 
 <CodeBlock
-  title="Prompt có ràng buộc tệp MASTER.md"
+  title="Prompt yêu cầu đọc MASTER.md"
   language="text"
-  code={`Read design-system/acme-analytics/MASTER.md first.
-Build the analytics overview page in Next.js + Tailwind CSS.
-- Follow the surface tokens, fonts, and spacing scale from MASTER.md
-- Avoid purple gradients and soft drop shadows
-- Verify WCAG AA contrast on muted labels and table headers`}
+  code={`Đọc design-system/acme-analytics/MASTER.md trước.
+Dựng trang tổng quan phân tích bằng Next.js + Tailwind CSS:
+- Dùng đúng biến màu nền, font tiêu đề/nội dung và lưới khoảng cách trong MASTER.md
+- Không dùng gradient tím và đổ bóng nặng
+- Kiểm tra độ tương phản WCAG AA cho nhãn phụ và tiêu đề bảng
+- Khai báo biến CSS trước khi viết component`}
 />
 
-## Bước 3: Kết hợp với kỷ luật chống giao diện AI rập khuôn
+Ghi tệp ra đĩa và việc trợ lý có thực sự đọc nó hay không là hai chuyện khác nhau. Mỗi lần mở phiên mới, hãy nhắc thẳng `MASTER.md` (và tệp ghi đè `--page` nếu có).
 
-- Đọc thêm [Anti-AI Slop Prompt: 7 kỹ thuật](/vi/blog/avoiding-ai-slop/) và [Checklist Prompt Design System](/vi/blog/ai-ui-design-system-prompt-checklist/)
-- Khám phá [39+ ví dụ giao diện thực tế](/vi/examples/) và [Hướng dẫn dựng landing page SaaS 5 bước](/vi/tutorials/build-a-saas-landing/)
+## Bước 3: Kết hợp với các quy tắc tránh giao diện rập khuôn
+
+Skill giúp thu hẹp lựa chọn; quy tắc trong prompt chặn những thói quen mặc định của mô hình. Bạn có thể đọc kèm:
+
+- [Anti-AI Slop Prompt: 7 kỹ thuật](/vi/blog/avoiding-ai-slop/) để viết danh sách cấm
+- [Token trước component](/vi/blog/design-tokens-before-components/) để tránh mã màu rải rác
+- [Thiết kế Dark Mode UI](/vi/blog/dark-mode-thats-actually-dark/) để tránh nền đen bệt
+- [39 ví dụ giao diện thực tế](/vi/examples/) và [Hướng dẫn dựng landing page SaaS 5 bước](/vi/tutorials/build-a-saas-landing/)
+
+## Khi Claude Code không kích hoạt skill
 
 <Checklist
   storageKey="blog-claude-ux-skill-debug-vi"
-  title="Danh sách kiểm tra nhanh khi skill chưa kích hoạt"
+  title="Kiểm tra nhanh"
   items={[
-    { id: 'folder', label: 'Xác nhận có .claude/skills/ui-ux-pro-max/SKILL.md và scripts/search.py' },
-    { id: 'python', label: 'Chạy thử scripts/search.py trong terminal để chắc chắn Python 3 hoạt động' },
-    { id: 'restart', label: 'Khởi động lại Claude Code sau khi chạy uipro init' },
-    { id: 'explicit', label: 'Nêu rõ UI UX Pro Max và đường dẫn design-system/<project-slug>/MASTER.md trong prompt' }
+    { id: 'folder', label: 'Kiểm tra có .claude/skills/ui-ux-pro-max/SKILL.md và scripts/search.py ở thư mục gốc' },
+    { id: 'python', label: 'Chạy thẳng scripts/search.py trên terminal để chắc chắn Python 3 không lỗi' },
+    { id: 'restart', label: 'Mở phiên Claude Code mới sau khi chạy uipro init (phiên đang chạy không tự nạp skill mới)' },
+    { id: 'explicit', label: 'Nhắc rõ UI UX Pro Max và đường dẫn design-system/<project-slug>/MASTER.md trong prompt' },
+    { id: 'browser', label: 'Mở trình duyệt thật kiểm tra tương phản, màn hình 375px và sáng/tối' }
   ]}
 />
+
+Lỗi CLI gốc vui lòng báo ở kho GitHub dự án gốc; lỗi bản dịch hoặc trang web gửi qua [trang Liên hệ](/vi/contact/).

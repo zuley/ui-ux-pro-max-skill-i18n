@@ -1,47 +1,84 @@
 ---
 title: "AI UI डिज़ाइन प्रॉम्प्ट: संपूर्ण चेकलिस्ट और डिज़ाइन टोकन हब"
-seoTitle: "AI UI डिज़ाइन प्रॉम्प्ट: संपूर्ण चेकलिस्ट और टोकन सिस्टम"
-summary: "6-चरणीय AI UI डिज़ाइन प्रॉम्प्ट चेकलिस्ट जो Anti-AI Slop, विज़ुअल स्टाइल, डिज़ाइन टोकन, लाइट/डार्क कॉन्ट्रास्ट, फ़ॉन्ट पेयरिंग और लैंडिंग पेज क्रम को जोड़ती है।"
+seoTitle: "AI UI डिज़ाइन प्रॉम्प्ट: चेकलिस्ट और टोकन सिस्टम"
+summary: "UI कोड बनवाने से पहले तय करने योग्य 6 बातें: निषेध सूची, स्टाइल सीमा, डिज़ाइन टोकन, लाइट/डार्क कॉन्ट्रास्ट, फ़ॉन्ट भूमिका और पेज क्रम।"
 date: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-27
 tags: [prompt, design-system, design-tokens, tailwind]
 relatedSlugs: [avoiding-ai-slop, claude-code-ui-ux-skills-guide, design-tokens-before-components]
 faq:
-  - q: "हर AI UI प्रॉम्प्ट में कौन से चार तत्व होने चाहिए?"
-    a: "प्रोडक्ट डोमेन, लक्षित स्क्रीन (लैंडिंग पेज/डैशबोर्ड), निषेध सूची के साथ स्पष्ट विज़ुअल स्टाइल, और सतह/टेक्स्ट/बॉर्डर के लिए सेमैंटिक टोकन।"
-  - q: "कंपोनेंट्स से पहले डिज़ाइन टोकन क्यों परिभाषित करें?"
-    a: "पहले CSS वेरिएबल तय करने से पूरे प्रोजेक्ट में अलग-अलग हार्डकोडेड रंग फैलने से रुकते हैं।"
+  - q: "कोड बनवाने से पहले AI UI प्रॉम्प्ट में कौन-सी 4 बातें ज़रूर हों?"
+    a: "प्रोडक्ट क्षेत्र, स्क्रीन का प्रकार (लैंडिंग पेज, डैशबोर्ड या चेकआउट), निषेध सूची के साथ विज़ुअल स्टाइल, और बैकग्राउंड/टेक्स्ट/बॉर्डर के टोकन।"
+  - q: "कंपोनेंट्स से पहले डिज़ाइन टोकन क्यों लिखें?"
+    a: "पहले CSS वेरिएबल तय करने से मॉडल दर्जनों कंपोनेंट्स में अलग-अलग हेक्स रंग और बेमेल ग्रे शेड नहीं भरता।"
+  - q: "लेआउट बिगाड़े बिना AI के बनाए पेज को कैसे सुधारें?"
+    a: "पूरा पेज दोबारा बनवाने के बजाय हर अगले प्रॉम्प्ट में सिर्फ़ एक चीज़ सुधारें, जैसे स्पेसिंग, कॉन्ट्रास्ट या फ़ॉन्ट साइज।"
 author: team
 contentKind: editorial
-reviewedAt: 2026-12-25
+reviewedAt: 2026-12-27
 ---
 
-अधिकांश सामान्य दिखने वाले AI इंटरफ़ेस पहले प्रॉम्प्ट में ही दिशा खो देते हैं। यह हब हमारे सभी प्रमुख डिज़ाइन लेखों को एक 6-चरणीय चेकलिस्ट में जोड़ता है।
+अधिकतर घिसे-पिटे AI इंटरफ़ेस पहली ही लाइन में बिगड़ जाते हैं। सिर्फ़ `"एक साफ़, मॉडर्न UI बनाओ"` लिखने पर लेआउट, फ़ॉन्ट, कॉन्ट्रास्ट और रंग सब मॉडल के अनुमान पर छूट जाते हैं, और नतीजा फिर वही बैंगनी ग्रेडिएंट व `Inter` निकलता है।
 
-## 6-चरणीय AI UI प्रॉम्प्ट ब्लूप्रिंट
+यह पेज हमारी 6 डिज़ाइन गाइड्स को एक चेकलिस्ट में जोड़ता है, जिसे आप Claude Code, Cursor, Windsurf या Codex में सीधे इस्तेमाल कर सकते हैं।
 
-1. **सामान्य डिफ़ॉल्ट रोकें** — [Anti-AI Slop Prompts के 7 तरीके](/hi/blog/avoiding-ai-slop/)
-2. **सीमित विज़ुअल स्टाइल चुनें** — [Glassmorphism vs Neumorphism vs Flat UI](/hi/blog/glassmorphism-neumorphism-flat/)
-3. **कंपोनेंट्स से पहले टोकन तय करें** — [कंपोनेंट्स से पहले टोकन](/hi/blog/design-tokens-before-components/)
-4. **लाइट और डार्क कॉन्ट्रास्ट अलग-अलग जाँचें** — [सफेद पर ग्रे टेक्स्ट](/hi/blog/the-gray-on-white-epidemic/) और [Dark Mode UI डिज़ाइन गाइड](/hi/blog/dark-mode-thats-actually-dark/)
-5. **स्पष्ट फ़ॉन्ट भूमिकाएँ तय करें** — [Inter से आगे फ़ॉन्ट पेयरिंग](/hi/blog/font-pairing-beyond-inter/)
-6. **लैंडिंग पेज सेक्शन क्रमबद्ध करें** — [सेक्शन क्रम और विश्वास](/hi/blog/landing-page-section-order/)
+## UI बनवाने से पहले 6 निर्णय लें
+
+इन छह चरणों को क्रम से तय करें; हर बिंदु के साथ विस्तृत गाइड जुड़ा है:
+
+1. **पहले निषेध सूची लिखें।** `"मॉडर्न"` की जगह कोई असली विज़ुअल संदर्भ, स्पेसिंग ग्रिड और मना की गई चीज़ों की छोटी सूची दें। देखें: [Anti-AI Slop Prompts के 7 तरीक़े](/hi/blog/avoiding-ai-slop/)।
+2. **एक स्टाइल चुनें और उसकी सीमा तय करें।** डेटा वाले पेजों पर Flat 2.0 रखें; ग्लासमॉर्फ़िज़्म या न्यूमॉर्फ़िज़्म केवल सीमित हिस्सों पर `@supports` के साथ लगाएँ। देखें: [Glassmorphism vs Neumorphism vs Flat UI](/hi/blog/glassmorphism-neumorphism-flat/)।
+3. **कंपोनेंट्स से पहले टोकन लिखें।** कार्ड या बटन बनाने से पहले बैकग्राउंड, सतह, 1px बॉर्डर, टेक्स्ट और एक्सेंट के CSS वेरिएबल तय करें। देखें: [कंपोनेंट्स से पहले डिज़ाइन टोकन](/hi/blog/design-tokens-before-components/)।
+4. **लाइट और डार्क कॉन्ट्रास्ट अलग-अलग जाँचें।** लाइट मोड में हल्के ग्रे टेक्स्ट और डार्क मोड में एकदम काले बैकग्राउंड या दबे एक्सेंट से बचें। देखें: [सफ़ेद पर ग्रे टेक्स्ट की समस्या](/hi/blog/the-gray-on-white-epidemic/) और [Dark Mode UI डिज़ाइन गाइड](/hi/blog/dark-mode-thats-actually-dark/)।
+5. **फ़ॉन्ट की भूमिकाएँ अलग रखें।** हर जगह `Inter` न लगाएँ; हेडिंग, बॉडी और संख्याओं के फ़ॉन्ट अलग रखें और देवनागरी सहित सभी लिपियों में पठनीयता जाँचें। देखें: [Inter से आगे फ़ॉन्ट पेयरिंग](/hi/blog/font-pairing-beyond-inter/)।
+6. **लैंडिंग पेज के हिस्से पाठक के सवालों के क्रम में रखें।** हीरो, प्रमाण, वर्कफ़्लो, उदाहरण और CTA को विश्वास बनाने के क्रम में सजाएँ। देखें: [सेक्शन क्रम विश्वास का तर्क है](/hi/blog/landing-page-section-order/)।
+
+## कॉपी करने योग्य शुरुआती प्रॉम्प्ट टेम्पलेट
+
+इस ढाँचे से शुरुआत करें और कोष्ठक वाले हिस्से अपने प्रोजेक्ट के अनुसार बदलें (सुझावों के लिए [डिज़ाइन सिस्टम जनरेटर](/hi/docs/design-system-generator/) देखें):
 
 <CodeBlock
-  title="संपूर्ण AI UI प्रॉम्प्ट टेम्पलेट"
+  title="शुरुआती AI UI विनिर्देश प्रॉम्प्ट"
   language="text"
   code={`Product & Surface:
 - Product: [B2B developer analytics platform]
 - Surface: [Marketing landing page + interactive metrics preview]
-- Stack: [Next.js + Tailwind CSS v4 + semantic HTML]
+- Stack: [Next.js + Tailwind CSS v4 + accessible semantic HTML]
 
 Visual Style & Prohibitions:
-- Style: Flat 2.0 with 1px hairline borders; glassmorphism only on sticky header
-- Forbidden: Inter/Roboto defaults, purple gradients, 3-up icon feature cards
+- Style: Flat 2.0 with subtle 1px hairline borders; glassmorphism limited to sticky header only
+- Forbidden: Inter/Roboto defaults, purple-indigo hero gradients, 3-up icon feature rows, heavy drop shadows
 
-Tokens (define CSS custom properties FIRST):
-- Light canvas: #F8FAFC | surface: #FFFFFF | text: #0F172A | muted: #475569
-- Dark canvas: #0F172A | surface: #182235 | elevated: #22304A | text: #E5ECF6`}
+Tokens (define in CSS custom properties FIRST):
+- Light canvas: #F8FAFC | surface: #FFFFFF | primary text: #0F172A | muted text: #475569
+- Dark canvas: #0F172A | surface: #182235 | elevated: #22304A | primary text: #E5ECF6
+- Accent: #2563EB (light) / #60A5FA (dark) — primary CTA and active states only
+- Fonts: Space Grotesk (headings) + DM Sans (body) + JetBrains Mono (code/tabular numbers)
+
+Section Sequence & Verification:
+- Order: Specific value hero -> concrete proof -> 3-step workflow -> real data preview -> focused CTA
+- Verify >=4.5:1 contrast for body copy, >=44px mobile tap targets, and prefers-reduced-motion support`}
 />
 
-आगे के अभ्यास के लिए [Claude Code UI UX Skill गाइड](/hi/blog/claude-code-ui-ux-skills-guide/), [5-चरणीय SaaS लैंडिंग पेज ट्यूटोरियल](/hi/tutorials/build-a-saas-landing/) और [39+ लाइव डेमो](/hi/examples/) देखें।
+## मर्ज करने से पहले ब्राउज़र में 6 जाँचें
+
+कोड मर्ज करने से पहले असली ब्राउज़र में ये छह बिंदु देख लें:
+
+<Checklist
+  storageKey="blog-ai-ui-master-checklist-hi"
+  title="शिप करने से पहले ब्राउज़र जाँच"
+  items={[
+    { id: 'tokens', label: 'कहीं बिखरे हार्डकोडेड हेक्स रंग न हों; सतह, टेक्स्ट और बॉर्डर सेमैंटिक टोकन उपयोग करें' },
+    { id: 'contrast', label: 'लाइट और डार्क दोनों थीम WCAG AA पास करें (बॉडी >=4.5:1, बड़े टेक्स्ट व बटन >=3:1)' },
+    { id: 'hierarchy', label: 'हर व्यूपोर्ट में एक साफ़ मुख्य फ़ोकस हो और बेकार सजावटी कार्ड हटाए गए हों' },
+    { id: 'type', label: 'हेडिंग, बॉडी और संख्याओं के फ़ॉन्ट देवनागरी सहित सभी भाषाओं में साफ़ दिखें' },
+    { id: 'mobile', label: '375px चौड़ाई पर क्षैतिज स्क्रॉल न हो और टच लक्ष्य कम-से-कम 44px हों' },
+    { id: 'motion', label: 'कीबोर्ड फ़ोकस साफ़ दिखे और एनीमेशन prefers-reduced-motion का पालन करें' }
+  ]}
+/>
+
+## आगे क्या देखें
+
+- **Claude Code इस्तेमाल कर रहे हैं?** [Claude Code UI UX Skill गाइड](/hi/blog/claude-code-ui-ux-skills-guide/) या [CLI इंस्टॉलेशन गाइड](/hi/docs/cli-reference/) पढ़ें।
+- **पूरा पेज चरण-दर-चरण बनाना चाहते हैं?** [5-चरणीय SaaS लैंडिंग पेज ट्यूटोरियल](/hi/tutorials/build-a-saas-landing/) देखें।
+- **उद्योगों के उदाहरण देखना चाहते हैं?** [39 बाहरी डेमो संदर्भ](/hi/examples/) और [उपयोग व प्रॉम्प्ट उदाहरण](/hi/docs/examples/) खोलें।

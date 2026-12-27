@@ -41,7 +41,7 @@ export default async function ExamplesPage({
           { name: t('navbar.examples'), url: absoluteSiteUrl('/examples', locale) },
         ]}
       />
-      <ExamplesPageContent />
+      <ExamplesPageContent locale={locale} />
     </>
   );
 }

@@ -1,63 +1,84 @@
 ---
 title: "AI UI デザインプロンプト完全チェックリスト＆トークン設計ハブ"
-seoTitle: "AI UI デザインプロンプト完全チェックリスト＆トークン設計"
-summary: "アンチ AI スロップ制約、スタイル選定、デザイントークン、明暗コントラスト、フォント選定、LP 構成を 6 段階でつなぐ実践ハブ。"
+seoTitle: "AI UI デザインプロンプトチェックリスト＆トークン設計"
+summary: "UI 生成前に決める 6 項目（禁止リスト・スタイル範囲・デザイントークン・明暗コントラスト・フォント役割・LP 順）を 1 枚にまとめました。"
 date: 2026-12-24
-updated: 2026-12-25
+updated: 2026-12-27
 tags: [prompt, design-system, design-tokens, tailwind]
 relatedSlugs: [avoiding-ai-slop, claude-code-ui-ux-skills-guide, design-tokens-before-components]
 faq:
-  - q: "AI に UI を生成させる前にプロンプトへ必須で入れるべき要素は？"
-    a: "製品ドメイン、対象画面（LP・管理画面・決済等）、禁止リスト付きのスタイル制約、サーフェス・文字・境界線のセマンティックトークンの 4 点です。"
-  - q: "コンポーネントより先にデザイントークンを定義する理由は？"
-    a: "CSS カスタムプロパティを先に固定することで、複数コンポーネント間にバラバラな色コードが混入するのを防げます。"
+  - q: "AI に UI を書かせる前、プロンプトに最低限入れるべき 4 項目は？"
+    a: "製品分野、対象画面（LP・管理画面・決済など）、禁止リスト付きのスタイル指定、背景・文字・枠線のセマンティックトークンです。"
+  - q: "コンポーネントより先にトークンを決める理由は？"
+    a: "CSS 変数を先に書いておくと、多数のコンポーネントへ別々の色コードやグレーが散らばるのを防げます。"
+  - q: "AI が作った UI を崩さずに直すコツは？"
+    a: "「最初から作り直して」と頼まず、余白・コントラスト・文字サイズなど 1 回につき 1 点だけ直します。"
 author: team
 contentKind: editorial
-reviewedAt: 2026-12-25
+reviewedAt: 2026-12-27
 ---
 
-AI 生成 UI が凡庸になる最大の原因は、実装前のプロンプトで「モダンできれいに」と曖昧に頼んでしまう点にあります。本ハブでは、当サイトの設計ガイドを **6 段階のチェックリスト体系** として整理しました。
+AI が作る UI が無難なテンプレートになる原因は、たいてい最初の 1 行にあります。「モダンできれいな画面にして」とだけ渡すと、配色・フォント・余白・コントラストをモデル任せにすることになり、紫のグラデーションと `Inter` に落ち着きがちです。
 
-## 6 段階の AI UI プロンプト設計図
+このページではサイト内の 6 本のガイドを 1 つのチェックリストにまとめました。Claude Code・Cursor・Windsurf・Codex のどれでもそのまま使えます。
 
-1. **まず画一的な既定値を拒否する** — 具体的な参照先と禁止リストを明示。詳細：[AI スロップ回避の 7 技法](/ja/blog/avoiding-ai-slop/)。
-2. **適用範囲を決めてスタイルを選ぶ** — 情報密度が高い画面は Flat 2.0 を標準とし、グラスモーフィズムは最小限に限定。詳細：[グラスモーフィズム vs ニューモーフィズム vs フラット](/ja/blog/glassmorphism-neumorphism-flat/)。
-3. **コンポーネントより先にセマンティックトークンを固定する** — 詳細：[コンポーネントより先にトークン設計](/ja/blog/design-tokens-before-components/)。
-4. **ライトとダークをそれぞれ独立して検証する** — 詳細：[白背景にグレー文字の問題](/ja/blog/the-gray-on-white-epidemic/)・[ダークモード UI 設計ガイド](/ja/blog/dark-mode-thats-actually-dark/)。
-5. **見出し・本文・コードのフォント役割を分離する** — 詳細：[Inter を超えるフォントペアリング](/ja/blog/font-pairing-beyond-inter/)。
-6. **LP セクションを信頼構築の順に並べる** — 詳細：[セクション順序は信頼の議論](/ja/blog/landing-page-section-order/)。
+## コードを出す前に決める 6 つのこと
 
-## コピーして使える統合プロンプト骨格
+上から順に決めてください。各項目に詳しいガイドとプロンプト例があります。
+
+1. **まず禁止リストを書く。**「モダン」の代わりに具体的な参照先、余白グリッド、使ってはいけない要素を挙げます。詳しくは [AI スロップ回避の 7 技法](/ja/blog/avoiding-ai-slop/)。
+2. **スタイルを 1 つに絞り、適用範囲を決める。** 情報量の多い画面は Flat 2.0 を基準にします。グラスモーフィズム等を使うなら部位を限定し `@supports` を付けます。詳しくは [グラスモーフィズム vs ニューモーフィズム vs フラット](/ja/blog/glassmorphism-neumorphism-flat/)。
+3. **コンポーネントより先にトークンを定義する。** ボタンやカードを書く前に、背景・サーフェス・1px 枠線・文字・アクセントの CSS 変数を固定します。詳しくは [コンポーネントより先にトークン設計](/ja/blog/design-tokens-before-components/)。
+4. **ライトとダークを別々に検証する。** ライトの薄いグレー文字、ダークの真っ黒背景や沈んだアクセントを避けます。詳しくは [白背景にグレー文字の問題](/ja/blog/the-gray-on-white-epidemic/)・[ダークモード UI 設計ガイド](/ja/blog/dark-mode-thats-actually-dark/)。
+5. **フォントに役割を持たせる。** 全部 `Inter` にせず見出し・本文・等幅を分け、日本語の文字組みも確認します。詳しくは [Inter を超えるフォントペアリング](/ja/blog/font-pairing-beyond-inter/)。
+6. **読み手の疑問の順に LP を並べる。** Hero・根拠・手順・実例・CTA を信頼が積み上がる順に配置します。詳しくは [セクション順序は信頼の議論](/ja/blog/landing-page-section-order/)。
+
+## コピーして使える出発プロンプト
+
+下のひな型をコピーし、角括弧を自分のプロジェクトに合わせて書き換えてください（候補は [デザインシステム生成器](/ja/docs/design-system-generator/) でも引けます）。
 
 <CodeBlock
-  title="エンドツーエンド AI UI 仕様プロンプト"
+  title="UI 仕様プロンプトの出発テンプレート"
   language="text"
   code={`Product & Surface:
 - Product: [B2B developer analytics platform]
 - Surface: [Marketing landing page + interactive metrics preview]
-- Stack: [Next.js + Tailwind CSS v4 + semantic HTML]
+- Stack: [Next.js + Tailwind CSS v4 + accessible semantic HTML]
 
 Visual Style & Prohibitions:
-- Style: Flat 2.0 with 1px borders; glassmorphism limited to sticky header only
-- Forbidden: Inter/Roboto defaults, purple gradients, 3-up icon feature rows
+- Style: Flat 2.0 with subtle 1px hairline borders; glassmorphism limited to sticky header only
+- Forbidden: Inter/Roboto defaults, purple-indigo hero gradients, 3-up icon feature rows, heavy drop shadows
 
-Tokens (define CSS custom properties FIRST):
-- Light canvas: #F8FAFC | surface: #FFFFFF | text: #0F172A | muted: #475569
-- Dark canvas: #0F172A | surface: #182235 | elevated: #22304A | text: #E5ECF6
-- Accent: #2563EB (light) / #60A5FA (dark) — primary CTA only`}
+Tokens (define in CSS custom properties FIRST):
+- Light canvas: #F8FAFC | surface: #FFFFFF | primary text: #0F172A | muted text: #475569
+- Dark canvas: #0F172A | surface: #182235 | elevated: #22304A | primary text: #E5ECF6
+- Accent: #2563EB (light) / #60A5FA (dark) — primary CTA and active states only
+- Fonts: Space Grotesk (headings) + DM Sans (body) + JetBrains Mono (code/tabular numbers)
+
+Section Sequence & Verification:
+- Order: Specific value hero -> concrete proof -> 3-step workflow -> real data preview -> focused CTA
+- Verify >=4.5:1 contrast for body copy, >=44px mobile tap targets, and prefers-reduced-motion support`}
 />
+
+## マージ前のブラウザ確認 6 項目
+
+実装をマージする前に、実ブラウザで次の 6 点を点検します。
 
 <Checklist
   storageKey="blog-ai-ui-master-checklist-ja"
-  title="公開前 6 項目ブラウザ確認"
+  title="公開前のブラウザ確認"
   items={[
-    { id: 'tokens', label: 'ハードコードされた色値が残っておらず、すべてトークン参照になっている' },
-    { id: 'contrast', label: 'ライト・ダーク両方で WCAG AA コントラスト（本文 4.5:1 以上）を満たす' },
-    { id: 'hierarchy', label: '各ビューポートで視覚的な主役が 1 つに絞られている' },
-    { id: 'type', label: '日本語を含む対象言語で文字化けや不自然なフォールバックがない' },
-    { id: 'mobile', label: '375px 幅で横スクロールが発生せず、タップ領域 44px 以上を確保' },
-    { id: 'motion', label: 'キーボードフォーカスが視認でき prefers-reduced-motion を尊重している' }
+    { id: 'tokens', label: '直書きの色コードが残っておらず、背景・文字・枠線がすべてトークン参照になっている' },
+    { id: 'contrast', label: 'ライト／ダーク両方で WCAG AA（本文 4.5:1 以上、大文字・UI 3:1 以上）を満たす' },
+    { id: 'hierarchy', label: '各ビューポートの主役が 1 つに絞られ、飾りのカードが減らされている' },
+    { id: 'type', label: '見出し・本文・等幅数値の差が明確で、日本語も違和感なく表示される' },
+    { id: 'mobile', label: '375px 幅で横スクロールせず、タップ領域が 44px 以上ある' },
+    { id: 'motion', label: 'キーボードフォーカスが見え、prefers-reduced-motion を尊重している' }
   ]}
 />
 
-次のステップとして [Claude Code UI UX Skill ガイド](/ja/blog/claude-code-ui-ux-skills-guide/)、[5 ステップ SaaS LP チュートリアル](/ja/tutorials/build-a-saas-landing/)、[39+ 件のライブデモ](/ja/examples/) をあわせて活用してください。
+## 次に読むページ
+
+- **Claude Code を使う場合**：[Claude Code UI UX Skill ガイド](/ja/blog/claude-code-ui-ux-skills-guide/) または [CLI インストールガイド](/ja/docs/cli-reference/)
+- **最初から 1 ページ組みたい場合**：[5 ステップ SaaS LP チュートリアル](/ja/tutorials/build-a-saas-landing/)
+- **業界別の実例を見たい場合**：[39 件の外部デモ一覧](/ja/examples/)・[使い方とプロンプト例](/ja/docs/examples/)
