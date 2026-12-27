@@ -1,4 +1,5 @@
 import { docsNav } from '@/content/docs/nav';
+import { docGuides } from '@/content/docs/guides';
 import { getAllPosts } from '@/lib/content/blog';
 import { listSeries, getSeriesSteps } from '@/lib/content/tutorials';
 import {
@@ -32,6 +33,12 @@ export async function GET() {
     const title = lookupKey(resolved, doc.titleKey);
     const desc = lookupKey(resolved, doc.descriptionKey);
     return `- [${title}](${absoluteSiteUrl(`/docs/${doc.slug}`, 'en')}): ${desc}`;
+  });
+
+  const guideLines = docGuides.map((guide) => {
+    const title = lookupKey(resolved, `docs.guides.items.${guide.slug}.h1`);
+    const desc = lookupKey(resolved, `docs.guides.items.${guide.slug}.metaDescription`);
+    return `- [${title}](${absoluteSiteUrl(`/docs/guides/${guide.slug}`, 'en')}): ${desc}`;
   });
 
   const tutorialLines: string[] = [];
@@ -76,6 +83,10 @@ UI UX Pro Max Skill gives AI coding assistants (Claude Code, Cursor, Windsurf, G
 ## Documentation
 
 ${docLines.join('\n')}
+
+## AI Assistant Setup Guides
+
+${guideLines.join('\n')}
 
 ## Step-by-Step Tutorials
 

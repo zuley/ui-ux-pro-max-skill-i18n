@@ -28,7 +28,8 @@ export function pickClientMessages<T>(messages: T): T {
   selected.docs = {
     sidebarTitle: docs.sidebarTitle,
     toc: docs.toc,
-    nav: docs.nav
+    nav: docs.nav,
+    guidesNav: docs.guidesNav
   };
 
   return selected as T;

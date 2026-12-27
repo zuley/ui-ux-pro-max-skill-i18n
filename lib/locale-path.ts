@@ -9,6 +9,10 @@ export function docPath(locale: string, slug: string) {
   return localePath(locale, ['', 'docs', slug].join('/'));
 }
 
+export function docGuidePath(locale: string, tool: string) {
+  return localePath(locale, ['', 'docs', 'guides', tool].join('/'));
+}
+
 export function blogIndexPath(locale: string) {
   return localePath(locale, '/blog');
 }

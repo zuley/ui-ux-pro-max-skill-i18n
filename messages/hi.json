@@ -641,7 +641,14 @@
         "title": "Offline mode विस्तार से",
         "body": "CLI 2.15.0 डिफ़ॉल्ट रूप से bundled templates से इंस्टॉल करता है। --offline अनुकूलता फ़्लैग है, version pin नहीं। दोहराने योग्य इंस्टॉलेशन के लिए npm संस्करण तय करें। पैकेज डाउनलोड और रिलीज़ जाँच को कैश न होने पर नेटवर्क चाहिए।"
       },
-      "next": "अगला: invocation patterns और sample requests के लिए ‘इस्तेमाल कैसे करें’ देखें।"
+      "next": "अगला: invocation patterns और sample requests के लिए ‘इस्तेमाल कैसे करें’ देखें।",
+      "assistantGuides": {
+        "tocTitle": "AI सहायक के अनुसार",
+        "eyebrow": "प्रत्येक AI सहायक के लिए समर्पित गाइड",
+        "title": "अपने AI कोडिंग सहायक के लिए सटीक सेटअप और कमांड चुनें",
+        "lead": "हर AI सहायक अलग स्किल फ़ोल्डर देखता है और अलग कमांड सिंटैक्स का उपयोग करता है। सटीक पाथ, जांच कमांड, प्रॉम्प्ट और समाधान के लिए नीचे अपना IDE चुनें।",
+        "cardCta": "सेटअप गाइड खोलें →"
+      }
     },
     "examples": {
       "overview": "अपने AI सहायक के अनुसार activation method चुनें।",
@@ -1012,6 +1019,709 @@
       "examples": {
         "metaTitle": "उपयोग गाइड, कमांड और प्रॉम्प्ट टेम्पलेट्स",
         "metaDescription": "Claude Code, Cursor, Windsurf और Codex के लिए कमांड (/ui-ux-pro-max, $ui-ux-pro-max), प्रॉम्प्ट टेम्पलेट और UI के उदाहरण।"
+      },
+      "cliReference": {
+        "metaTitle": "इंस्टॉल गाइड: Claude, Cursor, Windsurf, Codex और Antigravity",
+        "metaDescription": "[[cliInstall]] से Claude, Cursor, Windsurf, Codex, Antigravity व 20 AI सहायकों में UI UX Pro Max Skill सेटअप करें।"
+      }
+    },
+    "guidesNav": {
+      "sidebarTitle": "AI सहायक गाइड्स",
+      "items": {
+        "cursor": {
+          "label": "Cursor",
+          "hint": "/ui-ux-pro-max"
+        },
+        "codex": {
+          "label": "Codex CLI",
+          "hint": "$ui-ux-pro-max"
+        },
+        "antigravity": {
+          "label": "Antigravity",
+          "hint": "/ui-ux-pro-max"
+        },
+        "windsurf": {
+          "label": "Windsurf",
+          "hint": "/ui-ux-pro-max"
+        },
+        "copilot": {
+          "label": "GitHub Copilot",
+          "hint": "/ui-ux-pro-max"
+        },
+        "kiro": {
+          "label": "Kiro",
+          "hint": "/ui-ux-pro-max"
+        },
+        "qoder": {
+          "label": "Qoder",
+          "hint": "/ui-ux-pro-max"
+        },
+        "claude-code": {
+          "label": "Claude Code",
+          "hint": "ऑटो-एक्टिव"
+        }
+      }
+    },
+    "guides": {
+      "ui": {
+        "quickBoxEyebrow": "10-सेकंड सेटअप सारांश",
+        "quickBoxTitle": "इंस्टॉल कमांड, ट्रिगर सिंटैक्स और फ़ोल्डर पाथ",
+        "cliTargetLabel": "CLI लक्ष्य",
+        "triggerFieldLabel": "ट्रिगर सिंटैक्स",
+        "directoryFieldLabel": "स्किल डायरेक्टरी",
+        "tocQuickInstall": "त्वरित इंस्टॉल",
+        "tocPrereq": "आवश्यकताएँ",
+        "tocCliSetup": "ग्लोबल, अपडेट व अनइंस्टॉल",
+        "tocManualVerify": "ऑफलाइन कॉपी व जांच",
+        "tocInvocation": "इस्तेमाल व प्रॉम्प्ट्स",
+        "tocWorkflow": "वर्कफ़्लो सुझाव",
+        "tocFaq": "समस्या निवारण FAQ",
+        "tocOtherAssistants": "अन्य AI सहायक",
+        "prereqTitle": "आवश्यकताएँ और रनटाइम जांच",
+        "prereqCodeTitle": "Node.js (CLI के लिए) और Python 3 (रनटाइम के लिए) जांचें",
+        "cliSetupTitle": "ग्लोबल इंस्टॉल, अपडेट और क्लीनअप",
+        "cliProjectCodeTitle": "प्रोजेक्ट-लोकल CLI इंस्टॉल",
+        "cliLifecycleCodeTitle": "--global, अपडेट और अनइंस्टॉल कमांड",
+        "manualPrepCodeTitle": "तैयारी मशीन पर पिन किए गए पैकेज से फ़ाइलें बनाएं",
+        "manualVerifyCodeTitle": "लोकल Python सर्च इंजन की जांच करें",
+        "promptBlockLabel": "कॉपी करने योग्य प्रॉम्प्ट",
+        "persistWorkflowTitle": "प्रोजेक्ट MASTER.md सेव करें और --stack अलग चलाएं",
+        "persistCodeTitle": "डिज़ाइन सिस्टम सेव व स्टैक सर्च कमांड",
+        "faqTitle": "समस्या निवारण और सामान्य प्रश्न",
+        "otherAssistantsTitle": "अन्य AI सहायकों के लिए सेटअप गाइड",
+        "otherAssistantsLead": "दूसरे एडिटर पर स्विच करने या मल्टी-टूल टीम रिपॉजिटरी के लिए हर प्लेटफ़ॉर्म का सटीक CLI लक्ष्य चुनें।",
+        "relatedLinksTitle": "संबंधित दस्तावेज़ और गाइड",
+        "allAssistantsCta": "सभी 20 CLI लक्ष्य",
+        "dsgCta": "डिज़ाइन सिस्टम जनरेटर",
+        "examplesCta": "39+ लाइव डेमो देखें",
+        "antiSlopCta": "एंटी-AI स्लॉप प्रॉम्प्ट्स",
+        "claudeBlogCta": "Claude Code स्किल गाइड"
+      },
+      "items": {
+        "cursor": {
+          "h1": "Cursor में UI UX Pro Max Skill इंस्टॉल करें",
+          "lead": "CLI 2.15.0 के अनुसार Cursor का चरण-दर-चरण सेटअप: uipro init --ai cursor, .cursor/skills/ui-ux-pro-max/ जांच, /ui-ux-pro-max कमांड और .cursor/rules/ समन्वय।",
+          "metaTitle": "Cursor में UI UX Pro Max Skill इंस्टॉल: सेटअप व स्लैश कमांड",
+          "metaDescription": "uipro init --ai cursor से Cursor में UI UX Pro Max Skill इंस्टॉल करें, .cursor/skills/ui-ux-pro-max/ जांचें और /ui-ux-pro-max चलाएं।",
+          "triggerLabel": "/ui-ux-pro-max <प्रॉम्प्ट>",
+          "directoryLabel": ".cursor/skills/ui-ux-pro-max/",
+          "quickSummary": "अपने प्रोजेक्ट रूट में पिन किया CLI चलाकर .cursor/skills/ui-ux-pro-max/ बनाएं, Cursor विंडो रीलोड करें और Chat या Agent मोड में /ui-ux-pro-max चलाएं।",
+          "prereqBody": "Cursor डिज़ाइन सिस्टम बनाते समय बंडल की गई सर्च स्क्रिप्ट को Python 3 से चलाता है। Node.js केवल ui-ux-pro-max-cli इंस्टॉल या अपडेट करने के लिए चाहिए; फ़ाइलें .cursor/skills/ui-ux-pro-max/ में आने के बाद केवल Python 3 पर्याप्त है।",
+          "installNotes": "टीम रिपॉजिटरी में प्रोजेक्ट-लोकल इंस्टॉल करें ताकि सबको समान [[styles]] UI शैलियाँ और [[palettes]] पैलेट मिलें। निजी प्रोजेक्ट्स में साझा करने के लिए --global जोड़ें। CLI 2.15.0 में uipro update GitHub रिलीज़ जांचता है और अपग्रेड पर uipro init --ai cursor --force चलाने को कहता है; अनइंस्टॉल करने पर design-system/<project-slug>/ सुरक्षित रहता है।",
+          "manualTitle": "Cursor के लिए ऑफलाइन कॉपी व लोकल Python जांच",
+          "manualBody": "सीमित नेटवर्क या ग्लोबल npm प्रतिबंध वाले सिस्टम में, इंटरनेट वाली तैयारी मशीन पर खाली अस्थायी फ़ोल्डर में Cursor स्किल बनाएं और लक्ष्य प्रोजेक्ट में कॉपी करें।",
+          "manualCopyStep": "पूरा .cursor/skills/ui-ux-pro-max/ फ़ोल्डर (SKILL.md, data/, scripts/ सहित) छिपी डायरेक्टरी के साथ लक्ष्य रिपॉजिटरी रूट के समान रिलेटिव पाथ पर कॉपी करें।",
+          "verifyCode": "python3 .cursor/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "सही आउटपुट से Python 3 और डेटा फ़ाइलों की पुष्टि होती है, लेकिन Cursor में लोड होने की जांच के लिए उसी रूट फ़ोल्डर को Cursor में खोलकर /ui-ux-pro-max आज़माएं।",
+          "invocationTitle": "Cursor Chat व Agent मोड में /ui-ux-pro-max का उपयोग",
+          "invocationLead": "Cursor में स्किल स्पष्ट स्लैश कमांड /ui-ux-pro-max से चलता है। पहले ही प्रॉम्प्ट में उत्पाद क्षेत्र, पेज प्रकार, शैली और टेक स्टैक बताएं ताकि एंटी-पैटर्न सही से छंटें।",
+          "invocationCalloutTitle": "Cursor में स्लैश प्रीफ़िक्स ज़रूरी है",
+          "invocationCalloutBody": "Claude Code (जो स्वतः सक्रिय होता है) के विपरीत, Cursor में UI कार्य शुरू करते समय /ui-ux-pro-max से प्रारंभ करें ताकि एडिटर SKILL.md पढ़कर स्थानीय सर्च चलाए।",
+          "prompts": [
+            {
+              "title": "1. Next.js + Tailwind में नया SaaS लैंडिंग पेज",
+              "scenario": "Cursor Agent मोड में शुरुआत से मार्केटिंग पेज बनाते समय लेआउट क्रम, टाइपोग्राफी और कंट्रास्ट पहले तय करने के लिए।",
+              "prompt": "/ui-ux-pro-max Next.js + Tailwind CSS में B2B डेवलपर-एनालिटिक्स SaaS लैंडिंग पेज बनाएं। संयत डार्क एडिटोरियल लुक, ऊपर स्पष्ट प्राइसिंग सेक्शन, WCAG AA कंट्रास्ट, कोई नियॉन ग्रेडिएंट या सजावटी इमोजी नहीं।",
+              "tip": "app/page.tsx बदलने से पहले Cursor से चुने गए पैलेट, फ़ॉन्ट पेयर और एंटी-पैटर्न का सारांश मांग लें।"
+            },
+            {
+              "title": "2. shadcn/ui के साथ उच्च-घनत्व डैशबोर्ड",
+              "scenario": "फिनटेक या एडमिन स्क्रीन के लिए जहाँ सामान्य AI कार्ड बहुत जगह घेरते हैं और टेबल एक्शन छिपा देते हैं।",
+              "prompt": "/ui-ux-pro-max Next.js + shadcn/ui में B2B फिनटेक रीकंसिलिएशन डैशबोर्ड बनाएं। उच्च डेटा घनत्व, स्टिकी फ़िल्टर बार, tabular-nums संख्याएँ, कलरब्लाइंड-सेफ चार्ट पैलेट और स्केलेटन लोडिंग।",
+              "tip": "CLI 2.15.0 में --design-system और --stack एक साथ फ़िल्टर नहीं करते; search.py --stack shadcn अलग से चलाकर दोनों परिणाम Cursor को दें।"
+            },
+            {
+              "title": "3. सेव किए गए MASTER.md से मौजूदा कोड का सुधार",
+              "scenario": "लगातार PR वाले प्रोजेक्ट में हर चैट पर नई शैली आने से रोकने के लिए।",
+              "prompt": "/ui-ux-pro-max पहले tailwind.config और globals.css जांचें, फिर design-system/acme/MASTER.md और design-system/acme/pages/pricing.md पढ़ें। डार्क मोड तोड़े बिना केवल प्राइसिंग कार्ड व बिलिंग टॉगल अपडेट करें।",
+              "tip": "--persist से design-system/<project-slug>/MASTER.md सेव रखने से आगे के Cursor सत्र एक ही टोकन पर टिके रहते हैं।"
+            }
+          ],
+          "workflowTitle": "Cursor वर्कफ़्लो टिप्स और .cursor/rules/ का तालमेल",
+          "workflowLead": "कई Cursor प्रोजेक्ट्स में .cursor/rules/ या पुरानी .cursorrules होती हैं। इंजीनियरिंग नियमों और विज़ुअल टोकन को अलग रखने से निर्देश नहीं टकराते।",
+          "workflowTips": [
+            {
+              "title": ".cursor/rules/ को केवल कोड नियमों तक सीमित रखें",
+              "body": "TypeScript, फ़ोल्डर सीमा और टेस्ट नियम .cursor/rules/ में रखें; रंग, फ़ॉन्ट और UX चेकलिस्ट .cursor/skills/ui-ux-pro-max/ और design-system/<project-slug>/MASTER.md को सौंपें।"
+            },
+            {
+              "title": "Composer थ्रेड में @MASTER.md स्पष्ट रूप से जोड़ें",
+              "body": "फ़ाइल सेव करने का अर्थ यह नहीं कि हर नया थ्रेड उसे स्वतः पढ़ेगा। UI कार्य शुरू करते ही @design-system/<project-slug>/MASTER.md और संबंधित pages/ फ़ाइल का उल्लेख करें।"
+            },
+            {
+              "title": "--design-system और --stack को दो चरणों में चलाएं",
+              "body": "CLI 2.15.0 में --design-system को --stack पर प्राथमिकता मिलती है। पहले विज़ुअल सिस्टम बनाएं, फिर --stack nextjs या --stack shadcn अलग से चलाएं।"
+            },
+            {
+              "title": "इंस्टॉल या बड़े अपडेट के बाद विंडो रीलोड करें",
+              "body": "यदि Cursor खुला रहते हुए uipro init --ai cursor चलाया है, तो Developer: Reload Window चलाएं ताकि /ui-ux-pro-max मेन्यू में दिख सके।"
+            }
+          ],
+          "faq": [
+            {
+              "q": "uipro init --ai cursor के बाद Cursor में /ui-ux-pro-max क्यों नहीं दिख रहा?",
+              "a": "तीन चीज़ें जांचें: (1) कमांड उसी रूट फ़ोल्डर में चलाया जो Cursor में खुला है; (2) .cursor/skills/ui-ux-pro-max/SKILL.md मौजूद है; (3) Developer: Reload Window या Cursor को पुनः प्रारंभ करें।"
+            },
+            {
+              "q": "क्या .cursor/skills/ui-ux-pro-max/ और .cursor/rules/ में टकराव होता है?",
+              "a": "दोनों साथ चल सकते हैं, पर .cursor/rules/ में हार्डकोड रंग या फ़ॉन्ट होने पर टकराव हो सकता है। विज़ुअल टोकन केवल design-system/<project-slug>/MASTER.md में रखें।"
+            },
+            {
+              "q": "क्या .cursor/skills/ui-ux-pro-max/ को Git में कमिट करना चाहिए?",
+              "a": "यदि टीम बिना npm install -g के समान स्किल वर्ज़न चाहती है तो कमिट करें; वरना इसे .gitignore में रखकर केवल design-system/<project-slug>/MASTER.md कमिट करें।"
+            },
+            {
+              "q": "क्या uipro update --ai cursor मेरे MASTER.md को ओवरराइट करेगा?",
+              "a": "नहीं। uipro update और uipro uninstall केवल .cursor/skills/ui-ux-pro-max/ पर लागू होते हैं; आपका design-system/<project-slug>/MASTER.md सुरक्षित रहता है।"
+            }
+          ]
+        },
+        "codex": {
+          "h1": "Codex CLI के लिए UI UX Pro Max Skill इंस्टॉल करें",
+          "lead": "OpenAI Codex CLI (CLI 2.15.0) का सटीक सेटअप: uipro init --ai codex से .agents/skills/ui-ux-pro-max/ बनाएं, $ui-ux-pro-max प्रीफ़िक्स और AGENTS.md का उपयोग करें।",
+          "metaTitle": "Codex CLI में UI UX Pro Max Skill: इंस्टॉल व $ui-ux-pro-max",
+          "metaDescription": "uipro init --ai codex से Codex CLI में .agents/skills/ui-ux-pro-max/ सेट करें, $ui-ux-pro-max से ट्रिगर करें और शेल त्रुटियाँ सुलझाएं।",
+          "triggerLabel": "$ui-ux-pro-max <प्रॉम्प्ट>",
+          "directoryLabel": ".agents/skills/ui-ux-pro-max/",
+          "quickSummary": "वर्कस्पेस रूट में uipro init --ai codex चलाकर .agents/skills/ui-ux-pro-max/ बनाएं, उसी शेल में python3 जांचें और $ui-ux-pro-max से स्किल चलाएं।",
+          "prereqBody": "Codex CLI आपके टर्मिनल में चलता है, इसलिए जिस शेल से codex चलता है उसी PATH में python3 मिलना चाहिए। Node.js केवल ui-ux-pro-max-cli से इंस्टॉल या अपडेट हेतु आवश्यक है।",
+          "installNotes": "प्रोजेक्ट-लोकल इंस्टॉल वर्तमान Git रिपो में .agents/skills/ui-ux-pro-max/ लिखता है; कई प्रोजेक्ट्स में साझा करने हेतु --global जोड़ें। Codex और Antigravity दोनों .agents/skills/ साझा करते हैं, अतः --force चलाने से पहले स्थानीय बदलाव जांच लें।",
+          "manualTitle": "Codex CLI ऑफलाइन ट्रांसफ़र व शेल जांच",
+          "manualBody": "जिस रिमोट SSH या बिल्ड सर्वर में Python 3 है पर npm एक्सेस नहीं है, वहाँ लोकल मशीन से पिन पैकेज द्वारा स्किल तैयार कर छिपी .agents डायरेक्टरी सिंक करें।",
+          "manualCopyStep": "पूरा .agents/skills/ui-ux-pro-max/ फ़ोल्डर (SKILL.md, data/, scripts/ सहित) समान रिलेटिव पाथ पर लक्ष्य रिपो रूट में ट्रांसफ़र करें और डॉटफ़ाइल्स शामिल रखें।",
+          "verifyCode": "python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "यह जांच उसी शेल प्रोफ़ाइल में करें जहाँ से आप Codex CLI चलाते हैं। यदि यहाँ चले पर Codex में विफल हो, तो PATH या वर्चुअल एनवायरनमेंट जांचें।",
+          "invocationTitle": "Codex CLI में $ui-ux-pro-max चलाएं (स्लैश नहीं!)",
+          "invocationLead": "Codex CLI में सबसे आम गलती Cursor की तरह /ui-ux-pro-max लिखना है। Codex CLI स्किल को डॉलर प्रीफ़िक्स $ui-ux-pro-max से ट्रिगर करता है।",
+          "invocationCalloutTitle": "Codex CLI में हमेशा $ प्रीफ़िक्स लगाएं",
+          "invocationCalloutBody": "अपने प्रॉम्प्ट की शुरुआत $ui-ux-pro-max से करें और उत्पाद प्रकार, स्क्रीन, शैली व स्टैक लिखें। /ui-ux-pro-max को CLI कमांड माना जाएगा, स्किल नहीं।",
+          "prompts": [
+            {
+              "title": "1. कोडिंग से पहले MASTER.md जनरेट कर सेव करें",
+              "scenario": "टर्मिनल-आधारित Codex सत्रों में मल्टी-फ़ाइल बदलाव से पहले टोकन को डिस्क पर लॉक करने हेतु।",
+              "prompt": "$ui-ux-pro-max डेवलपर CLI डॉक्यूमेंटेशन साइट (प्रोजेक्ट स्लग: devcli) के लिए --persist के साथ डिज़ाइन सिस्टम बनाएं। स्पष्ट मोनोस्पेस कोड ब्लॉक, संयत न्यूट्रल सतह और WCAG AA कंट्रास्ट रखें।",
+              "tip": "design-system/devcli/MASTER.md बनते ही git diff में पैलेट व एंटी-पैटर्न समीक्षा करें, फिर लेआउट लिखवाएं।"
+            },
+            {
+              "title": "2. उच्च-कंट्रास्ट मोबाइल चेकआउट फ़्लो",
+              "scenario": "कठोर लेआउट और एक्सेसिबिलिटी मानकों वाली कन्वर्ज़न स्क्रीन बनवाने के लिए।",
+              "prompt": "$ui-ux-pro-max React + Tailwind CSS में 3-चरण मोबाइल चेकआउट फ़्लो बनाएं। Flat 2.0 पदानुक्रम, स्टिकी कुल राशि बार, 44px+ टच टारगेट, कोई ऑटो-रोटेटिंग बैनर नहीं और स्पष्ट फ़ॉर्म वैलिडेशन।",
+              "tip": "फ्रेमवर्क-स्तरीय एक्सेसिबिलिटी नियमों के लिए अलग से --stack react या --stack html-tailwind सर्च चलाएं।"
+            },
+            {
+              "title": "3. मौजूदा रिपो में पेज-स्तरीय ओवरराइड",
+              "scenario": "मौजूदा ब्रांड टोकन बनाए रखते हुए नया प्राइसिंग या सेटिंग्स पेज जोड़ने के लिए।",
+              "prompt": "$ui-ux-pro-max design-system/acme/MASTER.md और design-system/acme/pages/pricing.md पढ़ें, फिर मौजूदा Tailwind CSS वेरिएबल्स बरकरार रखते हुए प्राइसिंग तुलना तालिका और बिलिंग टॉगल बनाएं।",
+              "tip": "प्रॉम्प्ट में MASTER.md और पेज ओवरराइड दोनों का स्पष्ट नाम लें; फ़ाइलें हर सत्र में स्वतः लोड नहीं होतीं।"
+            }
+          ],
+          "workflowTitle": "Codex CLI वर्कफ़्लो और AGENTS.md समन्वय",
+          "workflowLead": "टर्मिनल-केंद्रित वर्कफ़्लो में स्किल पाथ, शेल अनुमतियाँ और रिपो निर्देश मॉड्यूलर रखने पर सबसे बेहतर परिणाम मिलते हैं।",
+          "workflowTips": [
+            {
+              "title": "AGENTS.md में MASTER.md का संक्षिप्त संदर्भ दें",
+              "body": "AGENTS.md में बिल्ड व जांच कमांड और design-system/<project-slug>/MASTER.md का पाथ लिखें, कच्चे CSS रंगों से AGENTS.md को भारी न बनाएं।"
+            },
+            {
+              "title": "Antigravity के साथ साझा .agents/skills/ पाथ",
+              "body": "CLI 2.15.0 में Codex और Antigravity दोनों .agents/skills/ui-ux-pro-max/ उपयोग करते हैं। एक ही रिपो में एक फ़ोल्डर काफी है—बस प्रीफ़िक्स $ बनाम / याद रखें।"
+            },
+            {
+              "title": "टर्मिनल में --stack सर्च अलग कमांड में चलाएं",
+              "body": "CLI 2.15.0 में --design-system को --stack पर वरीयता मिलती है। python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"tables forms\" --stack nextjs अलग चलाकर दोनों आउटपुट Codex को दें।"
+            },
+            {
+              "title": "लंबे टास्क से पहले सैंडबॉक्स और Python PATH जांचें",
+              "body": "यदि Codex किसी कंटेनर या सीमित शेल में चलता है, तो उसी वातावरण में python3 --version और प्रोजेक्ट रूट की पुष्टि पहले करें।"
+            }
+          ],
+          "faq": [
+            {
+              "q": "Codex CLI में /ui-ux-pro-max काम क्यों नहीं कर रहा?",
+              "a": "Codex CLI में स्किल ट्रिगर प्रीफ़िक्स / नहीं बल्कि $ होता है। इंस्टॉल के बाद नया Codex सत्र खोलें और $ui-ux-pro-max लिखकर प्रॉम्प्ट दें।"
+            },
+            {
+              "q": "uipro init --ai codex फ़ाइलें कहाँ इंस्टॉल करता है?",
+              "a": "CLI 2.15.0 में प्रोजेक्ट-लोकल इंस्टॉल .agents/skills/ui-ux-pro-max/ (SKILL.md, data/, scripts/search.py) में जाता है। यूज़र-लेवल के लिए --global जोड़ें।"
+            },
+            {
+              "q": "मैंने Antigravity के लिए पहले इंस्टॉल किया है—क्या Codex हेतु दोबारा करना होगा?",
+              "a": "दोनों CLI 2.15.0 में .agents/skills/ui-ux-pro-max/ साझा करते हैं। यदि वही संस्करण पूरा मौजूद है, तो search.py जांचकर सीधे $ui-ux-pro-max आज़माएं; --force से पहले बैकअप लें।"
+            },
+            {
+              "q": "क्या Codex एयर-गैप्ड ऑफलाइन मशीन पर इस स्किल को चला सकता है?",
+              "a": "हाँ, लोकल सर्च पूरी तरह ऑफलाइन चलता है। CLI 2.15.0 बंडल टेम्पलेट्स से इंस्टॉल करता है और search.py स्थानीय Python 3 पर चलता है; नेटवर्क केवल npm पैकेज या अपडेट जांच हेतु चाहिए।"
+            }
+          ]
+        },
+        "antigravity": {
+          "h1": "Antigravity में UI UX Pro Max Skill इंस्टॉल करें",
+          "lead": "CLI 2.15.0 के लिए Antigravity गाइड: uipro init --ai antigravity, .agents/skills/ui-ux-pro-max/ सत्यापन, /ui-ux-pro-max कमांड और मल्टी-टास्क MASTER.md वर्कफ़्लो।",
+          "metaTitle": "Antigravity में UI UX Pro Max Skill: .agents/skills सेटअप",
+          "metaDescription": "uipro init --ai antigravity से .agents/skills/ui-ux-pro-max/ सेट करें, /ui-ux-pro-max चलाएं और त्रुटियाँ सुलझाएं।",
+          "triggerLabel": "/ui-ux-pro-max <प्रॉम्प्ट>",
+          "directoryLabel": ".agents/skills/ui-ux-pro-max/",
+          "quickSummary": "वर्कस्पेस रूट में uipro init --ai antigravity (या --global) चलाएं, .agents/skills/ui-ux-pro-max/ की पुष्टि करें और Antigravity में /ui-ux-pro-max से शुरू करें।",
+          "prereqBody": "Antigravity SKILL.md पढ़ता है और अनुरोध के समय लोकल Python 3 सर्च स्क्रिप्ट चलाता है। शुरू करने से पहले node -v (CLI हेतु) और python3 --version जांच लें।",
+          "installNotes": "टीम रिपॉजिटरी में एकसमान मानक लॉक करने के लिए प्रोजेक्ट-लोकल uipro init --ai antigravity चुनें, या सभी निजी वर्कस्पेस व नए Git worktree में उपयोग हेतु --global जोड़ें। अपडेट के लिए uipro update --ai antigravity और बैकअप के बाद --force चलाएं।",
+          "manualTitle": "Antigravity वर्कस्पेस के लिए मैनुअल ट्रांसफ़र व जांच",
+          "manualBody": "बिना npm एक्सेस वाले आइसोलेटेड Antigravity वर्कस्पेस में, npm वाली मशीन के खाली फ़ोल्डर में पिन पैकेज से .agents/skills/ui-ux-pro-max/ तैयार करके कॉपी करें।",
+          "manualCopyStep": "पूरा .agents/skills/ui-ux-pro-max/ (SKILL.md, data/, scripts/) छिपे फ़ोल्डर सहित लक्ष्य Antigravity वर्कस्पेस के रूट में कॉपी करें।",
+          "verifyCode": "python3 .agents/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "एक्सेसिबिलिटी नियम लौटने का अर्थ है Python 3 और CSV डेटासेट ठीक हैं। इसके बाद Antigravity सत्र को रीलोड या पुनः खोलें ताकि नया .agents/skills/ स्कैन हो सके।",
+          "invocationTitle": "Antigravity में /ui-ux-pro-max कैसे चलाएं",
+          "invocationLead": "Antigravity में स्किल को स्पष्ट स्लैश कमांड /ui-ux-pro-max से बुलाएं। पहले ही प्रॉम्प्ट में उत्पाद क्षेत्र, स्क्रीन प्रकार, विज़ुअल मूड और फ्रेमवर्क बताएं।",
+          "invocationCalloutTitle": "Codex जैसा ही .agents/skills/ पाथ, पर ट्रिगर प्रीफ़िक्स अलग",
+          "invocationCalloutBody": "Antigravity और Codex दोनों .agents/skills/ui-ux-pro-max/ उपयोग करते हैं, लेकिन Antigravity में /ui-ux-pro-max और Codex में $ui-ux-pro-max चलता है।",
+          "prompts": [
+            {
+              "title": "1. लाइट और डार्क संतुलन वाला मल्टी-सेक्शन लैंडिंग पेज",
+              "scenario": "जब Antigravity को पूरा लैंडिंग पेज सौंपें और फ़ाइलें बनने से पहले टोकन एकजुट रखना चाहें।",
+              "prompt": "/ui-ux-pro-max Next.js + Tailwind CSS में AI ऑब्ज़र्वेबिलिटी SaaS लैंडिंग पेज डिज़ाइन व बिल्ड करें। Bento Grid फ़ीचर सेक्शन, स्पष्ट प्राइसिंग तालिका, लाइट व डार्क दोनों में WCAG AA कंट्रास्ट और prefers-reduced-motion समर्थन।",
+              "tip": "पहले --persist से design-system/<project-slug>/MASTER.md बनवाएं ताकि आगे के सबटास्क समान टाइपोग्राफी और स्पेसिंग अपनाएं।"
+            },
+            {
+              "title": "2. हेल्थकेयर या विनियमित क्षेत्र का पोर्टल",
+              "scenario": "जहाँ लाल-हरे रंग का भ्रम या कम कंट्रास्ट जैसे उद्योग एंटी-पैटर्न रोकना अत्यंत आवश्यक हो।",
+              "prompt": "/ui-ux-pro-max React + shadcn/ui में मरीज़ अपॉइंटमेंट और रिकॉर्ड पोर्टल बनाएं। शांत टील पैलेट, आरामदायक लाइन-हाइट, 44px+ टच टारगेट, WCAG AA/AAA टेक्स्ट कंट्रास्ट और बिना भड़कीले लाल रंग के स्पष्ट एरर स्टेट्स।",
+              "tip": "उद्योग तर्क के साथ कंपोनेंट नियम जोड़ने के लिए अलग से --stack shadcn सर्च चलाएं।"
+            },
+            {
+              "title": "3. मल्टी-एजेंट या लंबे सत्र में एकरूपता",
+              "scenario": "जब अलग-अलग Antigravity कार्यों या worktree में पेजों को बांटकर एक ही डिज़ाइन भाषा रखनी हो।",
+              "prompt": "/ui-ux-pro-max एडिट करने से पहले design-system/acme/MASTER.md और design-system/acme/pages/settings.md पढ़ें। उन्हीं टोकन के आधार पर वर्कस्पेस सेटिंग्स व बिलिंग पेज बनाएं और बाद में lint व build चलाएं।",
+              "tip": "MASTER.md व पेज ओवरराइड का सीधा नाम लेने से नए सत्र या सबएजेंट सहेजे गए नियमों को नहीं भूलते।"
+            }
+          ],
+          "workflowTitle": "Antigravity वर्कफ़्लो टिप्स व वर्कस्पेस प्रबंधन",
+          "workflowLead": "Antigravity मल्टी-स्टेप प्लानिंग और मल्टी-फ़ाइल संपादन में उत्कृष्ट है—शुरू में सहेजा गया डिज़ाइन कॉन्ट्रैक्ट हर चरण में शैली भटकने से रोकता है।",
+          "workflowTips": [
+            {
+              "title": "प्रोजेक्ट-लोकल बनाम --global दायरा चुनें",
+              "body": "निजी प्रोजेक्ट्स या नए अनट्रैक्ड Git worktree में --global सबसे सुविधाजनक है; टीम रिपो में समान संस्करण हेतु .agents/skills/ui-ux-pro-max/ प्रोजेक्ट में रखें।"
+            },
+            {
+              "title": "मल्टी-स्टेप प्लान को MASTER.md पर आधारित करें",
+              "body": "10+ कंपोनेंट बनवाने से पहले --persist से design-system/<project-slug>/MASTER.md तैयार कर कंट्रास्ट, टाइपोग्राफी और एंटी-पैटर्न सूची जांचें।"
+            },
+            {
+              "title": "--design-system और --stack अलग-अलग चलाएं",
+              "body": "CLI 2.15.0 में एक साथ चलाने पर --design-system प्राथमिकता लेता है। पहले विज़ुअल सिस्टम बनाएं, फिर --stack nextjs या --stack vue अलग चलाएं।"
+            },
+            {
+              "title": "worktree या ब्रांच बदलते समय रूट पाथ जांचें",
+              "body": "सबफ़ोल्डर खोलने या नए worktree में जाने पर जहाँ अनट्रैक्ड .agents/ न हो, प्रोजेक्ट-लोकल स्किल नहीं दिखेगा—इसे कमिट करें या --global इंस्टॉल करें।"
+            }
+          ],
+          "faq": [
+            {
+              "q": "इंस्टॉल के बाद Antigravity UI UX Pro Max Skill क्यों नहीं पहचान रहा?",
+              "a": "सुनिश्चित करें कि .agents/skills/ui-ux-pro-max/SKILL.md सक्रिय वर्कस्पेस रूट पर ही है, uipro init --ai antigravity के बाद सत्र रीलोड करें और शेल में python3 --version जांचें।"
+            },
+            {
+              "q": "Antigravity में --global बेहतर है या प्रोजेक्ट-लोकल इंस्टॉल?",
+              "a": "निजी रिपो और नए Git worktree में --global (uipro init --ai antigravity --global) सुविधाजनक है; टीम में सटीक स्नैपशॉट लॉक करने के लिए प्रोजेक्ट-लोकल बेहतर है।"
+            },
+            {
+              "q": "Antigravity और Codex दोनों .agents/skills/ui-ux-pro-max/ क्यों साझा करते हैं?",
+              "a": "CLI 2.15.0 दोनों को मानक .agents/skills/ संरचना पर मैप करता है। डुप्लिकेट कॉपी की ज़रूरत नहीं—केवल Antigravity में /ui-ux-pro-max और Codex में $ui-ux-pro-max याद रखें।"
+            },
+            {
+              "q": "स्किल अनइंस्टॉल करने से क्या मेरे डिज़ाइन टोकन हट जाएंगे?",
+              "a": "नहीं। uipro uninstall --ai antigravity (--global सहित) केवल स्किल फ़ाइलें हटाता है और design-system/<project-slug>/MASTER.md सुरक्षित रखता है।"
+            }
+          ]
+        },
+        "windsurf": {
+          "h1": "Windsurf में UI UX Pro Max Skill इंस्टॉल करें",
+          "lead": "Windsurf व Cascade के लिए CLI 2.15.0 गाइड: uipro init --ai windsurf से .windsurf/skills/ui-ux-pro-max/ बनाएं और Cascade में /ui-ux-pro-max से मल्टी-फ़ाइल UI तैयार करें।",
+          "metaTitle": "Windsurf में UI UX Pro Max Skill: सेटअप व Cascade प्रॉम्प्ट्स",
+          "metaDescription": "uipro init --ai windsurf से Windsurf में .windsurf/skills/ui-ux-pro-max/ सेट करें, Cascade में /ui-ux-pro-max चलाएं और समस्याएँ सुलझाएं।",
+          "triggerLabel": "/ui-ux-pro-max <प्रॉम्प्ट>",
+          "directoryLabel": ".windsurf/skills/ui-ux-pro-max/",
+          "quickSummary": "प्रोजेक्ट रूट में uipro init --ai windsurf चलाकर .windsurf/skills/ui-ux-pro-max/ बनाएं, Windsurf रीस्टार्ट करें और Cascade में /ui-ux-pro-max उपयोग करें।",
+          "prereqBody": "Windsurf स्किल चलते समय स्थानीय Python 3 सर्च स्क्रिप्ट चलाता है। Cascade शुरू करने से पहले node -v (CLI हेतु) और python3 --version दोनों जांच लें।",
+          "installNotes": "uipro init --ai windsurf प्रोजेक्ट में .windsurf/skills/ui-ux-pro-max/ बनाता है; सभी प्रोजेक्ट्स के लिए --global जोड़ें। अपडेट जांच के लिए uipro update --ai windsurf और लोकल बैकअप के बाद uipro init --ai windsurf --force चलाएं।",
+          "manualTitle": "Windsurf के लिए मैनुअल कॉपी व Python जांच",
+          "manualBody": "जहाँ टारगेट वर्कस्पेस में npm नहीं चल सकता, वहाँ तैयारी मशीन पर पिन पैकेज से .windsurf/skills/ui-ux-pro-max/ बनाकर प्रोजेक्ट में कॉपी करें।",
+          "manualCopyStep": "पूरा .windsurf/skills/ui-ux-pro-max/ फ़ोल्डर (SKILL.md, data/, scripts/) छिपी डायरेक्टरी सहित प्रोजेक्ट रूट के समान रिलेटिव पाथ पर कॉपी करें।",
+          "verifyCode": "python3 .windsurf/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "सही आउटपुट Python 3 और CSV डेटासेट की पुष्टि करता है। फिर वही रूट फ़ोल्डर Windsurf में खोलें और Cascade में /ui-ux-pro-max आज़माएं।",
+          "invocationTitle": "Windsurf Cascade में /ui-ux-pro-max ट्रिगर करें",
+          "invocationLead": "Cascade मल्टी-फ़ाइल एडिट में तेज़ है। UI प्रॉम्प्ट के आगे /ui-ux-pro-max लगाने से Cascade कंपोनेंट बदलने से पहले [[styles]] शैलियाँ, [[palettes]] पैलेट और [[ux]] UX नियम जांचता है।",
+          "invocationCalloutTitle": "दो-चरणीय Cascade प्रक्रिया से बड़े लेआउट दोष रोकें",
+          "invocationCalloutBody": "पहले Cascade से design-system/<project-slug>/MASTER.md आउटपुट या सेव करवाएं, कंट्रास्ट व पदानुक्रम जांचें, फिर दूसरे चरण में मल्टी-फ़ाइल बदलाव की अनुमति दें।",
+          "prompts": [
+            {
+              "title": "1. Bento लेआउट वाली मल्टी-फ़ाइल SaaS मार्केटिंग साइट",
+              "scenario": "Cascade में हीरो, फ़ीचर ग्रिड, टेस्टिमोनियल और प्राइसिंग एक साथ बनाने के लिए।",
+              "prompt": "/ui-ux-pro-max Next.js + Tailwind CSS में AI वर्कफ़्लो ऑटोमेशन SaaS लैंडिंग पेज बनाएं। Bento Grid फ़ीचर सेक्शन, स्पष्ट प्राइसिंग तालिका, साफ टाइपोग्राफी पेयरिंग और सामान्य ब्लैक-पर्पल ग्लो कार्ड से बचाव।",
+              "tip": "Cascade की योजना में टोकन और सेक्शन क्रम की समीक्षा के बाद ही फ़ाइल लेखन स्वीकृत करें।"
+            },
+            {
+              "title": "2. ई-कॉमर्स प्रोडक्ट डिटेल पेज",
+              "scenario": "जहाँ वेरिएंट पिकर, स्पेसिंग और मोबाइल स्टिकी ऐड-टू-कार्ट बार UX तय करते हैं।",
+              "prompt": "/ui-ux-pro-max Vue 3 + Tailwind CSS में अपैरल प्रोडक्ट डिटेल पेज बनाएं। वॉर्म न्यूट्रल एडिटोरियल पैलेट, मोबाइल स्टिकी ऐड-टू-कार्ट बार, एक्सेसिबल साइज़/कलर रेडियो ग्रुप और गैलरी स्केलेटन स्टेट्स।",
+              "tip": "Vue-विशिष्ट कंपोनेंट नियमों के लिए अलग से python3 .windsurf/skills/ui-ux-pro-max/scripts/search.py --stack vue चलाएं।"
+            },
+            {
+              "title": "3. MASTER.md से पुराने प्रोजेक्ट का क्रमिक सुधार",
+              "scenario": "साझा CSS तोड़े बिना Windsurf रिपो के एक-एक पेज आधुनिक बनाने हेतु।",
+              "prompt": "/ui-ux-pro-max design-system/acme/MASTER.md और design-system/acme/pages/dashboard.md पढ़ें। मौजूदा API हुक्स बदले बिना केवल एनालिटिक्स हेडर और KPI कार्ड अपडेट करें और लाइट व डार्क मोड जांचें।",
+              "tip": "प्रति चरण एक छोटे कंपोनेंट समूह तक सीमित रहने से Diff साफ और सुरक्षित रहता है।"
+            }
+          ],
+          "workflowTitle": "Windsurf व Cascade के सर्वोत्तम अभ्यास",
+          "workflowLead": ".windsurf/skills/, Windsurf नियमों और सेव किए गए MASTER.md को साफ अलग रखने से लंबे सत्रों में स्थिर परिणाम मिलते हैं।",
+          "workflowTips": [
+            {
+              "title": "Windsurf नियमों को विज़ुअल टोकन से अलग रखें",
+              "body": "Windsurf नियमों में आर्किटेक्चर, नामकरण और lint कमांड रखें; विज़ुअल स्पेक्स .windsurf/skills/ui-ux-pro-max/ और design-system/<project-slug>/MASTER.md में सहेजें।"
+            },
+            {
+              "title": "--variance, --motion और --density से आउटपुट ट्यून करें",
+              "body": "यदि शैली अधिक भड़कीली या बहुत सादी लगे, तो अस्पष्ट विशेषण जोड़ने के बजाय --design-system के साथ --variance, --motion व --density (1–10) बदलें।"
+            },
+            {
+              "title": "--stack सर्च को --design-system से अलग चलाएं",
+              "body": "CLI 2.15.0 में एक साथ देने पर केवल --design-system चलता है। --stack react, --stack svelte या --stack tailwind अलग से चलाकर Cascade को दें।"
+            },
+            {
+              "title": "इंस्टॉल या दायरा बदलने के बाद Windsurf रीस्टार्ट करें",
+              "body": "यदि uipro init --ai windsurf के बाद Cascade में /ui-ux-pro-max न दिखे, तो .windsurf/skills/ui-ux-pro-max/ वाले रूट फ़ोल्डर में Windsurf पुनः खोलें।"
+            }
+          ],
+          "faq": [
+            {
+              "q": "Windsurf Cascade में /ui-ux-pro-max क्यों नहीं दिख रहा?",
+              "a": "जांचें कि uipro init --ai windsurf उसी रूट में चलाया जो Windsurf में खुला है, .windsurf/skills/ui-ux-pro-max/SKILL.md मौजूद है, और Windsurf को रीस्टार्ट करें।"
+            },
+            {
+              "q": "क्या Cascade में हर बार /ui-ux-pro-max चलाने पर Node.js चाहिए?",
+              "a": "नहीं। Node.js केवल ui-ux-pro-max-cli से इंस्टॉल या अपडेट हेतु चाहिए; रनटाइम में .windsurf/skills/ui-ux-pro-max/scripts/ की लोकल Python 3 स्क्रिप्ट चलती है।"
+            },
+            {
+              "q": "अलग-अलग चैट्स में Cascade की शैली एक जैसी कैसे रखें?",
+              "a": "--persist से design-system/<project-slug>/MASTER.md (और पेज के लिए --page) सेव करें, फिर हर नए UI कार्य की शुरुआत में Cascade को उन्हें पढ़ने को कहें।"
+            },
+            {
+              "q": "क्या एक ही रिपॉजिटरी में Windsurf और Cursor दोनों चला सकते हैं?",
+              "a": "हाँ। uipro init --ai windsurf और uipro init --ai cursor दोनों चलाएं ताकि हर IDE का अपना फ़ोल्डर बने, जबकि पूरी टीम एक ही design-system/<project-slug>/MASTER.md साझा करे।"
+            }
+          ]
+        },
+        "copilot": {
+          "h1": "GitHub Copilot (VS Code) में UI UX Pro Max Skill इंस्टॉल करें",
+          "lead": "VS Code में GitHub Copilot हेतु CLI 2.15.0 गाइड: uipro init --ai copilot से सेटअप, Copilot Chat में /ui-ux-pro-max चुनना और copilot-instructions.md के साथ तालमेल।",
+          "metaTitle": "GitHub Copilot में UI UX Pro Max Skill (VS Code गाइड)",
+          "metaDescription": "VS Code में uipro init --ai copilot से UI UX Pro Max Skill सेट करें, /ui-ux-pro-max चलाएं और Windows पर Python 3 समस्या सुलझाएं।",
+          "triggerLabel": "/ui-ux-pro-max (VS Code Chat)",
+          "directoryLabel": "uipro init --ai copilot द्वारा निर्मित",
+          "quickSummary": "VS Code प्रोजेक्ट रूट में uipro init --ai copilot चलाएं, VS Code विंडो रीलोड करें, फिर GitHub Copilot Chat में / लिखकर ui-ux-pro-max चुनें।",
+          "prereqBody": "VS Code में GitHub Copilot स्किल सर्च स्क्रिप्ट चलाने के लिए स्थानीय Python 3 पर निर्भर है। Windows पर python.org से 'Add Python to PATH' चुनकर Python 3 इंस्टॉल करें (या PowerShell में py -3 --version जांचें) और VS Code रीस्टार्ट करें।",
+          "installNotes": "वर्कस्पेस रूट में uipro init --ai copilot चलाने पर CLI 2.15.0 अपेक्षित रिलेटिव पाथ पर Copilot स्किल व प्रॉम्प्ट फ़ाइलें बनाता है। यूज़र-वाइड हेतु --global, अपडेट हेतु uipro update --ai copilot और क्लीनअप हेतु uipro uninstall --ai copilot चलाएं (design-system/<project-slug>/ सुरक्षित रहता है)।",
+          "manualTitle": "VS Code के लिए ऑफलाइन तैयारी व लोकल जांच",
+          "manualBody": "एंटरप्राइज़ नेटवर्क में जहाँ VS Code मशीनें पब्लिक npm नहीं खोल सकतीं, वहाँ इंटरनेट वाली तैयारी मशीन पर खाली फ़ोल्डर में पिन पैकेज से Copilot फ़ाइलें बनाएं।",
+          "manualCopyStep": "uipro init --ai copilot द्वारा निर्मित सभी फ़ाइलें और छिपी डायरेक्टरी (कमांड या प्रॉम्प्ट फ़ाइलों सहित) ठीक उन्हीं रिलेटिव पाथ पर लक्ष्य रिपो में कॉपी करें और VS Code रीलोड करें।",
+          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "<generated-skill-dir> को uipro init --ai copilot द्वारा बने वास्तविक फ़ोल्डर पाथ से बदलें (Windows PowerShell में python3 न हो तो py -3 आज़माएं)। स्क्रिप्ट सफल होने पर Copilot Chat में जांचें।",
+          "invocationTitle": "VS Code GitHub Copilot Chat में /ui-ux-pro-max उपयोग",
+          "invocationLead": "VS Code Copilot Chat में / टाइप कर उपलब्ध स्लैश प्रॉम्प्ट्स में से ui-ux-pro-max चुनें। मल्टी-फ़ाइल React, Vue या Tailwind बदलाव के लिए Agent या Edit मोड के साथ चलाएं।",
+          "invocationCalloutTitle": "VS Code के / मेन्यू से ui-ux-pro-max चुनें",
+          "invocationCalloutBody": "Copilot Chat में / टाइप करने पर CLI 2.15.0 द्वारा बने वर्कस्पेस प्रॉम्प्ट्स दिखते हैं। ui-ux-pro-max चुनकर उत्पाद श्रेणी, पेज प्रकार और फ्रेमवर्क बताएं।",
+          "prompts": [
+            {
+              "title": "1. React + Tailwind एंटरप्राइज़ ऑडिट एडमिन पैनल",
+              "scenario": "VS Code Copilot Agent मोड में डेटा टेबल, फ़िल्टर और रोल-आधारित सेटिंग्स बनाने के लिए।",
+              "prompt": "/ui-ux-pro-max React + Tailwind CSS में एंटरप्राइज़ ऑडिट-लॉग एडमिन पैनल बनाएं। उच्च पठनीयता वाला न्यूट्रल पैलेट, स्टिकी टेबल हेडर, कीबोर्ड-नेविगेबल फ़िल्टर चिप्स, WCAG AA कंट्रास्ट और एम्प्टी/लोडिंग स्टेट्स।",
+              "tip": "Copilot Chat में अपनी मौजूदा Tailwind कॉन्फ़िग फ़ाइल जोड़ें ताकि क्लासेस आपके संस्करण से मेल खाएं।"
+            },
+            {
+              "title": "2. Angular या Laravel एंटरप्राइज़ UI",
+              "scenario": "UI UX Pro Max Skill Next.js के बाहर भी [[stacks]] स्टैक्स—Angular, Laravel, Flutter और WPF/WinUI—कवर करता है।",
+              "prompt": "/ui-ux-pro-max Angular स्टैंडअलोन कंपोनेंट्स में 3-चरण B2B कस्टमर ऑनबोर्डिंग विज़ार्ड डिज़ाइन करें। एक्सेसिबल वैलिडेशन सारांश, शांत इंडिगो एक्सेंट और कोई अनावश्यक एनिमेशन नहीं।",
+              "tip": "अलग से search.py --stack angular (या --stack laravel) चलाकर वे दिशानिर्देश भी Copilot के साथ साझा करें।"
+            },
+            {
+              "title": "3. टीम PR में सेव किया MASTER.md लागू करना",
+              "scenario": "जहाँ कई डेवलपर्स VS Code में Copilot इस्तेमाल कर रहे हों और एक समान विज़ुअल टोकन चाहिए हों।",
+              "prompt": "/ui-ux-pro-max design-system/acme/MASTER.md और design-system/acme/pages/billing.md पढ़ें, फिर उन्हीं रंग, टाइपोग्राफी और स्पेसिंग नियमों के अनुसार सब्सक्रिप्शन प्लान कार्ड्स अपडेट करें।",
+              "tip": "design-system/<project-slug>/MASTER.md को Git में कमिट रखें ताकि हर Copilot यूज़र एक ही स्पेक का पालन करे।"
+            }
+          ],
+          "workflowTitle": "VS Code Copilot वर्कफ़्लो व copilot-instructions.md",
+          "workflowLead": "GitHub Copilot की रिपो निर्देश फ़ाइल और UI UX Pro Max Skill को अलग दायरे देने से कोड नियम और विज़ुअल नियम साफ रहते हैं।",
+          "workflowTips": [
+            {
+              "title": ".github/copilot-instructions.md के साथ साफ विभाजन",
+              "body": ".github/copilot-instructions.md में बिल्ड स्क्रिप्ट, TypeScript सख्ती और API सीमाएँ रखें; रंग कोड दोहराने के बजाय उसे design-system/<project-slug>/MASTER.md की ओर इंगित करें।"
+            },
+            {
+              "title": "VS Code के इंटीग्रेटेड टर्मिनल में Python 3 जांचें",
+              "body": "Windows और macOS में VS Code टर्मिनल का PATH अलग हो सकता है। पहले ही VS Code के अंदर python3 --version (Windows पर py -3 --version) चलाकर पुष्टि करें।"
+            },
+            {
+              "title": "--stack क्वेरी को --design-system से अलग चलाएं",
+              "body": "CLI 2.15.0 में एक कमांड में दोनों देने पर केवल --design-system चलता है। Copilot के लिए फ्रेमवर्क नियम लेने हेतु search.py --stack अलग चलाएं।"
+            },
+            {
+              "title": "फ़ाइलें अपडेट करने के बाद VS Code रीलोड करें",
+              "body": "uipro init --ai copilot या uipro update --ai copilot के बाद Developer: Reload Window चलाएं ताकि Copilot Chat की / सूची ताज़ा हो।"
+            }
+          ],
+          "faq": [
+            {
+              "q": "Copilot Chat में / टाइप करने पर ui-ux-pro-max क्यों नहीं दिख रहा?",
+              "a": "सुनिश्चित करें कि आपने VS Code में खुले रूट फ़ोल्डर में ही uipro init --ai copilot चलाया है, सभी छिपे फ़ोल्डर मौजूद हैं, और Developer: Reload Window चलाएं।"
+            },
+            {
+              "q": "Windows पर VS Code में 'python3: command not found' कैसे ठीक करें?",
+              "a": "python.org से 'Add Python to PATH' चुनकर Python 3 इंस्टॉल करें या PowerShell में py -3 --version जांचें, फिर VS Code को पूरी तरह रीस्टार्ट करें।"
+            },
+            {
+              "q": "क्या कॉर्पोरेट फ़ायरवॉल के पीछे GitHub Copilot में यह स्किल चल सकता है?",
+              "a": "हाँ। नेटवर्क वाली मशीन पर npm exec --yes --package=[[cliPackage]] -- uipro init --ai copilot चलाकर सभी बनी फ़ाइलें समान रिलेटिव पाथ पर कॉपी करें; लोकल Python सर्च ऑफलाइन चलता है।"
+            },
+            {
+              "q": "क्या Copilot स्किल अनइंस्टॉल करने से design-system/ फ़ोल्डर डिलीट होगा?",
+              "a": "नहीं। uipro uninstall --ai copilot केवल स्किल फ़ाइलें हटाता है और design-system/<project-slug>/MASTER.md व पेज ओवरराइड सुरक्षित रखता है।"
+            }
+          ]
+        },
+        "kiro": {
+          "h1": "Kiro में UI UX Pro Max Skill इंस्टॉल करें",
+          "lead": "CLI 2.15.0 के लिए Kiro सेटअप गाइड: uipro init --ai kiro चलाएं, Kiro चैट में / से ui-ux-pro-max चुनें और MASTER.md को स्पेक-आधारित विकास से जोड़ें।",
+          "metaTitle": "Kiro में UI UX Pro Max Skill: सेटअप व Spec वर्कफ़्लो",
+          "metaDescription": "uipro init --ai kiro से Kiro में UI UX Pro Max Skill इंस्टॉल करें, चैट में /ui-ux-pro-max चुनें और Spec के साथ चलाएं।",
+          "triggerLabel": "/ui-ux-pro-max (/ मेन्यू से चुनें)",
+          "directoryLabel": "uipro init --ai kiro द्वारा निर्मित",
+          "quickSummary": "Kiro प्रोजेक्ट रूट में uipro init --ai kiro चलाएं, खुला हो तो Kiro रीलोड करें, फिर चैट में / टाइप कर ui-ux-pro-max चुनें।",
+          "prereqBody": "Kiro स्किल की बंडल सर्च स्क्रिप्ट को लोकल Python 3 से चलाता है। Node.js केवल ui-ux-pro-max-cli से इंस्टॉल या अपडेट करने के लिए चाहिए; शुरू करने से पहले टर्मिनल में node -v और python3 --version जांचें।",
+          "installNotes": "रिपॉजिटरी रूट में uipro init --ai kiro चलाने से अपेक्षित रिलेटिव पाथ पर प्रोजेक्ट-लोकल Kiro स्किल फ़ाइलें बनती हैं। सभी प्रोजेक्ट्स हेतु --global, अपडेट हेतु uipro update --ai kiro और हटाने हेतु uipro uninstall --ai kiro चलाएं (design-system/<project-slug>/ सुरक्षित रहता है)।",
+          "manualTitle": "Kiro के लिए ऑफलाइन तैयारी व लोकल Python जांच",
+          "manualBody": "यदि कॉर्पोरेट प्रॉक्सी के कारण Kiro मशीन पर npm एक्सेस न हो, तो नेटवर्क वाली तैयारी मशीन के खाली फ़ोल्डर में पिन पैकेज से Kiro फ़ाइलें बनाएं।",
+          "manualCopyStep": "uipro init --ai kiro द्वारा बनी सभी फ़ाइलें और छिपी डायरेक्टरी (SKILL.md, data/, scripts/ व कमांड परिभाषा सहित) समान रिलेटिव पाथ पर Kiro वर्कस्पेस रूट में कॉपी करें और Kiro रीलोड करें।",
+          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "<generated-skill-dir> को uipro init --ai kiro द्वारा बने वास्तविक फ़ोल्डर से बदलें। सही आउटपुट Python 3 और CSV डेटा की पुष्टि करता है; इसके बाद Kiro चैट में / आज़माएं।",
+          "invocationTitle": "Kiro चैट में /ui-ux-pro-max चुनकर इस्तेमाल करें",
+          "invocationLead": "Kiro चैट में / टाइप करें और उपलब्ध कमांड सूची से ui-ux-pro-max चुनें। इसे Kiro के स्पेक-आधारित वर्कफ़्लो से जोड़ने पर टास्क तोड़ने से पहले ही विज़ुअल नियम तय हो जाते हैं।",
+          "invocationCalloutTitle": "Kiro चैट में / टाइप कर ui-ux-pro-max चुनें",
+          "invocationCalloutBody": "CLI 2.15.0 Kiro के स्लैश कमांड मेन्यू में ui-ux-pro-max जोड़ देता है। इसे चुनकर उत्पाद क्षेत्र, पेज प्रकार, शैली और फ्रेमवर्क स्पष्ट लिखें।",
+          "prompts": [
+            {
+              "title": "1. Kiro इम्प्लीमेंटेशन स्पेक से पहले विज़ुअल टोकन लॉक करें",
+              "scenario": "नए वेब ऐप के लिए आवश्यकताएँ, डिज़ाइन और टास्क सूची बनने से पहले एकसमान डिज़ाइन आधार तय करने हेतु।",
+              "prompt": "/ui-ux-pro-max B2B क्लाउड-कॉस्ट मैनेजमेंट SaaS के लिए --persist (प्रोजेक्ट स्लग: cloudcost) से डिज़ाइन सिस्टम बनाएं। शांत स्लेट-इंडिगो पैलेट, स्पष्ट tabular-nums मीट्रिक्स, WCAG AA कंट्रास्ट और एंटी-पैटर्न सूची शामिल करें।",
+              "tip": "अपने Kiro डिज़ाइन स्पेक में design-system/cloudcost/MASTER.md का संदर्भ दें ताकि हर आगे का UI टास्क उन्हीं टोकन पर चले।"
+            },
+            {
+              "title": "2. shadcn/ui के साथ स्पेक-अनुरूप डैशबोर्ड निर्माण",
+              "scenario": "Kiro में किसी UI टास्क को सटीक रिस्पॉन्सिव ब्रेकपॉइंट और एक्सेसिबिलिटी के साथ पूरा करने के लिए।",
+              "prompt": "/ui-ux-pro-max design-system/cloudcost/MASTER.md के अनुसार Next.js + shadcn/ui में बिलिंग ओवरव्यू व यूसेज ब्रेकडाउन स्क्रीन बनाएं। स्टिकी फ़िल्टर, कलरब्लाइंड-सेफ चार्ट और स्केलेटन लोडर शामिल करें।",
+              "tip": "CLI 2.15.0 में --design-system और --stack एक साथ फ़िल्टर नहीं करते; search.py --stack shadcn अलग से चलाएं।"
+            },
+            {
+              "title": "3. ऑनबोर्डिंग या मार्केटिंग रूट के लिए पेज ओवरराइड",
+              "scenario": "मौजूदा Kiro रिपो में ब्रांड नियम तोड़े बिना उच्च-कन्वर्ज़न ऑनबोर्डिंग विज़ार्ड जोड़ने हेतु।",
+              "prompt": "/ui-ux-pro-max design-system/acme/MASTER.md और design-system/acme/pages/onboarding.md पढ़ें, फिर एक्सेसिबल वैलिडेशन सारांश और 44px+ टच टारगेट के साथ 3-चरण वर्कस्पेस ऑनबोर्डिंग विज़ार्ड बनाएं।",
+              "tip": "Kiro चैट प्रॉम्प्ट में MASTER.md व पेज ओवरराइड दोनों फ़ाइलों का नाम स्पष्ट रूप से लिखें।"
+            }
+          ],
+          "workflowTitle": "Kiro Spec व Steering के साथ सर्वोत्तम अभ्यास",
+          "workflowLead": "जब बिज़नेस आवश्यकताएँ, आर्किटेक्चर और विज़ुअल डिज़ाइन टोकन अलग-अलग साफ फ़ाइलों में रहते हैं, तब Kiro का ऑटोमेशन सबसे सटीक चलता है।",
+          "workflowTips": [
+            {
+              "title": "Kiro स्टीयरिंग डॉक्स और MASTER.md को पूरक रखें",
+              "body": "बिज़नेस नियम, API कॉन्ट्रैक्ट और टेस्ट मानदंड Kiro स्पेक/स्टीयरिंग में रखें; रंग, फ़ॉन्ट व UX एंटी-पैटर्न design-system/<project-slug>/MASTER.md में रखकर स्पेक से लिंक करें।"
+            },
+            {
+              "title": "मल्टी-टास्क प्लान से पहले MASTER.md सेव करें",
+              "body": "जब Kiro किसी फ़ीचर को 10+ टास्क में बांटे, तो पहले से सेव design-system/<project-slug>/MASTER.md बाद के टास्क में रंग या स्पेसिंग भटकने से रोकता है।"
+            },
+            {
+              "title": "--design-system और --stack अलग कमांड में चलाएं",
+              "body": "CLI 2.15.0 में एक साथ चलाने पर --stack अनदेखा हो जाता है। पहले डिज़ाइन सिस्टम बनाएं, फिर --stack nextjs, --stack react या --stack vue अलग चलाएं।"
+            },
+            {
+              "title": "पहले इंस्टॉल या अपग्रेड के बाद Kiro रीलोड करें",
+              "body": "यदि Kiro खुला रहते हुए uipro init --ai kiro या uipro update --ai kiro चलाया है, तो / कमांड मेन्यू ताज़ा करने हेतु विंडो रीलोड करें।"
+            }
+          ],
+          "faq": [
+            {
+              "q": "Kiro चैट में / टाइप करने पर ui-ux-pro-max क्यों नहीं दिख रहा?",
+              "a": "सुनिश्चित करें कि uipro init --ai kiro उसी वर्कस्पेस रूट में चलाया जो Kiro में खुला है, सभी छिपी डायरेक्टरी मौजूद हैं और Kiro को रीलोड या रीस्टार्ट किया है।"
+            },
+            {
+              "q": "Kiro के Spec और design-system/<project-slug>/MASTER.md एक साथ कैसे काम करते हैं?",
+              "a": "पहले --persist से MASTER.md बनाकर जांच लें, फिर Kiro डिज़ाइन स्पेक व UI प्रॉम्प्ट में उसका पाथ लिखें; केवल फ़ाइल सेव करने से हर सत्र में स्वतः लोड होना तय नहीं होता।"
+            },
+            {
+              "q": "क्या मैं सभी Kiro प्रोजेक्ट्स के लिए ग्लोबल इंस्टॉल कर सकता हूँ?",
+              "a": "हाँ। निजी प्रोजेक्ट्स हेतु uipro init --ai kiro --global चलाएं, और टीम रिपॉजिटरी में समान संस्करण लॉक करने के लिए प्रोजेक्ट-लोकल इंस्टॉल चुनें।"
+            },
+            {
+              "q": "क्या uipro uninstall --ai kiro मेरे सेव किए डिज़ाइन सिस्टम को हटा देगा?",
+              "a": "नहीं। अनइंस्टॉल केवल Kiro स्किल फ़ाइलें हटाता है और design-system/<project-slug>/MASTER.md व पेज ओवरराइड सुरक्षित रहते हैं।"
+            }
+          ]
+        },
+        "qoder": {
+          "h1": "Qoder में UI UX Pro Max Skill इंस्टॉल करें",
+          "lead": "CLI 2.15.0 के लिए Qoder सेटअप गाइड: uipro init --ai qoder से इंस्टॉल करें, /ui-ux-pro-max चलाएं और बड़े रिपो के मल्टी-फ़ाइल UI बदलावों को एकसमान रखें।",
+          "metaTitle": "Qoder में UI UX Pro Max Skill: सेटअप व /ui-ux-pro-max",
+          "metaDescription": "uipro init --ai qoder से Qoder में UI UX Pro Max Skill सेट करें, /ui-ux-pro-max चलाएं और बड़े रिपो में UI एकरूपता रखें।",
+          "triggerLabel": "/ui-ux-pro-max <प्रॉम्प्ट>",
+          "directoryLabel": "uipro init --ai qoder द्वारा निर्मित",
+          "quickSummary": "रिपॉजिटरी रूट में uipro init --ai qoder (या --global) चलाएं, Qoder रीलोड करें और UI कार्यों को /ui-ux-pro-max से शुरू करें।",
+          "prereqBody": "Qoder हर बार /ui-ux-pro-max चलाने पर लोकल Python 3 से बंडल सर्च स्क्रिप्ट चलाता है। Node.js केवल ui-ux-pro-max-cli से इंस्टॉल या अपडेट करने हेतु चाहिए; पहले Qoder टर्मिनल में node -v व python3 --version जांचें।",
+          "installNotes": "प्रोजेक्ट-लोकल uipro init --ai qoder वर्तमान रिपो में Qoder स्किल फ़ाइलें बनाता है ताकि टीम को समान [[styles]] शैलियाँ और [[palettes]] पैलेट मिलें। निजी क्रॉस-रिपो उपयोग हेतु --global, अपडेट हेतु uipro update --ai qoder और हटाने हेतु uipro uninstall --ai qoder चलाएं (design-system/<project-slug>/ सुरक्षित रहता है)।",
+          "manualTitle": "Qoder के लिए ऑफलाइन कॉपी व लोकल Python जांच",
+          "manualBody": "जहाँ npm रजिस्ट्री एक्सेस नहीं है, वहाँ तैयारी मशीन के खाली अस्थायी फ़ोल्डर में पिन पैकेज से Qoder फ़ाइलें बनाकर लक्ष्य प्रोजेक्ट में कॉपी करें।",
+          "manualCopyStep": "uipro init --ai qoder द्वारा निर्मित सभी फ़ाइलें व छिपे फ़ोल्डर (SKILL.md, data/, scripts/ व कमांड फ़ाइलों सहित) ठीक उन्हीं रिलेटिव पाथ पर लक्ष्य रिपो रूट में कॉपी करें और Qoder रीस्टार्ट करें।",
+          "verifyCode": "python3 <generated-skill-dir>/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "<generated-skill-dir> को uipro init --ai qoder द्वारा बने फ़ोल्डर से बदलें। सही आउटपुट Python 3 व CSV डेटा की पुष्टि करता है; फिर Qoder में रूट खोलकर /ui-ux-pro-max जांचें।",
+          "invocationTitle": "Qoder में /ui-ux-pro-max का उपयोग",
+          "invocationLead": "Qoder में स्किल /ui-ux-pro-max स्लैश कमांड से चलता है। शुरुआती प्रॉम्प्ट में उत्पाद प्रकार, लक्ष्य पेज, विज़ुअल दिशा और फ्रेमवर्क बताने से लंबे मल्टी-फ़ाइल बदलाव सटीक रहते हैं।",
+          "invocationCalloutTitle": "Qoder में UI कार्य /ui-ux-pro-max से शुरू करें",
+          "invocationCalloutBody": "अपने फ्रंटएंड प्रॉम्प्ट के आगे /ui-ux-pro-max लगाएं ताकि Qoder रिपो कंपोनेंट बदलने से पहले डिज़ाइन इंटेलिजेंस वर्कफ़्लो लोड करे।",
+          "prompts": [
+            {
+              "title": "1. Next.js + Tailwind में डेवलपर लैंडिंग व डॉक्स शेल",
+              "scenario": "Qoder में एक साथ कई फ्रंटएंड पेज बनाते समय घनत्व, टाइपोग्राफी और कंट्रास्ट पहले तय करने हेतु।",
+              "prompt": "/ui-ux-pro-max Next.js + Tailwind CSS में डेवलपर टूल लैंडिंग पेज व क्विकस्टार्ट डॉक्स शेल बनाएं। साफ न्यूट्रल सतहें, उच्च-कंट्रास्ट कोड ब्लॉक, Bento क्षमता ग्रिड, लाइट व डार्क में WCAG AA और कोई सजावटी इमोजी नहीं।",
+              "tip": "पहले Qoder से --persist द्वारा design-system/<project-slug>/MASTER.md सेव करवाएं ताकि हर नया पेज एक ही विज़ुअल मानक अपनाए।"
+            },
+            {
+              "title": "2. बड़े मौजूदा रिपो के Vue / React डैशबोर्ड का आधुनिकीकरण",
+              "scenario": "जहाँ Qoder मौजूदा कोडबेस का विश्लेषण कर स्टेट या थीम टोकन तोड़े बिना जटिल डेटा स्क्रीन सुधारता है।",
+              "prompt": "/ui-ux-pro-max पहले हमारे मौजूदा थीम टोकन और कंपोनेंट लाइब्रेरी जांचें, फिर Vue 3 + Tailwind CSS में स्टिकी फ़िल्टर, tabular-nums, कलरब्लाइंड-सेफ चार्ट और स्केलेटन के साथ उच्च-घनत्व ऑर्डर एनालिटिक्स डैशबोर्ड बनाएं।",
+              "tip": "CLI 2.15.0 में --design-system को --stack पर प्राथमिकता मिलती है; अलग से --stack vue (या --stack react) चलाकर दोनों परिणाम Qoder को दें।"
+            },
+            {
+              "title": "3. MASTER.md पर आधारित मल्टी-मॉड्यूल UI सुधार",
+              "scenario": "जब लंबे Qoder सत्र में कई रूट्स अपडेट करने हों और अनुमोदित टोकन कायम रखने हों।",
+              "prompt": "/ui-ux-pro-max कोड बदलने से पहले design-system/acme/MASTER.md और design-system/acme/pages/pricing.md पढ़ें। उन्हीं टोकन के अनुसार प्राइसिंग टेबल व FAQ ड्रॉअर अपडेट करें, लाइट/डार्क जांचें और lint चलाएं।",
+              "tip": "हर चरण को छोटे कंपोनेंट समूह तक सीमित रखें और MASTER.md व पेज ओवरराइड स्पष्ट लिखें।"
+            }
+          ],
+          "workflowTitle": "बड़े रिपो व लंबे कार्यों के लिए Qoder सुझाव",
+          "workflowLead": "Qoder की रिपो-वाइड एनालिसिस और मल्टी-फ़ाइल क्षमता तब सर्वश्रेष्ठ चलती है जब थोक बदलाव से पहले विज़ुअल निर्णय डिस्क पर सहेजकर जांच लिए जाएँ।",
+          "workflowTips": [
+            {
+              "title": "बड़े रिफ़ैक्टर से पहले सेव किए MASTER.md की समीक्षा करें",
+              "body": "--persist से design-system/<project-slug>/MASTER.md लिखवाकर कंट्रास्ट, फ़ॉन्ट और एंटी-पैटर्न जांचें, फिर दर्जनों फ़ाइलों में एक साथ बदलाव करने दें।"
+            },
+            {
+              "title": "रीथीमिंग से पहले मौजूदा CSS वेरिएबल्स जांचें",
+              "body": "स्थापित कोडबेस में पहले Qoder से फ्रेमवर्क संस्करण और मौजूदा सिमेंटिक टोकन जांचवाएं, फिर छोटे कंपोनेंट समूहों में बदलाव कर हर थीम सत्यापित करें।"
+            },
+            {
+              "title": "--design-system और --stack क्वेरी अलग रखें",
+              "body": "CLI 2.15.0 में एक साथ देने पर --design-system प्राथमिकता लेता है। पहले विज़ुअल दिशा बनाएं, फिर --stack nextjs, --stack vue या --stack shadcn अलग चलाएं।"
+            },
+            {
+              "title": "इंस्टॉल या अपग्रेड के बाद रूट फ़ोल्डर में Qoder फिर खोलें",
+              "body": "सुनिश्चित करें कि Qoder उसी रूट में खुला है जहाँ uipro init --ai qoder चलाया था (सबफ़ोल्डर में नहीं), और Qoder को रीलोड करें।"
+            }
+          ],
+          "faq": [
+            {
+              "q": "uipro init --ai qoder के बाद Qoder में /ui-ux-pro-max क्यों नहीं चल रहा?",
+              "a": "तीन बातें जांचें: (1) Qoder उसी रिपॉजिटरी रूट में खुला है जहाँ कमांड चलाया था; (2) सभी बनी छिपी डायरेक्टरी मौजूद हैं; (3) इंस्टॉल के बाद Qoder रीलोड किया और python3 --version काम करता है।"
+            },
+            {
+              "q": "क्या Qoder को रनटाइम में इस स्किल के लिए Node.js चाहिए?",
+              "a": "नहीं। Node.js केवल ui-ux-pro-max-cli से इंस्टॉल या अपडेट हेतु चाहिए; रनटाइम में स्किल लोकल Python 3 से CSV डेटासेट पढ़ता है।"
+            },
+            {
+              "q": "Qoder के मल्टी-स्टेप फ्रंटएंड कार्यों में विज़ुअल एकरूपता कैसे रखें?",
+              "a": "--persist से design-system/<project-slug>/MASTER.md (और पेज हेतु --page) सेव करें, फिर हर नए UI कार्य की शुरुआत में Qoder को वे फ़ाइलें पढ़ने को कहें।"
+            },
+            {
+              "q": "क्या Qoder स्किल अपडेट या अनइंस्टॉल करने से design-system/ फ़ाइलें हटेंगी?",
+              "a": "नहीं। uipro update --ai qoder और uipro uninstall --ai qoder केवल स्किल फ़ाइलें प्रबंधित करते हैं; MASTER.md व पेज ओवरराइड सुरक्षित रहते हैं।"
+            }
+          ]
+        },
+        "claude-code": {
+          "h1": "Claude Code में UI UX Pro Max Skill इंस्टॉल करें",
+          "lead": "Claude Code (CLI 2.15.0) का सटीक सेटअप गाइड: uipro init --ai claude, .claude/skills/ui-ux-pro-max/ बनाम ~/.claude/skills/, स्वतः सक्रियण और CLAUDE.md तालमेल।",
+          "metaTitle": "Claude Code में UI UX Pro Max Skill: सेटअप व CLAUDE.md",
+          "metaDescription": "uipro init --ai claude से Claude Code में UI UX Pro Max Skill इंस्टॉल करें, ~/.claude/skills/ ग्लोबल सेटअप और CLAUDE.md उपयोग जानें।",
+          "triggerLabel": "स्वतः सक्रिय (सामान्य भाषा)",
+          "directoryLabel": ".claude/skills/ui-ux-pro-max/",
+          "quickSummary": "रिपॉजिटरी रूट में uipro init --ai claude (या ~/.claude/skills/ हेतु --global) चलाएं, नया Claude Code सत्र शुरू करें और सामान्य भाषा में UI कार्य बताएं।",
+          "prereqBody": "Claude Code UI/UX कार्यों में Python 3 के ज़रिए स्किल की सर्च स्क्रिप्ट चलाता है। Node.js केवल ui-ux-pro-max-cli से इंस्टॉल या अपडेट हेतु चाहिए; मैनुअल कॉपी केवल Python 3 से चलती है।",
+          "installNotes": "प्रोजेक्ट-लोकल इंस्टॉल .claude/skills/ui-ux-pro-max/ में जाता है, जबकि uipro init --ai claude --global कई रिपॉजिटरी में उपयोग के लिए ~/.claude/skills/ में लिखता है। याद रखें कि npm install -g CLI बाइनरी इंस्टॉल करता है और --global स्किल—दोनों अलग चरण हैं।",
+          "manualTitle": "बनी हुई Claude Code स्किल कॉपी करें व जांचें",
+          "manualBody": "जिस सिस्टम पर Python 3 और Claude Code है पर npm एक्सेस नहीं है, वहाँ तैयारी कंप्यूटर के खाली अस्थायी फ़ोल्डर में पिन पैकेज से स्किल बनाकर कॉपी करें।",
+          "manualCopyStep": "पूरा .claude/skills/ui-ux-pro-max/ फ़ोल्डर (SKILL.md, data/, scripts/ सहित) छिपी डायरेक्टरी के साथ लक्ष्य रिपो के समान रिलेटिव पाथ पर कॉपी करें। पहले मौजूदा इंस्टॉल का बैकअप लें।",
+          "verifyCode": "python3 .claude/skills/ui-ux-pro-max/scripts/search.py \"accessible\" --stack html-tailwind",
+          "verifyNote": "सफल सर्च से लोकल Python 3 और डेटासेट की पुष्टि होती है। फिर प्रोजेक्ट में Claude Code खोलें और पुष्टि हेतु स्पष्ट कहें कि वह UI UX Pro Max का उपयोग करे।",
+          "invocationTitle": "Claude Code में ऑटो-एक्टिवेशन व प्रभावी प्रॉम्प्ट्स",
+          "invocationLead": "स्लैश-आधारित एडिटरों से अलग, स्पष्ट फ्रंटएंड सतह, उत्पाद क्षेत्र और विज़ुअल लक्ष्य बताने पर Claude Code अपने-आप .claude/skills/ui-ux-pro-max/ सक्रिय कर लेता है।",
+          "invocationCalloutTitle": "कोई / या $ प्रीफ़िक्स नहीं—बस विवरण स्पष्ट रखें",
+          "invocationCalloutBody": "Claude Code में बिना किसी प्रीफ़िक्स के स्वाभाविक संवाद करें। यदि बहुत छोटे प्रॉम्प्ट पर स्किल न चले, तो स्पष्ट लिखें 'UI UX Pro Max का उपयोग करें' और उत्पाद, पेज व फ्रेमवर्क बताएं।",
+          "prompts": [
+            {
+              "title": "1. डिज़ाइन प्लान के साथ पूरा SaaS लैंडिंग पेज",
+              "scenario": "नए फ्रंटएंड कार्य की शुरुआत में फ़ाइलें बनने से पहले टाइपोग्राफी, पैलेट और सेक्शन क्रम तय करने हेतु।",
+              "prompt": "Next.js + Tailwind CSS में डेवलपर API मॉनिटरिंग SaaS का लैंडिंग पेज बनाएं। हीरो, लाइव स्टेटस प्रीव्यू, Bento Grid फ़ीचर, प्राइसिंग और लाइट व डार्क दोनों मोड में WCAG AA कंट्रास्ट शामिल करें।",
+              "tip": "कंपोनेंट बनाने से पहले Claude Code से डिज़ाइन सिस्टम सारांश दिखाने और --persist -p \"<project>\" से सेव करने को कहें।"
+            },
+            {
+              "title": "2. फुल-स्टैक डैशबोर्ड + अलग shadcn/ui स्टैक सर्च",
+              "scenario": "जटिल इंटरैक्टिव UI जहाँ उद्योग तर्क और कंपोनेंट एक्सेसिबिलिटी दोनों महत्वपूर्ण हों।",
+              "prompt": "UI UX Pro Max का उपयोग करके Next.js + shadcn/ui में B2B ट्रेज़री एनालिटिक्स डैशबोर्ड डिज़ाइन व बिल्ड करें। सघन KPI हेडर, फ़िल्टर व tabular-nums वाली ट्रांज़ैक्शन टेबल, कलरब्लाइंड-सेफ चार्ट और स्केलेटन लोडिंग।",
+              "tip": "Claude Code को याद दिलाएं कि --design-system और --stack shadcn दो अलग search.py कमांड में चलाए।"
+            },
+            {
+              "title": "3. MASTER.md व पेज ओवरराइड से मौजूदा ऐप का सुधार",
+              "scenario": "लाइव रिपॉजिटरी के चुनिंदा रूट्स को एकसमान टोकन से बेहतर बनाने हेतु।",
+              "prompt": "design-system/acme/MASTER.md और design-system/acme/pages/pricing.md पढ़ें। उन्हीं टोकन के अनुसार केवल प्राइसिंग कार्ड्स और FAQ अकॉर्डियन अपडेट करें, फिर कंट्रास्ट जांचकर pnpm run lint चलाएं।",
+              "tip": "हर चरण में छोटे कंपोनेंट समूह चुनें और लाइट व डार्क दोनों थीम की जांच करें।"
+            }
+          ],
+          "workflowTitle": "Claude Code वर्कफ़्लो व CLAUDE.md आर्किटेक्चर",
+          "workflowLead": "CLAUDE.md, .claude/skills/ui-ux-pro-max/ और design-system/<project-slug>/MASTER.md की भूमिकाएँ अलग रखने से लंबे सत्र बेहद स्थिर रहते हैं।",
+          "workflowTips": [
+            {
+              "title": "CLAUDE.md और MASTER.md की ज़िम्मेदारी बांटें",
+              "body": "बिल्ड कमांड, रिपो नियम और आर्किटेक्चर CLAUDE.md में रखें। पैलेट, फ़ॉन्ट पेयर व पेज ओवरराइड design-system/<project-slug>/MASTER.md में रखकर CLAUDE.md से उसका पाथ जोड़ें।"
+            },
+            {
+              "title": "इंस्टॉल के बाद नया Claude Code सत्र शुरू करें",
+              "body": "यदि uipro init --ai claude चलाते समय Claude Code पहले से खुला था, तो उसे बंद कर रिपो रूट से नया सत्र शुरू करें ताकि .claude/skills/ui-ux-pro-max/ लोड हो सके।"
+            },
+            {
+              "title": "--design-system और --stack दो कमांड में चलाएं",
+              "body": "CLI 2.15.0 में --design-system को --stack पर प्राथमिकता मिलती है। पहले --design-system चलाएं, फिर --stack nextjs या --stack shadcn अलग चलाएं।"
+            },
+            {
+              "title": "प्रोजेक्ट-लोकल बनाम ~/.claude/skills/ सोच-समझकर चुनें",
+              "body": "अकेले कई रिपो में तेज़ी हेतु --global (~/.claude/skills/) चुनें, और टीम की साझा ब्रांच में एकरूप आउटपुट हेतु प्रोजेक्ट-लोकल .claude/skills/ui-ux-pro-max/ कमिट करें।"
+            }
+          ],
+          "faq": [
+            {
+              "q": "Claude Code अपने-आप UI UX Pro Max सक्रिय क्यों नहीं कर रहा?",
+              "a": "तीन मुख्य कारण हैं: (1) uipro init --ai claude से पहले Claude Code खुला था—सत्र रीस्टार्ट करें; (2) आप सबडायरेक्टरी में हैं, .claude/skills/ui-ux-pro-max/ वाले रूट में नहीं; (3) प्रॉम्प्ट अस्पष्ट है—स्पष्ट कहें कि UI UX Pro Max का उपयोग करे और उत्पाद व पेज बताएं।"
+            },
+            {
+              "q": "npm install -g और uipro init --ai claude --global में क्या अंतर है?",
+              "a": "npm install -g ui-ux-pro-max-cli मशीन पर uipro CLI बाइनरी इंस्टॉल करता है, जबकि uipro init --ai claude --global स्किल फ़ाइलें ~/.claude/skills/ में रखता है ताकि Claude Code उन्हें हर रिपो में पढ़ सके।"
+            },
+            {
+              "q": "बिना टकराव के CLAUDE.md के साथ UI UX Pro Max कैसे चलाएं?",
+              "a": "CLAUDE.md में विरोधाभासी रंग या फ़ॉन्ट हार्डकोड न करें। इसके बजाय CLAUDE.md में एक छोटा निर्देश जोड़ें कि UI कार्यों में design-system/<project-slug>/MASTER.md (और pages/<page>.md) पढ़ें।"
+            },
+            {
+              "q": "क्या मैं किसी खास वर्ज़न को पिन या सुरक्षित डाउनग्रेड कर सकता हूँ?",
+              "a": "हाँ। npm view ui-ux-pro-max-cli versions --json से सटीक पैकेज संस्करण चुनकर इंस्टॉल करें, स्थानीय बदलावों का बैकअप लें और uipro init --ai claude --force दोबारा चलाएं।"
+            }
+          ]
+        }
       }
     }
   },

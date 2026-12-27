@@ -30,6 +30,8 @@ export const docsNav: DocsNavItem[] = [
     slug: 'cli-reference',
     titleKey: 'docs.nav.cliReference.title',
     descriptionKey: 'docs.nav.cliReference.description',
+    metaTitleKey: 'docs.seo.cliReference.metaTitle',
+    metaDescriptionKey: 'docs.seo.cliReference.metaDescription',
   },
   {
     slug: 'examples',

@@ -1,8 +1,10 @@
 import { getTranslations } from 'next-intl/server';
+import { docGuides } from '@/content/docs/guides';
 import { getAllPosts } from '@/lib/content/blog';
 import { listSeries, getSeriesSteps } from '@/lib/content/tutorials';
 import {
   blogPostPath,
+  docGuidePath,
   tutorialSeriesPath,
   tutorialStepPath,
 } from '@/lib/locale-path';
@@ -11,7 +13,7 @@ import type { Locale } from '@/lib/content/types';
 export type SearchIndexItem = {
   title: string;
   href: string;
-  kind: 'blog' | 'tutorial-series' | 'tutorial-step';
+  kind: 'doc-guide' | 'blog' | 'tutorial-series' | 'tutorial-step';
   keywords?: string[];
 };
 
@@ -25,6 +27,23 @@ export async function buildSearchIndex(
 ): Promise<SearchIndexItem[]> {
   const items: SearchIndexItem[] = [];
   const t = await getTranslations({ locale });
+
+  for (const guide of docGuides) {
+    items.push({
+      title: t(`docs.guides.items.${guide.slug}.h1`),
+      href: docGuidePath(locale, guide.slug),
+      kind: 'doc-guide',
+      keywords: [
+        'docs',
+        'guide',
+        'install',
+        guide.slug,
+        guide.aiFlag,
+        guide.toolName,
+        ...guide.keywords,
+      ],
+    });
+  }
 
   const posts = await getAllPosts(locale);
   for (const post of posts) {

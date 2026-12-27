@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { routing } from '@/i18n/routing';
 import { docsNav } from '@/content/docs/nav';
+import { docGuides } from '@/content/docs/guides';
 import { listAllSlugs, getAllPosts } from '@/lib/content/blog';
 import { listSeries, getSeriesSteps } from '@/lib/content/tutorials';
 import type { Locale, PostSummary, TutorialStepSummary } from '@/lib/content/types';
@@ -12,6 +13,7 @@ import { UPSTREAM } from '@/lib/upstream-content';
 export const dynamic = 'force-static';
 
 const BASELINE_DATE = new Date(UPSTREAM.checkedAt);
+const DOCS_REFRESHED_DATE = new Date('2026-12-27');
 const LEGAL_IDENTITY_UPDATED = new Date('2026-11-03');
 const LEGAL_POLICY_UPDATED = new Date('2026-05-04');
 
@@ -164,14 +166,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Docs routes.
+  const refreshedDocs = new Set(['getting-started', 'cli-reference', 'examples']);
   for (const doc of docsNav) {
     const path = `/docs/${doc.slug}`;
+    const docLastMod = refreshedDocs.has(doc.slug)
+      ? DOCS_REFRESHED_DATE
+      : BASELINE_DATE;
     for (const locale of locales) {
       entries.push({
         url: absoluteSiteUrl(path, locale),
-        lastModified: BASELINE_DATE,
+        lastModified: docLastMod,
         changeFrequency: 'monthly',
         priority: 0.7,
+        alternates: alternatesFor(path),
+      });
+    }
+  }
+
+  // AI assistant setup guides.
+  for (const guide of docGuides) {
+    const path = `/docs/guides/${guide.slug}`;
+    const guideLastMod = new Date(guide.updatedAt);
+    for (const locale of locales) {
+      entries.push({
+        url: absoluteSiteUrl(path, locale),
+        lastModified: guideLastMod,
+        changeFrequency: 'monthly',
+        priority: 0.8,
         alternates: alternatesFor(path),
       });
     }

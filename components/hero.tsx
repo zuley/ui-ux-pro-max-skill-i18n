@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import Link from 'next/link';
 
 import { Rocket } from 'lucide-react';
-import { docPath } from '@/lib/locale-path';
+import { docGuidePath, docPath } from '@/lib/locale-path';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
 
 const TERMINAL_PREFIX = 'uipro init --ai ';
@@ -25,14 +25,14 @@ export function Hero() {
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-[72px] min-[400px]:pt-[88px] sm:pt-28 pb-6 sm:pb-16">
         <div className="flex items-center justify-center gap-1.5 min-[400px]:gap-2 sm:gap-2 mb-3 min-[400px]:mb-4 sm:mb-8 flex-wrap">
-          <ToolBadge name="Claude Code" icon={<ClaudeIcon />} />
-          <ToolBadge name="Cursor" icon={<CursorIcon />} />
-          <ToolBadge name="Windsurf" icon={<WindsurfIcon />} color="text-[#34E8BB]" />
-          <ToolBadge name="Antigravity" icon={<AntigravityIcon />} />
-          <ToolBadge name="GitHub Copilot" icon={<CopilotIcon />} />
-          <ToolBadge name="Kiro" icon={<KiroIcon />} />
-          <ToolBadge name="Codex" icon={<CodexIcon />} />
-          <ToolBadge name="Qoder" icon={<QoderIcon />} />
+          <ToolBadge name="Claude Code" href={docGuidePath(locale, 'claude-code')} icon={<ClaudeIcon />} />
+          <ToolBadge name="Cursor" href={docGuidePath(locale, 'cursor')} icon={<CursorIcon />} />
+          <ToolBadge name="Windsurf" href={docGuidePath(locale, 'windsurf')} icon={<WindsurfIcon />} color="text-[#34E8BB]" />
+          <ToolBadge name="Antigravity" href={docGuidePath(locale, 'antigravity')} icon={<AntigravityIcon />} />
+          <ToolBadge name="GitHub Copilot" href={docGuidePath(locale, 'copilot')} icon={<CopilotIcon />} />
+          <ToolBadge name="Kiro" href={docGuidePath(locale, 'kiro')} icon={<KiroIcon />} />
+          <ToolBadge name="Codex" href={docGuidePath(locale, 'codex')} icon={<CodexIcon />} />
+          <ToolBadge name="Qoder" href={docGuidePath(locale, 'qoder')} icon={<QoderIcon />} />
         </div>
 
         <h1 className="font-heading text-2xl min-[400px]:text-[1.75rem] sm:text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 dark:text-white mb-2 min-[400px]:mb-3 sm:mb-6 text-balance leading-tight">
@@ -118,12 +118,26 @@ function TerminalCommand() {
   );
 }
 
-function ToolBadge({ name, icon, color = "text-gray-900 dark:text-white" }: { name: string, icon: React.ReactNode, color?: string }) {
+function ToolBadge({
+  name,
+  icon,
+  href,
+  color = "text-gray-900 dark:text-white"
+}: {
+  name: string;
+  icon: React.ReactNode;
+  href: string;
+  color?: string;
+}) {
   return (
-    <div className="inline-flex items-center gap-1 min-[400px]:gap-1.5 px-2 min-[400px]:px-2 sm:px-3 py-1 min-[400px]:py-1 sm:py-1.5 glass-card text-[10px] min-[400px]:text-[10px] sm:text-xs font-medium">
-      <span className={color}>{icon}</span>
+    <Link
+      href={href}
+      aria-label={name}
+      className="inline-flex items-center gap-1 min-[400px]:gap-1.5 px-2 min-[400px]:px-2 sm:px-3 py-1 min-[400px]:py-1 sm:py-1.5 glass-card text-[10px] min-[400px]:text-[10px] sm:text-xs font-medium transition-all hover:-translate-y-0.5 hover:border-blue-400/60 dark:hover:border-blue-400/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+    >
+      <span aria-hidden="true" className={color}>{icon}</span>
       <span className="text-gray-900 dark:text-white hidden min-[400px]:inline">{name}</span>
-    </div>
+    </Link>
   );
 }
 

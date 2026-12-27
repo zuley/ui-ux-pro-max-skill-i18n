@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import type { DocSlug } from '@/content/docs/nav';
+import { docGuides } from '@/content/docs/guides';
 import type { TocItem } from '@/components/docs/docs-toc';
 import { CodeBlock } from '@/components/tutorial/code-block';
 import { Callout } from '@/components/tutorial/callout';
-import { docPath, examplesPath } from '@/lib/locale-path';
+import { docGuidePath, docPath, examplesPath } from '@/lib/locale-path';
 
 export type Translator = ((key: string, values?: Record<string, unknown>) => string) & {
   raw: (key: string) => unknown;
@@ -410,7 +411,7 @@ export function getDocDefinition(
               {t('docs.dsg.persist.title')}
             </h2>
             <p className="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">
-              {t('docs.dsg.persist.body')}
+              {String(t.raw('docs.dsg.persist.body'))}
             </p>
             <h3 className="mt-6 font-heading font-semibold text-gray-900 dark:text-white">{scopes.title}</h3>
             <p className="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">{scopes.body}</p>
@@ -467,6 +468,7 @@ export function getDocDefinition(
     case 'cli-reference': {
       const toc: TocItem[] = [
         { id: 'overview', title: t('docs.sections.overview') },
+        { id: 'assistant-guides', title: t('docs.cli.assistantGuides.tocTitle') },
         { id: 'decision', title: t('docs.cli.decision.title') },
         { id: 'cli-install', title: t('docs.cli.tabs.cliInstall') },
         { id: 'manual-install', title: t('docs.cli.tabs.manualInstall') },
@@ -500,6 +502,52 @@ export function getDocDefinition(
             <p className="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">
               {t('docs.cli.overview')}
             </p>
+          </section>
+
+          <section
+            id="assistant-guides"
+            className="@container mt-8 rounded-2xl border border-indigo-200/80 dark:border-indigo-400/20 bg-gradient-to-br from-indigo-50/70 via-white to-blue-50/50 dark:from-indigo-500/10 dark:via-white/[0.02] dark:to-blue-500/10 p-5 sm:p-6"
+          >
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              {t('docs.cli.assistantGuides.eyebrow')}
+            </div>
+            <h2 className="mt-1.5 font-heading text-lg sm:text-xl font-bold text-gray-900 dark:text-white">
+              {t('docs.cli.assistantGuides.title')}
+            </h2>
+            <p className="mt-1.5 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              {t('docs.cli.assistantGuides.lead')}
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-3 @md:grid-cols-2 @2xl:grid-cols-3">
+              {docGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={docGuidePath(locale, guide.slug)}
+                  className="group flex flex-col justify-between rounded-xl border border-gray-200/80 dark:border-white/10 bg-white/85 dark:bg-black/25 p-4 hover:border-blue-400/70 dark:hover:border-blue-400/50 hover:bg-white dark:hover:bg-white/[0.05] transition-colors"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-heading text-sm font-semibold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-300">
+                        {t(`docs.guidesNav.items.${guide.slug}.label`)}
+                      </span>
+                      <span className="rounded bg-gray-100 dark:bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-gray-600 dark:text-gray-300">
+                        {t(`docs.guidesNav.items.${guide.slug}.hint`)}
+                      </span>
+                    </div>
+                    <div className="mt-2 font-mono text-xs text-indigo-700 dark:text-indigo-300">
+                      uipro init --ai {guide.aiFlag}
+                    </div>
+                    {guide.skillDir ? (
+                      <div className="mt-1 font-mono text-[11px] text-gray-500 dark:text-gray-400 truncate">
+                        {guide.skillDir}
+                      </div>
+                    ) : null}
+                  </div>
+                  <div className="mt-3 text-xs font-medium text-blue-600 dark:text-blue-400 group-hover:underline">
+                    {t('docs.cli.assistantGuides.cardCta')}
+                  </div>
+                </Link>
+              ))}
+            </div>
           </section>
 
           <section id="decision" className="mt-12">
@@ -672,7 +720,7 @@ export function getDocDefinition(
               {t('docs.cli.updates.title')}
             </h2>
             <p className="mt-2 text-gray-600 dark:text-gray-400 leading-relaxed">
-              {t('docs.cli.updates.body')}
+              {String(t.raw('docs.cli.updates.body'))}
             </p>
             <div className="mt-4">
               <CodeBlock title={t('docs.cli.updates.commandsTitle')} language="bash" code={t('docs.cli.updates.commands')} />
