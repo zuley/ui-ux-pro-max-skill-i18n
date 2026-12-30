@@ -1,3 +1,49 @@
+# Redirect the legacy English home and docs index directly to their final pages.
+/en / 308
+/en/ / 308
+/en/docs /docs/getting-started/ 308
+/en/docs/ /docs/getting-started/ 308
+
+# English pages from sitemap.xml need a trailing slash in the first redirect.
+/en/about /about/ 308
+/en/blog /blog/ 308
+/en/contact /contact/ 308
+/en/examples /examples/ 308
+/en/privacy /privacy/ 308
+/en/terms /terms/ 308
+/en/tutorials /tutorials/ 308
+
+/en/blog/ai-ui-design-system-prompt-checklist /blog/ai-ui-design-system-prompt-checklist/ 308
+/en/blog/avoiding-ai-slop /blog/avoiding-ai-slop/ 308
+/en/blog/claude-code-ui-ux-skills-guide /blog/claude-code-ui-ux-skills-guide/ 308
+/en/blog/dark-mode-thats-actually-dark /blog/dark-mode-thats-actually-dark/ 308
+/en/blog/design-tokens-before-components /blog/design-tokens-before-components/ 308
+/en/blog/font-pairing-beyond-inter /blog/font-pairing-beyond-inter/ 308
+/en/blog/glassmorphism-neumorphism-flat /blog/glassmorphism-neumorphism-flat/ 308
+/en/blog/landing-page-section-order /blog/landing-page-section-order/ 308
+/en/blog/the-gray-on-white-epidemic /blog/the-gray-on-white-epidemic/ 308
+
+/en/docs/cli-reference /docs/cli-reference/ 308
+/en/docs/design-system-generator /docs/design-system-generator/ 308
+/en/docs/examples /docs/examples/ 308
+/en/docs/faq /docs/faq/ 308
+/en/docs/getting-started /docs/getting-started/ 308
+/en/docs/guides/antigravity /docs/guides/antigravity/ 308
+/en/docs/guides/claude-code /docs/guides/claude-code/ 308
+/en/docs/guides/codex /docs/guides/codex/ 308
+/en/docs/guides/copilot /docs/guides/copilot/ 308
+/en/docs/guides/cursor /docs/guides/cursor/ 308
+/en/docs/guides/kiro /docs/guides/kiro/ 308
+/en/docs/guides/qoder /docs/guides/qoder/ 308
+/en/docs/guides/windsurf /docs/guides/windsurf/ 308
+
+/en/tutorials/build-a-saas-landing /tutorials/build-a-saas-landing/ 308
+/en/tutorials/build-a-saas-landing/01-style-and-palette /tutorials/build-a-saas-landing/01-style-and-palette/ 308
+/en/tutorials/build-a-saas-landing/02-first-prompt /tutorials/build-a-saas-landing/02-first-prompt/ 308
+/en/tutorials/build-a-saas-landing/03-iterating /tutorials/build-a-saas-landing/03-iterating/ 308
+/en/tutorials/build-a-saas-landing/04-charts-and-data /tutorials/build-a-saas-landing/04-charts-and-data/ 308
+/en/tutorials/build-a-saas-landing/05-ship-checklist /tutorials/build-a-saas-landing/05-ship-checklist/ 308
+
 # Replace Next's client-side redirect pages with real HTTP redirects.
 /docs /docs/getting-started/ 308
 /docs/ /docs/getting-started/ 308
@@ -9,3 +55,6 @@
 /ja/docs/ /ja/docs/getting-started/ 308
 /hi/docs /hi/docs/getting-started/ 308
 /hi/docs/ /hi/docs/getting-started/ 308
+
+# Keep the wildcard last. Preserve existing slashes and asset filenames.
+/en/* /:splat 308
